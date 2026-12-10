@@ -46,7 +46,18 @@ class OCREngine:
         if not crops:
             return []
         prepped = [self._prep_crop(c, target_height=target_height) for c in crops]
-        res, _ = self._ocr.text_recognizer(prepped)
+        # rapidocr-onnxruntime >=1.4 renamed `text_recognizer` to `text_rec`
+        recognizer = getattr(self._ocr, "text_rec", None) or getattr(self._ocr, "text_recognizer", None)
+        if recognizer is not None:
+            res, _ = recognizer(prepped)
+        else:
+            res = []
+            for img in prepped:
+                single, _ = self._ocr(img, use_det=False, use_cls=False, use_rec=True)
+                if single and isinstance(single[0], (list, tuple)) and len(single[0]) >= 2:
+                    res.append((single[0][0], single[0][1]))
+                else:
+                    res.append(("", 0.0))
         out: list[tuple[str, float]] = []
         if not res:
             return [("", 0.0)] * len(crops)

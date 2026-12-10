@@ -267,6 +267,34 @@ class TestManualOverridesAndService(unittest.TestCase):
         self.assertTrue(del_res["ok"])
         self.assertEqual(self.svc.list_runs(), [])
 
+    def test_ocr_engine_supports_rapidocr_1_2_and_1_4_apis(self) -> None:
+        import numpy as np
+        from src.vision.ocr_engine import OCREngine
+
+        dummy = np.full((32, 96, 3), 240, dtype=np.uint8)
+
+        # Real engine smoke check (exercises whatever rapidocr-onnxruntime version is installed)
+        txt, conf = OCREngine.get().recognize_one(dummy)
+        self.assertIsInstance(txt, str)
+        self.assertIsInstance(conf, float)
+
+        # Explicit compat check for RapidOCR 1.4.x (`text_rec`) and 1.2.x/1.3.x (`text_recognizer`)
+        eng = object.__new__(OCREngine)
+
+        class _Fake14:
+            def text_rec(self, imgs):
+                return [("火灵仔", 0.99) for _ in imgs], 0.01
+
+        eng._ocr = _Fake14()
+        self.assertEqual(eng.recognize_batch([dummy]), [("火灵仔", 0.99)])
+
+        class _Fake12:
+            def text_recognizer(self, imgs):
+                return [("岩甲蜥", 0.97) for _ in imgs], 0.01
+
+        eng._ocr = _Fake12()
+        self.assertEqual(eng.recognize_batch([dummy]), [("岩甲蜥", 0.97)])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
