@@ -1,0 +1,7 @@
+numpy>=1.26
+opencv-python>=4.9
+Pillow>=10.0
+mss>=9.0
+rapidocr-onnxruntime>=1.2.3
+onnxruntime>=1.18
+PyYAML>=6.0

@@ -1,0 +1,7788 @@
+{
+  "meta": {
+    "total_kibos": 258,
+    "codex_kibos": 215,
+    "egg_only_evo_groups": [
+      1,
+      4,
+      7,
+      166,
+      176,
+      178,
+      181,
+      184,
+      190,
+      193
+    ]
+  },
+  "kibos": {
+    "198003": {
+      "id": 198003,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "兰香子",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 0,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": false,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "",
+      "signature_skills": [
+        "丰收领域"
+      ],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500001": {
+      "id": 500001,
+      "iconography_num": 56,
+      "in_codex": true,
+      "name": "迅狼",
+      "name_shiny": "",
+      "name_starcolor": "星彩迅狼",
+      "stage": 3,
+      "rare_tier": 3,
+      "evo_group_id": 55,
+      "evo_group_name": "迅狼系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往新芽山谷-狼嚎平原寻找",
+      "signature_skills": [
+        "迅风刃"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500001_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500002": {
+      "id": 500002,
+      "iconography_num": 32,
+      "in_codex": true,
+      "name": "水灵仔",
+      "name_shiny": "异色水灵仔",
+      "name_starcolor": "星彩水灵仔",
+      "stage": 1,
+      "rare_tier": 1,
+      "evo_group_id": 32,
+      "evo_group_name": "汐灵偶系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "水灵涟漪"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500002_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500002_s1_1.png"
+    },
+    "500003": {
+      "id": 500003,
+      "iconography_num": 33,
+      "in_codex": true,
+      "name": "水灵偶",
+      "name_shiny": "异色水灵偶",
+      "name_starcolor": "星彩水灵偶",
+      "stage": 2,
+      "rare_tier": 1,
+      "evo_group_id": 32,
+      "evo_group_name": "汐灵偶系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "灵偶涟漪"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500003_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500003_s1_1.png"
+    },
+    "500004": {
+      "id": 500004,
+      "iconography_num": 34,
+      "in_codex": true,
+      "name": "汐灵偶",
+      "name_shiny": "异色汐灵偶",
+      "name_starcolor": "星彩汐灵偶",
+      "stage": 3,
+      "rare_tier": 1,
+      "evo_group_id": 32,
+      "evo_group_name": "汐灵偶系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往新芽山谷-雾叶密林寻找",
+      "signature_skills": [
+        "潮汐涟漪"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500004_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500004_s1_1.png"
+    },
+    "500005": {
+      "id": 500005,
+      "iconography_num": 20,
+      "in_codex": true,
+      "name": "火灵仔",
+      "name_shiny": "",
+      "name_starcolor": "星彩火灵仔",
+      "stage": 1,
+      "rare_tier": 1,
+      "evo_group_id": 20,
+      "evo_group_name": "焰灵偶系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "火环"
+      ],
+      "recommended_dims": [
+        "overlimit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500005_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500006": {
+      "id": 500006,
+      "iconography_num": 21,
+      "in_codex": true,
+      "name": "火灵偶",
+      "name_shiny": "",
+      "name_starcolor": "星彩火灵偶",
+      "stage": 2,
+      "rare_tier": 1,
+      "evo_group_id": 20,
+      "evo_group_name": "焰灵偶系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "灵偶火环"
+      ],
+      "recommended_dims": [
+        "overlimit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500006_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500007": {
+      "id": 500007,
+      "iconography_num": 22,
+      "in_codex": true,
+      "name": "焰灵偶",
+      "name_shiny": "",
+      "name_starcolor": "星彩焰灵偶",
+      "stage": 3,
+      "rare_tier": 1,
+      "evo_group_id": 20,
+      "evo_group_name": "焰灵偶系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往新芽山谷-缘岩山地寻找",
+      "signature_skills": [
+        "灼焰火环"
+      ],
+      "recommended_dims": [
+        "overlimit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500007_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500020": {
+      "id": 500020,
+      "iconography_num": 81,
+      "in_codex": true,
+      "name": "小雪狼",
+      "name_shiny": "",
+      "name_starcolor": "星彩小雪狼",
+      "stage": 1,
+      "rare_tier": 4,
+      "evo_group_id": 81,
+      "evo_group_name": "霜刃狼系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "雪横扫"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500020_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500021": {
+      "id": 500021,
+      "iconography_num": 82,
+      "in_codex": true,
+      "name": "冰速狼",
+      "name_shiny": "",
+      "name_starcolor": "星彩冰速狼",
+      "stage": 2,
+      "rare_tier": 4,
+      "evo_group_id": 81,
+      "evo_group_name": "霜刃狼系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "冰速横扫"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500021_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500022": {
+      "id": 500022,
+      "iconography_num": 83,
+      "in_codex": true,
+      "name": "霜刃狼",
+      "name_shiny": "",
+      "name_starcolor": "星彩霜刃狼",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 81,
+      "evo_group_name": "霜刃狼系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "霜刃横扫"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500022_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500023": {
+      "id": 500023,
+      "iconography_num": 12,
+      "in_codex": true,
+      "name": "苗鸡",
+      "name_shiny": "异色苗鸡",
+      "name_starcolor": "星彩苗鸡",
+      "stage": 1,
+      "rare_tier": 3,
+      "evo_group_id": 12,
+      "evo_group_name": "菜鸡系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "扑通变菜"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500023_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500023_s1_1.png"
+    },
+    "500024": {
+      "id": 500024,
+      "iconography_num": 13,
+      "in_codex": true,
+      "name": "菜鸡",
+      "name_shiny": "异色菜鸡",
+      "name_starcolor": "星彩菜鸡",
+      "stage": 3,
+      "rare_tier": 3,
+      "evo_group_id": 12,
+      "evo_group_name": "菜鸡系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "鸡飞叶跳"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500024_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500024_s1_1.png"
+    },
+    "500025": {
+      "id": 500025,
+      "iconography_num": 146,
+      "in_codex": true,
+      "name": "拉加野猪",
+      "name_shiny": "异色拉加野猪",
+      "name_starcolor": "星彩拉加野猪",
+      "stage": 3,
+      "rare_tier": 5,
+      "evo_group_id": 145,
+      "evo_group_name": "铁鬃霸主系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往新芽山谷-狼嚎平原寻找",
+      "signature_skills": [
+        "拉加冲锋"
+      ],
+      "recommended_dims": [
+        "atk",
+        "overlimit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500025_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500025_s1_1.png"
+    },
+    "500026": {
+      "id": 500026,
+      "iconography_num": 192,
+      "in_codex": true,
+      "name": "碧羽灵龙",
+      "name_shiny": "",
+      "name_starcolor": "星彩碧羽灵龙",
+      "stage": 3,
+      "rare_tier": 6,
+      "evo_group_id": 190,
+      "evo_group_name": "碧羽灵龙系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可通过奇波蛋孵化获得",
+      "signature_skills": [
+        "碧灵激流"
+      ],
+      "recommended_dims": [
+        "brk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500026_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500035": {
+      "id": 500035,
+      "iconography_num": 39,
+      "in_codex": true,
+      "name": "叶冠驼",
+      "name_shiny": "异色叶冠驼",
+      "name_starcolor": "星彩叶冠驼",
+      "stage": 3,
+      "rare_tier": 2,
+      "evo_group_id": 39,
+      "evo_group_name": "叶冠驼系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往新芽山谷-迹影崖谷遗迹附近寻找",
+      "signature_skills": [
+        "治愈守护"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500035_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500035_s1_1.png"
+    },
+    "500037": {
+      "id": 500037,
+      "iconography_num": 78,
+      "in_codex": true,
+      "name": "焰羊羊",
+      "name_shiny": "异色焰羊羊",
+      "name_starcolor": "星彩焰羊羊",
+      "stage": 1,
+      "rare_tier": 4,
+      "evo_group_id": 78,
+      "evo_group_name": "炎灼角羊系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "火苗踏击"
+      ],
+      "recommended_dims": [
+        "overlimit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500037_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500037_s1_1.png"
+    },
+    "500038": {
+      "id": 500038,
+      "iconography_num": 79,
+      "in_codex": true,
+      "name": "尾火羊",
+      "name_shiny": "异色尾火羊",
+      "name_starcolor": "星彩尾火羊",
+      "stage": 2,
+      "rare_tier": 4,
+      "evo_group_id": 78,
+      "evo_group_name": "炎灼角羊系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "火焰踏击"
+      ],
+      "recommended_dims": [
+        "overlimit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500038_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500038_s1_1.png"
+    },
+    "500039": {
+      "id": 500039,
+      "iconography_num": 80,
+      "in_codex": true,
+      "name": "炎灼角羊",
+      "name_shiny": "异色炎灼角羊",
+      "name_starcolor": "星彩炎灼角羊",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 78,
+      "evo_group_name": "炎灼角羊系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "爆炎踏击"
+      ],
+      "recommended_dims": [
+        "overlimit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500039_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500039_s1_1.png"
+    },
+    "500040": {
+      "id": 500040,
+      "iconography_num": 160,
+      "in_codex": true,
+      "name": "铁球蜥",
+      "name_shiny": "异色铁球蜥",
+      "name_starcolor": "星彩铁球蜥",
+      "stage": 1,
+      "rare_tier": 5,
+      "evo_group_id": 160,
+      "evo_group_name": "角斗蜥系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "尾锤击"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500040_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500040_s1_1.png"
+    },
+    "500041": {
+      "id": 500041,
+      "iconography_num": 161,
+      "in_codex": true,
+      "name": "三角蜥",
+      "name_shiny": "异色三角蜥",
+      "name_starcolor": "星彩三角蜥",
+      "stage": 2,
+      "rare_tier": 5,
+      "evo_group_id": 160,
+      "evo_group_name": "角斗蜥系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "砸地锤击"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500041_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500041_s1_1.png"
+    },
+    "500042": {
+      "id": 500042,
+      "iconography_num": 162,
+      "in_codex": true,
+      "name": "角斗蜥",
+      "name_shiny": "异色角斗蜥",
+      "name_starcolor": "星彩角斗蜥",
+      "stage": 4,
+      "rare_tier": 6,
+      "evo_group_id": 160,
+      "evo_group_name": "角斗蜥系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往新芽山谷-倚风林地寻找",
+      "signature_skills": [
+        "角斗重锤"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500042_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500042_s1_1.png"
+    },
+    "500043": {
+      "id": 500043,
+      "iconography_num": 168,
+      "in_codex": true,
+      "name": "小浮蝶",
+      "name_shiny": "异色小浮蝶|异色小浮蝶|异色小浮蝶",
+      "name_starcolor": "星彩小浮蝶",
+      "stage": 1,
+      "rare_tier": 5,
+      "evo_group_id": 168,
+      "evo_group_name": "森彩灵蝶系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "蝶磷粉"
+      ],
+      "recommended_dims": [
+        "atk",
+        "overlimit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500043_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500043_s1_1.png|UI/Icon/PetPixelIcon/tex_icon_pet_500043_s2_1.png|UI/Icon/PetPixelIcon/tex_icon_pet_500043_s3_1.png"
+    },
+    "500044": {
+      "id": 500044,
+      "iconography_num": 169,
+      "in_codex": true,
+      "name": "浮蝶",
+      "name_shiny": "异色浮蝶|异色浮蝶|异色浮蝶",
+      "name_starcolor": "星彩浮蝶",
+      "stage": 2,
+      "rare_tier": 5,
+      "evo_group_id": 168,
+      "evo_group_name": "森彩灵蝶系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "浮蝶磷粉"
+      ],
+      "recommended_dims": [
+        "atk",
+        "overlimit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500044_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500044_s1_1.png|UI/Icon/PetPixelIcon/tex_icon_pet_500044_s2_1.png|UI/Icon/PetPixelIcon/tex_icon_pet_500044_s3_1.png"
+    },
+    "500045": {
+      "id": 500045,
+      "iconography_num": 170,
+      "in_codex": true,
+      "name": "幻蝶",
+      "name_shiny": "异色幻蝶|异色幻蝶|异色幻蝶",
+      "name_starcolor": "星彩幻蝶",
+      "stage": 3,
+      "rare_tier": 5,
+      "evo_group_id": 168,
+      "evo_group_name": "森彩灵蝶系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "幻蝶磷粉"
+      ],
+      "recommended_dims": [
+        "atk",
+        "overlimit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500045_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500045_s1_1.png|UI/Icon/PetPixelIcon/tex_icon_pet_500045_s2_1.png|UI/Icon/PetPixelIcon/tex_icon_pet_500045_s3_1.png"
+    },
+    "500046": {
+      "id": 500046,
+      "iconography_num": 43,
+      "in_codex": true,
+      "name": "木灵苞",
+      "name_shiny": "异色木灵苞",
+      "name_starcolor": "星彩木灵苞",
+      "stage": 1,
+      "rare_tier": 2,
+      "evo_group_id": 43,
+      "evo_group_name": "蔓音花系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "木苞生长"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500046_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500046_s1_1.png"
+    },
+    "500047": {
+      "id": 500047,
+      "iconography_num": 44,
+      "in_codex": true,
+      "name": "木灵朵",
+      "name_shiny": "异色木灵朵",
+      "name_starcolor": "星彩木灵朵",
+      "stage": 2,
+      "rare_tier": 2,
+      "evo_group_id": 43,
+      "evo_group_name": "蔓音花系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "灵朵绽放"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500047_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500047_s1_1.png"
+    },
+    "500048": {
+      "id": 500048,
+      "iconography_num": 45,
+      "in_codex": true,
+      "name": "蔓音花",
+      "name_shiny": "异色蔓音花",
+      "name_starcolor": "星彩蔓音花",
+      "stage": 3,
+      "rare_tier": 2,
+      "evo_group_id": 43,
+      "evo_group_name": "蔓音花系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "蔓音回响"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500048_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500048_s1_1.png"
+    },
+    "500051": {
+      "id": 500051,
+      "iconography_num": 103,
+      "in_codex": true,
+      "name": "岩甲蜥",
+      "name_shiny": "",
+      "name_starcolor": "星彩岩甲蜥",
+      "stage": 1,
+      "rare_tier": 4,
+      "evo_group_id": 103,
+      "evo_group_name": "钻山蜥系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "岩甲突击"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500051_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500052": {
+      "id": 500052,
+      "iconography_num": 104,
+      "in_codex": true,
+      "name": "穿甲蜥",
+      "name_shiny": "",
+      "name_starcolor": "星彩穿甲蜥",
+      "stage": 2,
+      "rare_tier": 4,
+      "evo_group_id": 103,
+      "evo_group_name": "钻山蜥系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "穿甲突击"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500052_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500053": {
+      "id": 500053,
+      "iconography_num": 105,
+      "in_codex": true,
+      "name": "钻山蜥",
+      "name_shiny": "",
+      "name_starcolor": "星彩钻山蜥",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 103,
+      "evo_group_name": "钻山蜥系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往新芽山谷-缘岩山地寻找",
+      "signature_skills": [
+        "钻山猛击"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500053_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500054": {
+      "id": 500054,
+      "iconography_num": 184,
+      "in_codex": true,
+      "name": "鹰嘴兽",
+      "name_shiny": "",
+      "name_starcolor": "星彩鹰嘴兽",
+      "stage": 1,
+      "rare_tier": 6,
+      "evo_group_id": 184,
+      "evo_group_name": "风翼狮鹫系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "羽翼冲击"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500054_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500055": {
+      "id": 500055,
+      "iconography_num": 185,
+      "in_codex": true,
+      "name": "小狮鹫",
+      "name_shiny": "",
+      "name_starcolor": "星彩小狮鹫",
+      "stage": 2,
+      "rare_tier": 6,
+      "evo_group_id": 184,
+      "evo_group_name": "风翼狮鹫系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "暴风翎羽"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500055_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500056": {
+      "id": 500056,
+      "iconography_num": 186,
+      "in_codex": true,
+      "name": "风翼狮鹫",
+      "name_shiny": "",
+      "name_starcolor": "星彩风翼狮鹫",
+      "stage": 3,
+      "rare_tier": 6,
+      "evo_group_id": 184,
+      "evo_group_name": "风翼狮鹫系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "疾风圣羽"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500056_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500057": {
+      "id": 500057,
+      "iconography_num": 145,
+      "in_codex": true,
+      "name": "猪古力",
+      "name_shiny": "异色猪古力",
+      "name_starcolor": "星彩猪古力",
+      "stage": 1,
+      "rare_tier": 5,
+      "evo_group_id": 145,
+      "evo_group_name": "铁鬃霸主系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "猪突猛进"
+      ],
+      "recommended_dims": [
+        "atk",
+        "overlimit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500057_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500057_s1_1.png"
+    },
+    "500058": {
+      "id": 500058,
+      "iconography_num": 87,
+      "in_codex": true,
+      "name": "焰翎龙",
+      "name_shiny": "",
+      "name_starcolor": "星彩焰翎龙",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 87,
+      "evo_group_name": "焰翎龙系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往新芽山谷-狼嚎平原寻找",
+      "signature_skills": [
+        "焰翎利箭"
+      ],
+      "recommended_dims": [
+        "overlimit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500058_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500061": {
+      "id": 500061,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "谜狼",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 1,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": false,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [],
+      "recommended_dims": [],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500061_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500062": {
+      "id": 500062,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "黯灵狼",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": false,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [],
+      "recommended_dims": [],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500062_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500063": {
+      "id": 500063,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "厄卒",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": false,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [],
+      "recommended_dims": [],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500063_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500064": {
+      "id": 500064,
+      "iconography_num": 52,
+      "in_codex": true,
+      "name": "柔风鹰",
+      "name_shiny": "",
+      "name_starcolor": "星彩柔风鹰",
+      "stage": 1,
+      "rare_tier": 4,
+      "evo_group_id": 52,
+      "evo_group_name": "风剪鹰系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "柔风飞刃"
+      ],
+      "recommended_dims": [
+        "brk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500064_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500065": {
+      "id": 500065,
+      "iconography_num": 54,
+      "in_codex": true,
+      "name": "风剪鹰",
+      "name_shiny": "",
+      "name_starcolor": "星彩风剪鹰",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 52,
+      "evo_group_name": "风剪鹰系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往新芽山谷-缘岩山地寻找",
+      "signature_skills": [
+        "风锐翼展"
+      ],
+      "recommended_dims": [
+        "brk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500065_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500066": {
+      "id": 500066,
+      "iconography_num": 112,
+      "in_codex": true,
+      "name": "兔耳鳐",
+      "name_shiny": "异色兔耳鳐",
+      "name_starcolor": "星彩兔耳鳐",
+      "stage": 1,
+      "rare_tier": 4,
+      "evo_group_id": 112,
+      "evo_group_name": "星鳐系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "水流射击"
+      ],
+      "recommended_dims": [
+        "overlimit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500066_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500066_s1_1.png"
+    },
+    "500067": {
+      "id": 500067,
+      "iconography_num": 113,
+      "in_codex": true,
+      "name": "飞鳐",
+      "name_shiny": "异色飞鳐",
+      "name_starcolor": "星彩飞鳐",
+      "stage": 2,
+      "rare_tier": 4,
+      "evo_group_id": 112,
+      "evo_group_name": "星鳐系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "分裂水流"
+      ],
+      "recommended_dims": [
+        "overlimit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500067_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500067_s1_1.png"
+    },
+    "500068": {
+      "id": 500068,
+      "iconography_num": 114,
+      "in_codex": true,
+      "name": "星鳐",
+      "name_shiny": "异色星鳐",
+      "name_starcolor": "星彩星鳐",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 112,
+      "evo_group_name": "星鳐系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往新芽山谷-迹影崖谷北部寻找",
+      "signature_skills": [
+        "水流激涌"
+      ],
+      "recommended_dims": [
+        "overlimit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500068_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500068_s1_1.png"
+    },
+    "500069": {
+      "id": 500069,
+      "iconography_num": 176,
+      "in_codex": true,
+      "name": "导电螳",
+      "name_shiny": "",
+      "name_starcolor": "星彩导电螳",
+      "stage": 1,
+      "rare_tier": 6,
+      "evo_group_id": 176,
+      "evo_group_name": "电锯螳系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "稚气回旋"
+      ],
+      "recommended_dims": [
+        "overlimit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500069_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500070": {
+      "id": 500070,
+      "iconography_num": 177,
+      "in_codex": true,
+      "name": "电锯螳",
+      "name_shiny": "",
+      "name_starcolor": "星彩电锯螳",
+      "stage": 3,
+      "rare_tier": 6,
+      "evo_group_id": 176,
+      "evo_group_name": "电锯螳系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可通过奇波蛋孵化获得",
+      "signature_skills": [
+        "雷暴旋风"
+      ],
+      "recommended_dims": [
+        "overlimit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500070_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500071": {
+      "id": 500071,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "塔娜",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [],
+      "recommended_dims": [],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500071_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500072": {
+      "id": 500072,
+      "iconography_num": 83,
+      "in_codex": true,
+      "name": "乌尔",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 900831,
+      "evo_group_name": "霜刃狼系",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "极寒冲刺"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500072_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500075": {
+      "id": 500075,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "小猪包",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 1,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500078": {
+      "id": 500078,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "游星天马",
+      "name_shiny": "",
+      "name_starcolor": "星彩游星天马",
+      "stage": 3,
+      "rare_tier": 5,
+      "evo_group_id": 165,
+      "evo_group_name": "游星天马系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [],
+      "recommended_dims": [],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500078_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500079": {
+      "id": 500079,
+      "iconography_num": 178,
+      "in_codex": true,
+      "name": "雪球",
+      "name_shiny": "",
+      "name_starcolor": "星彩雪球",
+      "stage": 1,
+      "rare_tier": 6,
+      "evo_group_id": 178,
+      "evo_group_name": "碎冰兔系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "雪言"
+      ],
+      "recommended_dims": [
+        "brk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500079_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500080": {
+      "id": 500080,
+      "iconography_num": 179,
+      "in_codex": true,
+      "name": "绒耳",
+      "name_shiny": "",
+      "name_starcolor": "星彩绒耳",
+      "stage": 2,
+      "rare_tier": 6,
+      "evo_group_id": 178,
+      "evo_group_name": "碎冰兔系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "雪咒"
+      ],
+      "recommended_dims": [
+        "brk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500080_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500081": {
+      "id": 500081,
+      "iconography_num": 180,
+      "in_codex": true,
+      "name": "碎冰兔",
+      "name_shiny": "",
+      "name_starcolor": "星彩碎冰兔",
+      "stage": 3,
+      "rare_tier": 6,
+      "evo_group_id": 178,
+      "evo_group_name": "碎冰兔系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "雪律"
+      ],
+      "recommended_dims": [
+        "brk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500081_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500082": {
+      "id": 500082,
+      "iconography_num": 164,
+      "in_codex": true,
+      "name": "雷冠牦",
+      "name_shiny": "",
+      "name_starcolor": "星彩雷冠牦",
+      "stage": 4,
+      "rare_tier": 5,
+      "evo_group_id": 163,
+      "evo_group_name": "雷冠牦系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往弗利斯城邦-融冬湖寻找",
+      "signature_skills": [
+        "雷冠之力"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500082_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500083": {
+      "id": 500083,
+      "iconography_num": 100,
+      "in_codex": true,
+      "name": "滚地犰",
+      "name_shiny": "",
+      "name_starcolor": "星彩滚地犰",
+      "stage": 1,
+      "rare_tier": 4,
+      "evo_group_id": 100,
+      "evo_group_name": "熔岩犰系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "火热跃击"
+      ],
+      "recommended_dims": [
+        "def"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500083_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500084": {
+      "id": 500084,
+      "iconography_num": 101,
+      "in_codex": true,
+      "name": "覆甲犰",
+      "name_shiny": "",
+      "name_starcolor": "星彩覆甲犰",
+      "stage": 2,
+      "rare_tier": 4,
+      "evo_group_id": 100,
+      "evo_group_name": "熔岩犰系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "炎火跃击"
+      ],
+      "recommended_dims": [
+        "def"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500084_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500085": {
+      "id": 500085,
+      "iconography_num": 102,
+      "in_codex": true,
+      "name": "熔岩犰",
+      "name_shiny": "",
+      "name_starcolor": "星彩熔岩犰",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 100,
+      "evo_group_name": "熔岩犰系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "炽火陨星"
+      ],
+      "recommended_dims": [
+        "def"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500085_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500091": {
+      "id": 500091,
+      "iconography_num": 145,
+      "in_codex": true,
+      "name": "拱拱",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 1,
+      "rare_tier": 5,
+      "evo_group_id": 90145,
+      "evo_group_name": "铁鬃霸主系",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": true,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "猪突猛进"
+      ],
+      "recommended_dims": [
+        "atk",
+        "overlimit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500091_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500092": {
+      "id": 500092,
+      "iconography_num": 55,
+      "in_codex": true,
+      "name": "伶牙狼",
+      "name_shiny": "",
+      "name_starcolor": "星彩伶牙狼",
+      "stage": 1,
+      "rare_tier": 3,
+      "evo_group_id": 55,
+      "evo_group_name": "迅狼系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "螺旋风刃"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500092_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500093": {
+      "id": 500093,
+      "iconography_num": 18,
+      "in_codex": true,
+      "name": "目绒兔",
+      "name_shiny": "异色目绒兔",
+      "name_starcolor": "星彩目绒兔",
+      "stage": 3,
+      "rare_tier": 3,
+      "evo_group_id": 18,
+      "evo_group_name": "目绒兔系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "紧急治疗"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500093_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500093_s1_1.png"
+    },
+    "500095": {
+      "id": 500095,
+      "iconography_num": 69,
+      "in_codex": true,
+      "name": "雾粘蛙",
+      "name_shiny": "",
+      "name_starcolor": "星彩雾粘蛙",
+      "stage": 1,
+      "rare_tier": 3,
+      "evo_group_id": 69,
+      "evo_group_name": "雾球蛙系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "烟雾毒舌"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500095_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500096": {
+      "id": 500096,
+      "iconography_num": 70,
+      "in_codex": true,
+      "name": "雾球蛙",
+      "name_shiny": "",
+      "name_starcolor": "星彩雾球蛙",
+      "stage": 3,
+      "rare_tier": 3,
+      "evo_group_id": 69,
+      "evo_group_name": "雾球蛙系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往新芽山谷-雾叶密林寻找",
+      "signature_skills": [
+        "雾球毒舌"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500096_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500097": {
+      "id": 500097,
+      "iconography_num": 133,
+      "in_codex": true,
+      "name": "水岩灵",
+      "name_shiny": "",
+      "name_starcolor": "星彩水岩灵",
+      "stage": 1,
+      "rare_tier": 5,
+      "evo_group_id": 133,
+      "evo_group_name": "水岩卫系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "水波冲击"
+      ],
+      "recommended_dims": [
+        "def"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500097_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500098": {
+      "id": 500098,
+      "iconography_num": 134,
+      "in_codex": true,
+      "name": "水岩卫",
+      "name_shiny": "",
+      "name_starcolor": "星彩水岩卫",
+      "stage": 3,
+      "rare_tier": 5,
+      "evo_group_id": 133,
+      "evo_group_name": "水岩卫系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "水波奔涌"
+      ],
+      "recommended_dims": [
+        "def"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500098_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500110": {
+      "id": 500110,
+      "iconography_num": 190,
+      "in_codex": true,
+      "name": "宝蓝雏龙",
+      "name_shiny": "",
+      "name_starcolor": "星彩宝蓝雏龙",
+      "stage": 1,
+      "rare_tier": 6,
+      "evo_group_id": 190,
+      "evo_group_name": "碧羽灵龙系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "灵龙漩水"
+      ],
+      "recommended_dims": [
+        "brk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500110_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500111": {
+      "id": 500111,
+      "iconography_num": 191,
+      "in_codex": true,
+      "name": "碧空幼龙",
+      "name_shiny": "",
+      "name_starcolor": "星彩碧空幼龙",
+      "stage": 2,
+      "rare_tier": 6,
+      "evo_group_id": 190,
+      "evo_group_name": "碧羽灵龙系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "碧蓝奔流"
+      ],
+      "recommended_dims": [
+        "brk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500111_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500114": {
+      "id": 500114,
+      "iconography_num": 29,
+      "in_codex": true,
+      "name": "冰灵仔",
+      "name_shiny": "",
+      "name_starcolor": "星彩冰灵仔",
+      "stage": 1,
+      "rare_tier": 1,
+      "evo_group_id": 29,
+      "evo_group_name": "霜灵偶系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "寒气"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500114_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500115": {
+      "id": 500115,
+      "iconography_num": 30,
+      "in_codex": true,
+      "name": "冰灵偶",
+      "name_shiny": "",
+      "name_starcolor": "星彩冰灵偶",
+      "stage": 2,
+      "rare_tier": 1,
+      "evo_group_id": 29,
+      "evo_group_name": "霜灵偶系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "冰灵寒气"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500115_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500116": {
+      "id": 500116,
+      "iconography_num": 31,
+      "in_codex": true,
+      "name": "霜灵偶",
+      "name_shiny": "",
+      "name_starcolor": "星彩霜灵偶",
+      "stage": 3,
+      "rare_tier": 1,
+      "evo_group_id": 29,
+      "evo_group_name": "霜灵偶系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "霜灵寒域"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500116_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500117": {
+      "id": 500117,
+      "iconography_num": 115,
+      "in_codex": true,
+      "name": "小星喵",
+      "name_shiny": "",
+      "name_starcolor": "星彩小星喵",
+      "stage": 1,
+      "rare_tier": 4,
+      "evo_group_id": 115,
+      "evo_group_name": "落星猫系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "星光迸发"
+      ],
+      "recommended_dims": [
+        "overlimit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500117_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500118": {
+      "id": 500118,
+      "iconography_num": 116,
+      "in_codex": true,
+      "name": "落星猫",
+      "name_shiny": "",
+      "name_starcolor": "星彩落星猫",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 115,
+      "evo_group_name": "落星猫系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往弗利斯城邦-丰饶谷地-东南方向寻找",
+      "signature_skills": [
+        "星光璀璨"
+      ],
+      "recommended_dims": [
+        "overlimit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500118_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500120": {
+      "id": 500120,
+      "iconography_num": 38,
+      "in_codex": true,
+      "name": "哈加",
+      "name_shiny": "异色哈加",
+      "name_starcolor": "星彩哈加",
+      "stage": 3,
+      "rare_tier": 2,
+      "evo_group_id": 38,
+      "evo_group_name": "哈加系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "哈加冲锋"
+      ],
+      "recommended_dims": [
+        "atk",
+        "overlimit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500120_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500120_s1_1.png"
+    },
+    "500123": {
+      "id": 500123,
+      "iconography_num": 40,
+      "in_codex": true,
+      "name": "风灵苞",
+      "name_shiny": "",
+      "name_starcolor": "星彩风灵苞",
+      "stage": 1,
+      "rare_tier": 2,
+      "evo_group_id": 40,
+      "evo_group_name": "岚音花系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "飞绒风苞"
+      ],
+      "recommended_dims": [
+        "overlimit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500123_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500124": {
+      "id": 500124,
+      "iconography_num": 41,
+      "in_codex": true,
+      "name": "风灵朵",
+      "name_shiny": "",
+      "name_starcolor": "星彩风灵朵",
+      "stage": 2,
+      "rare_tier": 2,
+      "evo_group_id": 40,
+      "evo_group_name": "岚音花系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "飞绒风域"
+      ],
+      "recommended_dims": [
+        "overlimit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500124_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500125": {
+      "id": 500125,
+      "iconography_num": 42,
+      "in_codex": true,
+      "name": "岚音花",
+      "name_shiny": "",
+      "name_starcolor": "星彩岚音花",
+      "stage": 3,
+      "rare_tier": 2,
+      "evo_group_id": 40,
+      "evo_group_name": "岚音花系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往新芽山谷-迹影崖谷寻找",
+      "signature_skills": [
+        "飞绒漫舞"
+      ],
+      "recommended_dims": [
+        "overlimit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500125_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500126": {
+      "id": 500126,
+      "iconography_num": 23,
+      "in_codex": true,
+      "name": "风灵仔",
+      "name_shiny": "",
+      "name_starcolor": "星彩风灵仔",
+      "stage": 1,
+      "rare_tier": 1,
+      "evo_group_id": 23,
+      "evo_group_name": "岚灵偶系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "烈风"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500126_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500127": {
+      "id": 500127,
+      "iconography_num": 24,
+      "in_codex": true,
+      "name": "风灵偶",
+      "name_shiny": "",
+      "name_starcolor": "星彩风灵偶",
+      "stage": 2,
+      "rare_tier": 1,
+      "evo_group_id": 23,
+      "evo_group_name": "岚灵偶系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "灵偶烈风"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500127_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500128": {
+      "id": 500128,
+      "iconography_num": 25,
+      "in_codex": true,
+      "name": "岚灵偶",
+      "name_shiny": "",
+      "name_starcolor": "星彩岚灵偶",
+      "stage": 3,
+      "rare_tier": 1,
+      "evo_group_id": 23,
+      "evo_group_name": "岚灵偶系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "激岚烈风"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500128_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500129": {
+      "id": 500129,
+      "iconography_num": 66,
+      "in_codex": true,
+      "name": "呼姆猴",
+      "name_shiny": "",
+      "name_starcolor": "星彩呼姆猴",
+      "stage": 1,
+      "rare_tier": 4,
+      "evo_group_id": 66,
+      "evo_group_name": "环影猴系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "稚猴抓"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500129_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500130": {
+      "id": 500130,
+      "iconography_num": 67,
+      "in_codex": true,
+      "name": "环尾猴",
+      "name_shiny": "",
+      "name_starcolor": "星彩环尾猴",
+      "stage": 2,
+      "rare_tier": 4,
+      "evo_group_id": 66,
+      "evo_group_name": "环影猴系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "连抓带扫"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500130_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500131": {
+      "id": 500131,
+      "iconography_num": 68,
+      "in_codex": true,
+      "name": "环影猴",
+      "name_shiny": "",
+      "name_starcolor": "星彩环影猴",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 66,
+      "evo_group_name": "环影猴系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "环影连击"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500131_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500132": {
+      "id": 500132,
+      "iconography_num": 10,
+      "in_codex": true,
+      "name": "嘟噜",
+      "name_shiny": "异色嘟噜",
+      "name_starcolor": "星彩嘟噜",
+      "stage": 3,
+      "rare_tier": 1,
+      "evo_group_id": 10,
+      "evo_group_name": "嘟噜系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "一地嘟噜毛"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500132_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500132_s1_1.png"
+    },
+    "500133": {
+      "id": 500133,
+      "iconography_num": 57,
+      "in_codex": true,
+      "name": "加多利",
+      "name_shiny": "异色加多利",
+      "name_starcolor": "星彩加多利",
+      "stage": 1,
+      "rare_tier": 3,
+      "evo_group_id": 57,
+      "evo_group_name": "加杜系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "援护之助"
+      ],
+      "recommended_dims": [
+        "def",
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500133_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500133_s1_1.png"
+    },
+    "500134": {
+      "id": 500134,
+      "iconography_num": 58,
+      "in_codex": true,
+      "name": "加杜",
+      "name_shiny": "异色加杜",
+      "name_starcolor": "星彩加杜",
+      "stage": 3,
+      "rare_tier": 3,
+      "evo_group_id": 57,
+      "evo_group_name": "加杜系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往新芽山谷-狼嚎平原寻找",
+      "signature_skills": [
+        "援护之域"
+      ],
+      "recommended_dims": [
+        "def",
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500134_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500134_s1_1.png"
+    },
+    "500135": {
+      "id": 500135,
+      "iconography_num": 98,
+      "in_codex": true,
+      "name": "普隆",
+      "name_shiny": "",
+      "name_starcolor": "星彩普隆",
+      "stage": 1,
+      "rare_tier": 4,
+      "evo_group_id": 98,
+      "evo_group_name": "磐甲兽系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "护甲冲撞"
+      ],
+      "recommended_dims": [
+        "brk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500135_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500137": {
+      "id": 500137,
+      "iconography_num": 99,
+      "in_codex": true,
+      "name": "磐甲兽",
+      "name_shiny": "",
+      "name_starcolor": "星彩磐甲兽",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 98,
+      "evo_group_name": "磐甲兽系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "护甲冲锋"
+      ],
+      "recommended_dims": [
+        "brk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500137_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500138": {
+      "id": 500138,
+      "iconography_num": 106,
+      "in_codex": true,
+      "name": "红宝虫",
+      "name_shiny": "",
+      "name_starcolor": "星彩红宝虫",
+      "stage": 1,
+      "rare_tier": 4,
+      "evo_group_id": 106,
+      "evo_group_name": "炎晶甲系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "宝石飞射"
+      ],
+      "recommended_dims": [
+        "hp",
+        "def"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500138_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500139": {
+      "id": 500139,
+      "iconography_num": 107,
+      "in_codex": true,
+      "name": "赤晶甲",
+      "name_shiny": "",
+      "name_starcolor": "星彩赤晶甲",
+      "stage": 2,
+      "rare_tier": 4,
+      "evo_group_id": 106,
+      "evo_group_name": "炎晶甲系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "赤晶飞射"
+      ],
+      "recommended_dims": [
+        "hp",
+        "def"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500139_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500140": {
+      "id": 500140,
+      "iconography_num": 108,
+      "in_codex": true,
+      "name": "炎晶甲",
+      "name_shiny": "",
+      "name_starcolor": "星彩炎晶甲",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 106,
+      "evo_group_name": "炎晶甲系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往新芽山谷-狼嚎平原寻找",
+      "signature_skills": [
+        "炎晶爆袭"
+      ],
+      "recommended_dims": [
+        "hp",
+        "def"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500140_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500147": {
+      "id": 500147,
+      "iconography_num": 26,
+      "in_codex": true,
+      "name": "木灵仔",
+      "name_shiny": "",
+      "name_starcolor": "星彩木灵仔",
+      "stage": 1,
+      "rare_tier": 1,
+      "evo_group_id": 26,
+      "evo_group_name": "蔓灵偶系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "枝蔓"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500147_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500148": {
+      "id": 500148,
+      "iconography_num": 27,
+      "in_codex": true,
+      "name": "木灵偶",
+      "name_shiny": "",
+      "name_starcolor": "星彩木灵偶",
+      "stage": 2,
+      "rare_tier": 1,
+      "evo_group_id": 26,
+      "evo_group_name": "蔓灵偶系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "突袭枝蔓"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500148_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500149": {
+      "id": 500149,
+      "iconography_num": 28,
+      "in_codex": true,
+      "name": "蔓灵偶",
+      "name_shiny": "",
+      "name_starcolor": "星彩蔓灵偶",
+      "stage": 3,
+      "rare_tier": 1,
+      "evo_group_id": 26,
+      "evo_group_name": "蔓灵偶系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "繁生枝蔓"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500149_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500156": {
+      "id": 500156,
+      "iconography_num": 49,
+      "in_codex": true,
+      "name": "火花雀",
+      "name_shiny": "异色火花雀",
+      "name_starcolor": "星彩火花雀",
+      "stage": 1,
+      "rare_tier": 3,
+      "evo_group_id": 49,
+      "evo_group_name": "火烈鹰系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "火花旋风"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500156_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500156_s1_1.png"
+    },
+    "500157": {
+      "id": 500157,
+      "iconography_num": 50,
+      "in_codex": true,
+      "name": "焰火雀",
+      "name_shiny": "异色焰火雀",
+      "name_starcolor": "星彩焰火雀",
+      "stage": 2,
+      "rare_tier": 3,
+      "evo_group_id": 49,
+      "evo_group_name": "火烈鹰系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "焰火旋风"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500157_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500157_s1_1.png"
+    },
+    "500158": {
+      "id": 500158,
+      "iconography_num": 51,
+      "in_codex": true,
+      "name": "火烈鹰",
+      "name_shiny": "异色火烈鹰",
+      "name_starcolor": "星彩火烈鹰",
+      "stage": 3,
+      "rare_tier": 3,
+      "evo_group_id": 49,
+      "evo_group_name": "火烈鹰系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往新芽山谷-缘岩山地寻找",
+      "signature_skills": [
+        "烈火龙卷"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500158_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500158_s1_1.png"
+    },
+    "500164": {
+      "id": 500164,
+      "iconography_num": 46,
+      "in_codex": true,
+      "name": "雷灵苞",
+      "name_shiny": "",
+      "name_starcolor": "星彩雷灵苞",
+      "stage": 1,
+      "rare_tier": 2,
+      "evo_group_id": 46,
+      "evo_group_name": "电音花系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "雷灵旋律"
+      ],
+      "recommended_dims": [
+        "atk",
+        "overlimit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500164_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500165": {
+      "id": 500165,
+      "iconography_num": 47,
+      "in_codex": true,
+      "name": "雷灵朵",
+      "name_shiny": "",
+      "name_starcolor": "星彩雷灵朵",
+      "stage": 2,
+      "rare_tier": 2,
+      "evo_group_id": 46,
+      "evo_group_name": "电音花系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "雷鸣协奏"
+      ],
+      "recommended_dims": [
+        "atk",
+        "overlimit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500165_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500166": {
+      "id": 500166,
+      "iconography_num": 48,
+      "in_codex": true,
+      "name": "电音花",
+      "name_shiny": "",
+      "name_starcolor": "星彩电音花",
+      "stage": 3,
+      "rare_tier": 2,
+      "evo_group_id": 46,
+      "evo_group_name": "电音花系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往新芽山谷-雾叶密林东部寻找",
+      "signature_skills": [
+        "雷音乐章"
+      ],
+      "recommended_dims": [
+        "atk",
+        "overlimit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500166_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500167": {
+      "id": 500167,
+      "iconography_num": 166,
+      "in_codex": true,
+      "name": "幼雷爪翼",
+      "name_shiny": "",
+      "name_starcolor": "星彩幼雷爪翼",
+      "stage": 1,
+      "rare_tier": 5,
+      "evo_group_id": 166,
+      "evo_group_name": "霆羽兽系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "引雷"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500167_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500168": {
+      "id": 500168,
+      "iconography_num": 167,
+      "in_codex": true,
+      "name": "霆羽兽",
+      "name_shiny": "",
+      "name_starcolor": "星彩霆羽兽",
+      "stage": 3,
+      "rare_tier": 5,
+      "evo_group_id": 166,
+      "evo_group_name": "霆羽兽系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可通过奇波蛋孵化获得",
+      "signature_skills": [
+        "雷霆闪击"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500168_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500173": {
+      "id": 500173,
+      "iconography_num": 35,
+      "in_codex": true,
+      "name": "雷灵仔",
+      "name_shiny": "",
+      "name_starcolor": "星彩雷灵仔",
+      "stage": 1,
+      "rare_tier": 1,
+      "evo_group_id": 35,
+      "evo_group_name": "电灵偶系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "雷环"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500173_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500174": {
+      "id": 500174,
+      "iconography_num": 36,
+      "in_codex": true,
+      "name": "雷灵偶",
+      "name_shiny": "",
+      "name_starcolor": "星彩雷灵偶",
+      "stage": 2,
+      "rare_tier": 1,
+      "evo_group_id": 35,
+      "evo_group_name": "电灵偶系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "灵偶雷环"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500174_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500175": {
+      "id": 500175,
+      "iconography_num": 37,
+      "in_codex": true,
+      "name": "电灵偶",
+      "name_shiny": "",
+      "name_starcolor": "星彩电灵偶",
+      "stage": 3,
+      "rare_tier": 1,
+      "evo_group_id": 35,
+      "evo_group_name": "电灵偶系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往新芽山谷-雾叶密林寻找",
+      "signature_skills": [
+        "惊骇雷环"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500175_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500179": {
+      "id": 500179,
+      "iconography_num": 119,
+      "in_codex": true,
+      "name": "竖耳蝠",
+      "name_shiny": "",
+      "name_starcolor": "星彩竖耳蝠",
+      "stage": 1,
+      "rare_tier": 4,
+      "evo_group_id": 119,
+      "evo_group_name": "笑面蝠系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "音波"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500179_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500180": {
+      "id": 500180,
+      "iconography_num": 120,
+      "in_codex": true,
+      "name": "嘻哈蝠",
+      "name_shiny": "",
+      "name_starcolor": "星彩嘻哈蝠",
+      "stage": 2,
+      "rare_tier": 4,
+      "evo_group_id": 119,
+      "evo_group_name": "笑面蝠系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "喧哗音波"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500180_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500181": {
+      "id": 500181,
+      "iconography_num": 121,
+      "in_codex": true,
+      "name": "笑面蝠",
+      "name_shiny": "",
+      "name_starcolor": "星彩笑面蝠",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 119,
+      "evo_group_name": "笑面蝠系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往弗利斯城邦-迷迹森林寻找",
+      "signature_skills": [
+        "汹涌音波"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500181_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500182": {
+      "id": 500182,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "土灵仔",
+      "name_shiny": "",
+      "name_starcolor": "星彩土灵仔",
+      "stage": 1,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [],
+      "recommended_dims": [],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500182_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500185": {
+      "id": 500185,
+      "iconography_num": 171,
+      "in_codex": true,
+      "name": "森彩灵蝶",
+      "name_shiny": "异色森彩灵蝶|异色森彩灵蝶|异色森彩灵蝶",
+      "name_starcolor": "星彩森彩灵蝶",
+      "stage": 4,
+      "rare_tier": 6,
+      "evo_group_id": 168,
+      "evo_group_name": "森彩灵蝶系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往新芽山谷-雾叶密林寻找",
+      "signature_skills": [
+        "幻惑之风"
+      ],
+      "recommended_dims": [
+        "atk",
+        "overlimit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500185_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500185_s1_1.png|UI/Icon/PetPixelIcon/tex_icon_pet_500185_s2_1.png|UI/Icon/PetPixelIcon/tex_icon_pet_500185_s3_1.png"
+    },
+    "500186": {
+      "id": 500186,
+      "iconography_num": 137,
+      "in_codex": true,
+      "name": "布鲁达",
+      "name_shiny": "异色布鲁达",
+      "name_starcolor": "星彩布鲁达",
+      "stage": 1,
+      "rare_tier": 5,
+      "evo_group_id": 137,
+      "evo_group_name": "蓝羽西格尼系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "激浪旋冲"
+      ],
+      "recommended_dims": [
+        "brk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500186_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500186_s1_1.png"
+    },
+    "500187": {
+      "id": 500187,
+      "iconography_num": 138,
+      "in_codex": true,
+      "name": "蓝羽西格尼",
+      "name_shiny": "异色蓝羽西格尼",
+      "name_starcolor": "星彩蓝羽西格尼",
+      "stage": 3,
+      "rare_tier": 5,
+      "evo_group_id": 137,
+      "evo_group_name": "蓝羽西格尼系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往弗利斯城邦-融冬湖寻找",
+      "signature_skills": [
+        "羽舞旋击"
+      ],
+      "recommended_dims": [
+        "brk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500187_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500187_s1_1.png"
+    },
+    "500206": {
+      "id": 500206,
+      "iconography_num": 62,
+      "in_codex": true,
+      "name": "驮驮龙",
+      "name_shiny": "异色驮驮龙",
+      "name_starcolor": "星彩驮驮龙",
+      "stage": 3,
+      "rare_tier": 3,
+      "evo_group_id": 62,
+      "evo_group_name": "驮驮龙系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往新芽山谷-迹影崖谷遗迹附近寻找",
+      "signature_skills": [
+        "震地回响"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500206_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500206_s1_1.png"
+    },
+    "500207": {
+      "id": 500207,
+      "iconography_num": 59,
+      "in_codex": true,
+      "name": "棕木鹿",
+      "name_shiny": "",
+      "name_starcolor": "星彩棕木鹿",
+      "stage": 1,
+      "rare_tier": 4,
+      "evo_group_id": 59,
+      "evo_group_name": "森境鹿系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "林木之力"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500207_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500208": {
+      "id": 500208,
+      "iconography_num": 60,
+      "in_codex": true,
+      "name": "松野鹿",
+      "name_shiny": "",
+      "name_starcolor": "星彩松野鹿",
+      "stage": 2,
+      "rare_tier": 4,
+      "evo_group_id": 59,
+      "evo_group_name": "森境鹿系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "森野囚笼"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500208_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500209": {
+      "id": 500209,
+      "iconography_num": 61,
+      "in_codex": true,
+      "name": "森境鹿",
+      "name_shiny": "",
+      "name_starcolor": "星彩森境鹿",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 59,
+      "evo_group_name": "森境鹿系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "森境束缚"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500209_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500211": {
+      "id": 500211,
+      "iconography_num": 131,
+      "in_codex": true,
+      "name": "火岩灵",
+      "name_shiny": "",
+      "name_starcolor": "星彩火岩灵",
+      "stage": 1,
+      "rare_tier": 5,
+      "evo_group_id": 131,
+      "evo_group_name": "火岩卫系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "火岩护盾"
+      ],
+      "recommended_dims": [
+        "def"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500211_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500212": {
+      "id": 500212,
+      "iconography_num": 132,
+      "in_codex": true,
+      "name": "火岩卫",
+      "name_shiny": "",
+      "name_starcolor": "星彩火岩卫",
+      "stage": 3,
+      "rare_tier": 5,
+      "evo_group_id": 131,
+      "evo_group_name": "火岩卫系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往新芽山谷-迹影崖谷寻找",
+      "signature_skills": [
+        "爆岩护盾"
+      ],
+      "recommended_dims": [
+        "def"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500212_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500213": {
+      "id": 500213,
+      "iconography_num": 19,
+      "in_codex": true,
+      "name": "菇噜噜",
+      "name_shiny": "异色菇噜噜",
+      "name_starcolor": "星彩菇噜噜",
+      "stage": 3,
+      "rare_tier": 1,
+      "evo_group_id": 19,
+      "evo_group_name": "菇噜噜系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "菇噜噜噜"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500213_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500213_s1_1.png"
+    },
+    "500214": {
+      "id": 500214,
+      "iconography_num": 124,
+      "in_codex": true,
+      "name": "燃喵",
+      "name_shiny": "",
+      "name_starcolor": "星彩燃喵",
+      "stage": 1,
+      "rare_tier": 5,
+      "evo_group_id": 124,
+      "evo_group_name": "烈豹系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "燃火爪"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500214_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500215": {
+      "id": 500215,
+      "iconography_num": 125,
+      "in_codex": true,
+      "name": "炎豹",
+      "name_shiny": "",
+      "name_starcolor": "星彩炎豹",
+      "stage": 2,
+      "rare_tier": 5,
+      "evo_group_id": 124,
+      "evo_group_name": "烈豹系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "爆燃爪"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500215_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500216": {
+      "id": 500216,
+      "iconography_num": 126,
+      "in_codex": true,
+      "name": "烈豹",
+      "name_shiny": "",
+      "name_starcolor": "星彩烈豹",
+      "stage": 3,
+      "rare_tier": 5,
+      "evo_group_id": 124,
+      "evo_group_name": "烈豹系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "爆破爪"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500216_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500220": {
+      "id": 500220,
+      "iconography_num": 199,
+      "in_codex": true,
+      "name": "星云伊欧",
+      "name_shiny": "异色星云伊欧",
+      "name_starcolor": "星彩星云伊欧",
+      "stage": 3,
+      "rare_tier": 9,
+      "evo_group_id": 199,
+      "evo_group_name": "星云伊欧系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往新芽山谷寻找",
+      "signature_skills": [
+        "星云连射"
+      ],
+      "recommended_dims": [
+        "atk",
+        "crit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500220_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500220_s1_1.png"
+    },
+    "500231": {
+      "id": 500231,
+      "iconography_num": 147,
+      "in_codex": true,
+      "name": "铁鬃霸主",
+      "name_shiny": "异色铁鬃霸主",
+      "name_starcolor": "星彩铁鬃霸主",
+      "stage": 4,
+      "rare_tier": 5,
+      "evo_group_id": 145,
+      "evo_group_name": "铁鬃霸主系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往新芽山谷-狼嚎平原寻找",
+      "signature_skills": [
+        "霸主奔袭"
+      ],
+      "recommended_dims": [
+        "atk",
+        "overlimit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500231_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500231_s1_1.png"
+    },
+    "500234": {
+      "id": 500234,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "迷宫哨卫",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": false,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [],
+      "recommended_dims": [],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500234_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500244": {
+      "id": 500244,
+      "iconography_num": 4,
+      "in_codex": true,
+      "name": "焰哞哞",
+      "name_shiny": "",
+      "name_starcolor": "星彩焰哞哞",
+      "stage": 1,
+      "rare_tier": 5,
+      "evo_group_id": 4,
+      "evo_group_name": "烈焰角牛系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "焰哞冲击"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500244_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500245": {
+      "id": 500245,
+      "iconography_num": 5,
+      "in_codex": true,
+      "name": "焰牛牛",
+      "name_shiny": "",
+      "name_starcolor": "星彩焰牛牛",
+      "stage": 2,
+      "rare_tier": 5,
+      "evo_group_id": 4,
+      "evo_group_name": "烈焰角牛系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "焰牛冲击"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500245_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500246": {
+      "id": 500246,
+      "iconography_num": 6,
+      "in_codex": true,
+      "name": "烈焰角牛",
+      "name_shiny": "",
+      "name_starcolor": "星彩烈焰角牛",
+      "stage": 3,
+      "rare_tier": 5,
+      "evo_group_id": 4,
+      "evo_group_name": "烈焰角牛系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可通过奇波蛋孵化获得",
+      "signature_skills": [
+        "烈焰冲击"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500246_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500247": {
+      "id": 500247,
+      "iconography_num": 95,
+      "in_codex": true,
+      "name": "茸茸鼠",
+      "name_shiny": "",
+      "name_starcolor": "星彩茸茸鼠",
+      "stage": 1,
+      "rare_tier": 4,
+      "evo_group_id": 95,
+      "evo_group_name": "绒翼鼠系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "放电"
+      ],
+      "recommended_dims": [
+        "atk",
+        "overlimit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500247_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500248": {
+      "id": 500248,
+      "iconography_num": 96,
+      "in_codex": true,
+      "name": "球飞鼠",
+      "name_shiny": "",
+      "name_starcolor": "星彩球飞鼠",
+      "stage": 2,
+      "rare_tier": 4,
+      "evo_group_id": 95,
+      "evo_group_name": "绒翼鼠系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "高压放电"
+      ],
+      "recommended_dims": [
+        "atk",
+        "overlimit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500248_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500249": {
+      "id": 500249,
+      "iconography_num": 97,
+      "in_codex": true,
+      "name": "绒翼鼠",
+      "name_shiny": "",
+      "name_starcolor": "星彩绒翼鼠",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 95,
+      "evo_group_name": "绒翼鼠系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "过载放电"
+      ],
+      "recommended_dims": [
+        "atk",
+        "overlimit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500249_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500254": {
+      "id": 500254,
+      "iconography_num": 142,
+      "in_codex": true,
+      "name": "稚牙虎",
+      "name_shiny": "",
+      "name_starcolor": "星彩稚牙虎",
+      "stage": 1,
+      "rare_tier": 5,
+      "evo_group_id": 142,
+      "evo_group_name": "利牙虎系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "冰牙连刺"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500254_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500255": {
+      "id": 500255,
+      "iconography_num": 143,
+      "in_codex": true,
+      "name": "尖牙虎",
+      "name_shiny": "",
+      "name_starcolor": "星彩尖牙虎",
+      "stage": 2,
+      "rare_tier": 5,
+      "evo_group_id": 142,
+      "evo_group_name": "利牙虎系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "冰牙爆袭"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500255_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500256": {
+      "id": 500256,
+      "iconography_num": 144,
+      "in_codex": true,
+      "name": "利牙虎",
+      "name_shiny": "",
+      "name_starcolor": "星彩利牙虎",
+      "stage": 3,
+      "rare_tier": 5,
+      "evo_group_id": 142,
+      "evo_group_name": "利牙虎系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "冰牙横扫"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500256_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500258": {
+      "id": 500258,
+      "iconography_num": 1,
+      "in_codex": true,
+      "name": "小芽狐",
+      "name_shiny": "",
+      "name_starcolor": "星彩小芽狐",
+      "stage": 1,
+      "rare_tier": 5,
+      "evo_group_id": 1,
+      "evo_group_name": "萝冠灵狐系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "芽之息"
+      ],
+      "recommended_dims": [
+        "crit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500258_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500259": {
+      "id": 500259,
+      "iconography_num": 2,
+      "in_codex": true,
+      "name": "蓬尾狐",
+      "name_shiny": "",
+      "name_starcolor": "星彩蓬尾狐",
+      "stage": 2,
+      "rare_tier": 5,
+      "evo_group_id": 1,
+      "evo_group_name": "萝冠灵狐系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "蓬尾之息"
+      ],
+      "recommended_dims": [
+        "crit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500259_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500260": {
+      "id": 500260,
+      "iconography_num": 3,
+      "in_codex": true,
+      "name": "萝冠灵狐",
+      "name_shiny": "",
+      "name_starcolor": "星彩萝冠灵狐",
+      "stage": 3,
+      "rare_tier": 5,
+      "evo_group_id": 1,
+      "evo_group_name": "萝冠灵狐系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可通过奇波蛋孵化获得",
+      "signature_skills": [
+        "萝冠之息"
+      ],
+      "recommended_dims": [
+        "crit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500260_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500261": {
+      "id": 500261,
+      "iconography_num": 7,
+      "in_codex": true,
+      "name": "河狸仔",
+      "name_shiny": "",
+      "name_starcolor": "星彩河狸仔",
+      "stage": 1,
+      "rare_tier": 5,
+      "evo_group_id": 7,
+      "evo_group_name": "河狸大师系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "狸仔击"
+      ],
+      "recommended_dims": [
+        "brk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500261_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500262": {
+      "id": 500262,
+      "iconography_num": 8,
+      "in_codex": true,
+      "name": "波河狸",
+      "name_shiny": "",
+      "name_starcolor": "星彩波河狸",
+      "stage": 2,
+      "rare_tier": 5,
+      "evo_group_id": 7,
+      "evo_group_name": "河狸大师系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "波波狸击"
+      ],
+      "recommended_dims": [
+        "brk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500262_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500263": {
+      "id": 500263,
+      "iconography_num": 9,
+      "in_codex": true,
+      "name": "河狸大师",
+      "name_shiny": "",
+      "name_starcolor": "星彩河狸大师",
+      "stage": 3,
+      "rare_tier": 5,
+      "evo_group_id": 7,
+      "evo_group_name": "河狸大师系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可通过奇波蛋孵化获得",
+      "signature_skills": [
+        "大师狸击"
+      ],
+      "recommended_dims": [
+        "brk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500263_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500264": {
+      "id": 500264,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "阿比",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": false,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "阿比-大招"
+      ],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500293": {
+      "id": 500293,
+      "iconography_num": 154,
+      "in_codex": true,
+      "name": "爆爆鲨",
+      "name_shiny": "",
+      "name_starcolor": "星彩爆爆鲨",
+      "stage": 1,
+      "rare_tier": 5,
+      "evo_group_id": 154,
+      "evo_group_name": "猎燃狂鲨系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "潜行爆鲨"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500293_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500294": {
+      "id": 500294,
+      "iconography_num": 155,
+      "in_codex": true,
+      "name": "烈猛鲨",
+      "name_shiny": "",
+      "name_starcolor": "星彩烈猛鲨",
+      "stage": 2,
+      "rare_tier": 5,
+      "evo_group_id": 154,
+      "evo_group_name": "猎燃狂鲨系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "潜行烈鲨"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500294_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500295": {
+      "id": 500295,
+      "iconography_num": 156,
+      "in_codex": true,
+      "name": "猎燃狂鲨",
+      "name_shiny": "",
+      "name_starcolor": "星彩猎燃狂鲨",
+      "stage": 3,
+      "rare_tier": 5,
+      "evo_group_id": 154,
+      "evo_group_name": "猎燃狂鲨系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往弗利斯城邦-融冬湖寻找",
+      "signature_skills": [
+        "潜行狂鲨"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500295_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500296": {
+      "id": 500296,
+      "iconography_num": 54,
+      "in_codex": true,
+      "name": "帕莫拉",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 90054,
+      "evo_group_name": "帕莫拉系",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": true,
+      "explore_notice": "暂未发现该奇波，可通过提高法兰塔好感度获取",
+      "signature_skills": [
+        "雷霆穿梭"
+      ],
+      "recommended_dims": [
+        "brk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500296_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500297": {
+      "id": 500297,
+      "iconography_num": 12,
+      "in_codex": true,
+      "name": "苗鸡",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 1,
+      "rare_tier": 3,
+      "evo_group_id": 99012,
+      "evo_group_name": "菜鸡系",
+      "is_special": true,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "扑通变菜"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500297_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500298": {
+      "id": 500298,
+      "iconography_num": 13,
+      "in_codex": true,
+      "name": "菜鸡",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 3,
+      "evo_group_id": 99012,
+      "evo_group_name": "菜鸡系",
+      "is_special": true,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "鸡飞叶跳"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500298_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500304": {
+      "id": 500304,
+      "iconography_num": 187,
+      "in_codex": true,
+      "name": "库库",
+      "name_shiny": "异色库库",
+      "name_starcolor": "星彩库库",
+      "stage": 1,
+      "rare_tier": 6,
+      "evo_group_id": 187,
+      "evo_group_name": "库库尔克系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "风旋"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500304_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500304_s1_1.png"
+    },
+    "500305": {
+      "id": 500305,
+      "iconography_num": 188,
+      "in_codex": true,
+      "name": "库库尔",
+      "name_shiny": "异色库库尔",
+      "name_starcolor": "星彩库库尔",
+      "stage": 2,
+      "rare_tier": 6,
+      "evo_group_id": 187,
+      "evo_group_name": "库库尔克系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "大风旋"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500305_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500305_s1_1.png"
+    },
+    "500306": {
+      "id": 500306,
+      "iconography_num": 189,
+      "in_codex": true,
+      "name": "库库尔克",
+      "name_shiny": "异色库库尔克",
+      "name_starcolor": "星彩库库尔克",
+      "stage": 3,
+      "rare_tier": 6,
+      "evo_group_id": 187,
+      "evo_group_name": "库库尔克系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往新芽山谷-迹影崖谷寻找",
+      "signature_skills": [
+        "与风共舞"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500306_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500306_s1_1.png"
+    },
+    "500309": {
+      "id": 500309,
+      "iconography_num": 165,
+      "in_codex": true,
+      "name": "洛伊莱",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 5,
+      "evo_group_id": 90165,
+      "evo_group_name": "游星天马系",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": true,
+      "explore_notice": "暂未发现该奇波，可通过提高夏儿好感度获取",
+      "signature_skills": [
+        "光耀连袭"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500309_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500313": {
+      "id": 500313,
+      "iconography_num": 200,
+      "in_codex": true,
+      "name": "绒心布里尼",
+      "name_shiny": "异色绒心布里尼",
+      "name_starcolor": "星彩绒心布里尼",
+      "stage": 3,
+      "rare_tier": 9,
+      "evo_group_id": 200,
+      "evo_group_name": "绒心布里尼系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往弗利斯城邦寻找",
+      "signature_skills": [
+        "绒心炸弹"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500313_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500313_s1_1.png"
+    },
+    "500314": {
+      "id": 500314,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "星结之印",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": false,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500315": {
+      "id": 500315,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "星结之印",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": false,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500319": {
+      "id": 500319,
+      "iconography_num": 157,
+      "in_codex": true,
+      "name": "笑般若",
+      "name_shiny": "",
+      "name_starcolor": "星彩笑般若",
+      "stage": 1,
+      "rare_tier": 5,
+      "evo_group_id": 157,
+      "evo_group_name": "狱鬼面系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "鬼火吐息"
+      ],
+      "recommended_dims": [
+        "brk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500319_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500320": {
+      "id": 500320,
+      "iconography_num": 158,
+      "in_codex": true,
+      "name": "嗔怨坊",
+      "name_shiny": "",
+      "name_starcolor": "星彩嗔怨坊",
+      "stage": 2,
+      "rare_tier": 5,
+      "evo_group_id": 157,
+      "evo_group_name": "狱鬼面系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "狱火爆发"
+      ],
+      "recommended_dims": [
+        "brk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500320_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500321": {
+      "id": 500321,
+      "iconography_num": 159,
+      "in_codex": true,
+      "name": "狱鬼面",
+      "name_shiny": "",
+      "name_starcolor": "星彩狱鬼面",
+      "stage": 3,
+      "rare_tier": 5,
+      "evo_group_id": 157,
+      "evo_group_name": "狱鬼面系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "狱火一闪"
+      ],
+      "recommended_dims": [
+        "brk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500321_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500353": {
+      "id": 500353,
+      "iconography_num": 53,
+      "in_codex": true,
+      "name": "旋风鹰",
+      "name_shiny": "",
+      "name_starcolor": "星彩旋风鹰",
+      "stage": 2,
+      "rare_tier": 4,
+      "evo_group_id": 52,
+      "evo_group_name": "风剪鹰系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "旋风突击"
+      ],
+      "recommended_dims": [
+        "brk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500353_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500354": {
+      "id": 500354,
+      "iconography_num": 117,
+      "in_codex": true,
+      "name": "小暮鸮",
+      "name_shiny": "",
+      "name_starcolor": "星彩小暮鸮",
+      "stage": 1,
+      "rare_tier": 4,
+      "evo_group_id": 117,
+      "evo_group_name": "夜猫鸮系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "下压"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500354_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500355": {
+      "id": 500355,
+      "iconography_num": 118,
+      "in_codex": true,
+      "name": "夜猫鸮",
+      "name_shiny": "",
+      "name_starcolor": "星彩夜猫鸮",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 117,
+      "evo_group_name": "夜猫鸮系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "暗影下压"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500355_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500356": {
+      "id": 500356,
+      "iconography_num": 83,
+      "in_codex": true,
+      "name": "乌尔·狼神降临",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 5,
+      "evo_group_id": 900832,
+      "evo_group_name": "霜刃狼系",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "冰锥风暴"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500356_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500357": {
+      "id": 500357,
+      "iconography_num": 76,
+      "in_codex": true,
+      "name": "啵啵丁",
+      "name_shiny": "",
+      "name_starcolor": "星彩啵啵丁",
+      "stage": 1,
+      "rare_tier": 4,
+      "evo_group_id": 76,
+      "evo_group_name": "绒绒云系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "迅愈之风"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500357_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500358": {
+      "id": 500358,
+      "iconography_num": 77,
+      "in_codex": true,
+      "name": "绒绒云",
+      "name_shiny": "",
+      "name_starcolor": "星彩绒绒云",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 76,
+      "evo_group_name": "绒绒云系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "风绒守护"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500358_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500359": {
+      "id": 500359,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "西格莉德",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": false,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "阿比-大招"
+      ],
+      "recommended_dims": [],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500359_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500360": {
+      "id": 500360,
+      "iconography_num": 175,
+      "in_codex": true,
+      "name": "怯影之翼",
+      "name_shiny": "异色怯影之翼",
+      "name_starcolor": "星彩怯影之翼",
+      "stage": 4,
+      "rare_tier": 6,
+      "evo_group_id": 172,
+      "evo_group_name": "怯影之翼系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "暗影爪袭"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500360_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500360_s1_1.png"
+    },
+    "500364": {
+      "id": 500364,
+      "iconography_num": 197,
+      "in_codex": true,
+      "name": "阿玛尔蒂亚",
+      "name_shiny": "",
+      "name_starcolor": "星彩阿玛尔蒂亚",
+      "stage": 4,
+      "rare_tier": 8,
+      "evo_group_id": 197,
+      "evo_group_name": "阿玛尔蒂亚系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往弗利斯城邦-融冬湖-东部寻找",
+      "signature_skills": [
+        "辉光甘泉"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500364_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500365": {
+      "id": 500365,
+      "iconography_num": 63,
+      "in_codex": true,
+      "name": "萤萤",
+      "name_shiny": "",
+      "name_starcolor": "星彩萤萤",
+      "stage": 1,
+      "rare_tier": 3,
+      "evo_group_id": 63,
+      "evo_group_name": "晶晶萤系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "萤萤之舞"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500365_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500366": {
+      "id": 500366,
+      "iconography_num": 64,
+      "in_codex": true,
+      "name": "闪闪萤",
+      "name_shiny": "",
+      "name_starcolor": "星彩闪闪萤",
+      "stage": 2,
+      "rare_tier": 3,
+      "evo_group_id": 63,
+      "evo_group_name": "晶晶萤系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "闪萤之舞"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500366_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500367": {
+      "id": 500367,
+      "iconography_num": 65,
+      "in_codex": true,
+      "name": "晶晶萤",
+      "name_shiny": "",
+      "name_starcolor": "星彩晶晶萤",
+      "stage": 3,
+      "rare_tier": 3,
+      "evo_group_id": 63,
+      "evo_group_name": "晶晶萤系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往新芽山谷-倚风林地寻找",
+      "signature_skills": [
+        "晶萤之舞"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500367_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500368": {
+      "id": 500368,
+      "iconography_num": 71,
+      "in_codex": true,
+      "name": "小音浮",
+      "name_shiny": "",
+      "name_starcolor": "星彩小音浮",
+      "stage": 1,
+      "rare_tier": 4,
+      "evo_group_id": 71,
+      "evo_group_name": "音霸蛙系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "符之乐声"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500368_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500369": {
+      "id": 500369,
+      "iconography_num": 72,
+      "in_codex": true,
+      "name": "乐乐蛙",
+      "name_shiny": "",
+      "name_starcolor": "星彩乐乐蛙",
+      "stage": 2,
+      "rare_tier": 4,
+      "evo_group_id": 71,
+      "evo_group_name": "音霸蛙系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "呱乐演奏"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500369_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500370": {
+      "id": 500370,
+      "iconography_num": 73,
+      "in_codex": true,
+      "name": "音霸蛙",
+      "name_shiny": "",
+      "name_starcolor": "星彩音霸蛙",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 71,
+      "evo_group_name": "音霸蛙系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往新芽山谷-雾叶密林寻找",
+      "signature_skills": [
+        "风暴音域"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500370_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500371": {
+      "id": 500371,
+      "iconography_num": 86,
+      "in_codex": true,
+      "name": "摩空球",
+      "name_shiny": "",
+      "name_starcolor": "星彩摩空球",
+      "stage": 3,
+      "rare_tier": 3,
+      "evo_group_id": 86,
+      "evo_group_name": "摩空球系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "摩空速运"
+      ],
+      "recommended_dims": [
+        "hp",
+        "overlimit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500371_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500399": {
+      "id": 500399,
+      "iconography_num": 127,
+      "in_codex": true,
+      "name": "浮云",
+      "name_shiny": "",
+      "name_starcolor": "星彩浮云",
+      "stage": 3,
+      "rare_tier": 5,
+      "evo_group_id": 82,
+      "evo_group_name": "浮云系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "绽源之云"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500399_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500419": {
+      "id": 500419,
+      "iconography_num": 139,
+      "in_codex": true,
+      "name": "粒粒蜥",
+      "name_shiny": "",
+      "name_starcolor": "星彩粒粒蜥",
+      "stage": 1,
+      "rare_tier": 5,
+      "evo_group_id": 139,
+      "evo_group_name": "粒粒大王系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "美味麦种"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500419_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500420": {
+      "id": 500420,
+      "iconography_num": 140,
+      "in_codex": true,
+      "name": "粒扎德",
+      "name_shiny": "",
+      "name_starcolor": "星彩粒扎德",
+      "stage": 2,
+      "rare_tier": 5,
+      "evo_group_id": 139,
+      "evo_group_name": "粒粒大王系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "精选麦种"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500420_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500421": {
+      "id": 500421,
+      "iconography_num": 141,
+      "in_codex": true,
+      "name": "粒粒大王",
+      "name_shiny": "",
+      "name_starcolor": "星彩粒粒大王",
+      "stage": 3,
+      "rare_tier": 5,
+      "evo_group_id": 139,
+      "evo_group_name": "粒粒大王系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "播种季节"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500421_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500426": {
+      "id": 500426,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "迷宫守护者",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [],
+      "recommended_dims": [],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500426_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500467": {
+      "id": 500467,
+      "iconography_num": 84,
+      "in_codex": true,
+      "name": "小岩蹄",
+      "name_shiny": "",
+      "name_starcolor": "星彩小岩蹄",
+      "stage": 1,
+      "rare_tier": 4,
+      "evo_group_id": 73,
+      "evo_group_name": "重岩蹄系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "震踪踏击"
+      ],
+      "recommended_dims": [
+        "brk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500467_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500468": {
+      "id": 500468,
+      "iconography_num": 85,
+      "in_codex": true,
+      "name": "重岩蹄",
+      "name_shiny": "",
+      "name_starcolor": "星彩重岩蹄",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 73,
+      "evo_group_name": "重岩蹄系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往弗利斯城邦-融冬湖-东南部寻找",
+      "signature_skills": [
+        "震袭连踏"
+      ],
+      "recommended_dims": [
+        "brk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500468_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500469": {
+      "id": 500469,
+      "iconography_num": 90,
+      "in_codex": true,
+      "name": "跳跳稻草人",
+      "name_shiny": "",
+      "name_starcolor": "星彩跳跳稻草人",
+      "stage": 1,
+      "rare_tier": 4,
+      "evo_group_id": 84,
+      "evo_group_name": "秋日守望者系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "旋转镰刃"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500469_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500470": {
+      "id": 500470,
+      "iconography_num": 91,
+      "in_codex": true,
+      "name": "秋日守望者",
+      "name_shiny": "",
+      "name_starcolor": "星彩秋日守望者",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 84,
+      "evo_group_name": "秋日守望者系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往弗利斯城邦-丰饶谷地寻找",
+      "signature_skills": [
+        "镰舞风暴"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500470_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500486": {
+      "id": 500486,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "蝎针射手",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "阿比-大招"
+      ],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500487": {
+      "id": 500487,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "蝎螯暴徒",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "阿比-大招"
+      ],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500488": {
+      "id": 500488,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "蝎甲斗士",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "阿比-大招"
+      ],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500489": {
+      "id": 500489,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "蝎爪掠夺者",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "阿比-大招"
+      ],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500490": {
+      "id": 500490,
+      "iconography_num": 166,
+      "in_codex": true,
+      "name": "阿兹莱霆",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 1,
+      "rare_tier": 5,
+      "evo_group_id": 99166,
+      "evo_group_name": "霆羽兽系",
+      "is_special": true,
+      "is_catchable": true,
+      "is_char_kibo": true,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "雷闪"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500490_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500516": {
+      "id": 500516,
+      "iconography_num": 151,
+      "in_codex": true,
+      "name": "木兜兜",
+      "name_shiny": "",
+      "name_starcolor": "星彩木兜兜",
+      "stage": 1,
+      "rare_tier": 5,
+      "evo_group_id": 151,
+      "evo_group_name": "森浮浮系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "种子飞射"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500516_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500517": {
+      "id": 500517,
+      "iconography_num": 152,
+      "in_codex": true,
+      "name": "林蓬蓬",
+      "name_shiny": "",
+      "name_starcolor": "星彩林蓬蓬",
+      "stage": 2,
+      "rare_tier": 5,
+      "evo_group_id": 151,
+      "evo_group_name": "森浮浮系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "荆棘生长"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500517_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500518": {
+      "id": 500518,
+      "iconography_num": 153,
+      "in_codex": true,
+      "name": "森浮浮",
+      "name_shiny": "",
+      "name_starcolor": "星彩森浮浮",
+      "stage": 3,
+      "rare_tier": 5,
+      "evo_group_id": 151,
+      "evo_group_name": "森浮浮系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "荆棘领域"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500518_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500537": {
+      "id": 500537,
+      "iconography_num": 196,
+      "in_codex": true,
+      "name": "柯瑞夏",
+      "name_shiny": "",
+      "name_starcolor": "星彩柯瑞夏",
+      "stage": 4,
+      "rare_tier": 8,
+      "evo_group_id": 196,
+      "evo_group_name": "柯瑞夏系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往弗利斯城邦-丰饶谷地寻找",
+      "signature_skills": [
+        "丰收领域"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500537_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500538": {
+      "id": 500538,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "凶化菜鸡",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "鸡飞叶跳"
+      ],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500544": {
+      "id": 500544,
+      "iconography_num": 184,
+      "in_codex": true,
+      "name": "雪绒花",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 1,
+      "rare_tier": 6,
+      "evo_group_id": 90184,
+      "evo_group_name": "风翼狮鹫系",
+      "is_special": true,
+      "is_catchable": true,
+      "is_char_kibo": true,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "羽翼攻击"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500544_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500550": {
+      "id": 500550,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "厄武士",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "阿比-大招"
+      ],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500551": {
+      "id": 500551,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "厄督",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "阿比-大招"
+      ],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500552": {
+      "id": 500552,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "邪灵眼",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "阿比-大招"
+      ],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500553": {
+      "id": 500553,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "进化教派女祭司",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "阿比-大招"
+      ],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500554": {
+      "id": 500554,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "进化教派护教士",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "阿比-大招"
+      ],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500555": {
+      "id": 500555,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "进化教派传教士",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "阿比-大招"
+      ],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500557": {
+      "id": 500557,
+      "iconography_num": 122,
+      "in_codex": true,
+      "name": "小黑小白",
+      "name_shiny": "",
+      "name_starcolor": "星彩小黑小白",
+      "stage": 1,
+      "rare_tier": 4,
+      "evo_group_id": 122,
+      "evo_group_name": "黑白无安系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "恶灵吸取"
+      ],
+      "recommended_dims": [
+        "crit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500557_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500558": {
+      "id": 500558,
+      "iconography_num": 123,
+      "in_codex": true,
+      "name": "黑白无安",
+      "name_shiny": "",
+      "name_starcolor": "星彩黑白无安",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 122,
+      "evo_group_name": "黑白无安系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往弗利斯城邦-融冬湖寻找",
+      "signature_skills": [
+        "摄灵领域"
+      ],
+      "recommended_dims": [
+        "crit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500558_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500562": {
+      "id": 500562,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "秋日守望者",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "镰舞风暴"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500573": {
+      "id": 500573,
+      "iconography_num": 172,
+      "in_codex": true,
+      "name": "小夜蝠",
+      "name_shiny": "异色小夜蝠",
+      "name_starcolor": "星彩小夜蝠",
+      "stage": 1,
+      "rare_tier": 5,
+      "evo_group_id": 172,
+      "evo_group_name": "怯影之翼系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "影袭"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500573_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500573_s1_1.png"
+    },
+    "500574": {
+      "id": 500574,
+      "iconography_num": 173,
+      "in_codex": true,
+      "name": "夜蝠",
+      "name_shiny": "异色夜蝠",
+      "name_starcolor": "星彩夜蝠",
+      "stage": 2,
+      "rare_tier": 5,
+      "evo_group_id": 172,
+      "evo_group_name": "怯影之翼系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "暗夜袭"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500574_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500574_s1_1.png"
+    },
+    "500575": {
+      "id": 500575,
+      "iconography_num": 174,
+      "in_codex": true,
+      "name": "影蝠",
+      "name_shiny": "异色影蝠",
+      "name_starcolor": "星彩影蝠",
+      "stage": 3,
+      "rare_tier": 5,
+      "evo_group_id": 172,
+      "evo_group_name": "怯影之翼系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "暗影袭"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500575_1.png",
+      "pixel_icon_shiny": "UI/Icon/PetPixelIcon/tex_icon_pet_500575_s1_1.png"
+    },
+    "500576": {
+      "id": 500576,
+      "iconography_num": 163,
+      "in_codex": true,
+      "name": "雷咚咚",
+      "name_shiny": "",
+      "name_starcolor": "星彩雷咚咚",
+      "stage": 1,
+      "rare_tier": 5,
+      "evo_group_id": 163,
+      "evo_group_name": "雷冠牦系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "霹雳咚咚"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500576_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500599": {
+      "id": 500599,
+      "iconography_num": 128,
+      "in_codex": true,
+      "name": "咩嗷仔",
+      "name_shiny": "",
+      "name_starcolor": "星彩咩嗷仔",
+      "stage": 1,
+      "rare_tier": 4,
+      "evo_group_id": 128,
+      "evo_group_name": "羊面悍狼系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "十字爪击"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500599_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500600": {
+      "id": 500600,
+      "iconography_num": 129,
+      "in_codex": true,
+      "name": "咩呜狼",
+      "name_shiny": "",
+      "name_starcolor": "星彩咩呜狼",
+      "stage": 2,
+      "rare_tier": 4,
+      "evo_group_id": 128,
+      "evo_group_name": "羊面悍狼系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "十字利刃"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500600_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500601": {
+      "id": 500601,
+      "iconography_num": 130,
+      "in_codex": true,
+      "name": "羊面悍狼",
+      "name_shiny": "",
+      "name_starcolor": "星彩羊面悍狼",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 128,
+      "evo_group_name": "羊面悍狼系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "十字强袭"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500601_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500602": {
+      "id": 500602,
+      "iconography_num": 94,
+      "in_codex": true,
+      "name": "宝箱怪",
+      "name_shiny": "",
+      "name_starcolor": "星彩宝箱怪",
+      "stage": 3,
+      "rare_tier": 3,
+      "evo_group_id": 94,
+      "evo_group_name": "宝箱怪系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "幽幽雾气"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500602_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500605": {
+      "id": 500605,
+      "iconography_num": 88,
+      "in_codex": true,
+      "name": "长尾啾",
+      "name_shiny": "",
+      "name_starcolor": "星彩长尾啾",
+      "stage": 1,
+      "rare_tier": 4,
+      "evo_group_id": 88,
+      "evo_group_name": "飞信雀系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "治愈粉尘"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500605_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500606": {
+      "id": 500606,
+      "iconography_num": 89,
+      "in_codex": true,
+      "name": "飞信雀",
+      "name_shiny": "",
+      "name_starcolor": "星彩飞信雀",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 88,
+      "evo_group_name": "飞信雀系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "医疗快递"
+      ],
+      "recommended_dims": [
+        "hp"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500606_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500609": {
+      "id": 500609,
+      "iconography_num": 181,
+      "in_codex": true,
+      "name": "青华幼狐",
+      "name_shiny": "",
+      "name_starcolor": "星彩青华幼狐",
+      "stage": 1,
+      "rare_tier": 6,
+      "evo_group_id": 181,
+      "evo_group_name": "梦华九尾系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "桃华灵焰"
+      ],
+      "recommended_dims": [
+        "overlimit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500609_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500610": {
+      "id": 500610,
+      "iconography_num": 182,
+      "in_codex": true,
+      "name": "绮华灵狐",
+      "name_shiny": "",
+      "name_starcolor": "星彩绮华灵狐",
+      "stage": 2,
+      "rare_tier": 6,
+      "evo_group_id": 181,
+      "evo_group_name": "梦华九尾系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "绮芳缘火"
+      ],
+      "recommended_dims": [
+        "overlimit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500610_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500611": {
+      "id": 500611,
+      "iconography_num": 183,
+      "in_codex": true,
+      "name": "梦华九尾",
+      "name_shiny": "",
+      "name_starcolor": "星彩梦华九尾",
+      "stage": 3,
+      "rare_tier": 6,
+      "evo_group_id": 181,
+      "evo_group_name": "梦华九尾系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可通过奇波蛋孵化获得",
+      "signature_skills": [
+        "绯霞炽炎"
+      ],
+      "recommended_dims": [
+        "overlimit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500611_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500613": {
+      "id": 500613,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "断牙铁鬃霸主",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 4,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "霸主奔袭"
+      ],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500626": {
+      "id": 500626,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "星棱塔",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500627": {
+      "id": 500627,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "星棱塔",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 2,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500629": {
+      "id": 500629,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "苏亚龙兵",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500636": {
+      "id": 500636,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "埃奇奥",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "阿比-大招"
+      ],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500637": {
+      "id": 500637,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "蝎眼术士",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "阿比-大招"
+      ],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500638": {
+      "id": 500638,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "薇薇安的狮鹫",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 2,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": false,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500640": {
+      "id": 500640,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "涂山小玉",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 2,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "绮芳缘火"
+      ],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500648": {
+      "id": 500648,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "裁判庭圣裁骑士",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "阿比-大招"
+      ],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500649": {
+      "id": 500649,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "裁判庭坚壁骑士",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "阿比-大招"
+      ],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500682": {
+      "id": 500682,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "星棱塔",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500683": {
+      "id": 500683,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "星棱塔",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 2,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500684": {
+      "id": 500684,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "星棱塔",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500685": {
+      "id": 500685,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "星棱塔",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 2,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500713": {
+      "id": 500713,
+      "iconography_num": 109,
+      "in_codex": true,
+      "name": "蓝宝刺",
+      "name_shiny": "",
+      "name_starcolor": "星彩蓝宝刺",
+      "stage": 1,
+      "rare_tier": 4,
+      "evo_group_id": 109,
+      "evo_group_name": "蓝晶刺系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "蓝宝旋转"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500713_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500714": {
+      "id": 500714,
+      "iconography_num": 110,
+      "in_codex": true,
+      "name": "蓝角刺",
+      "name_shiny": "",
+      "name_starcolor": "星彩蓝角刺",
+      "stage": 2,
+      "rare_tier": 4,
+      "evo_group_id": 109,
+      "evo_group_name": "蓝晶刺系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "蓝角旋转"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500714_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500715": {
+      "id": 500715,
+      "iconography_num": 111,
+      "in_codex": true,
+      "name": "蓝晶刺",
+      "name_shiny": "",
+      "name_starcolor": "星彩蓝晶刺",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 109,
+      "evo_group_name": "蓝晶刺系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "蓝晶旋转"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500715_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500747": {
+      "id": 500747,
+      "iconography_num": 49,
+      "in_codex": true,
+      "name": "小火球",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 1,
+      "rare_tier": 3,
+      "evo_group_id": 90049,
+      "evo_group_name": "火烈鹰系",
+      "is_special": true,
+      "is_catchable": true,
+      "is_char_kibo": true,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "啾啾火球"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500156_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500748": {
+      "id": 500748,
+      "iconography_num": 11,
+      "in_codex": true,
+      "name": "糖啾啾",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 2,
+      "evo_group_id": 90011,
+      "evo_group_name": "糖鸟系",
+      "is_special": true,
+      "is_catchable": true,
+      "is_char_kibo": true,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "呼朋引伴"
+      ],
+      "recommended_dims": [
+        "atk",
+        "crit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500748_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500750": {
+      "id": 500750,
+      "iconography_num": 122,
+      "in_codex": true,
+      "name": "大白大黑",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 1,
+      "rare_tier": 4,
+      "evo_group_id": 90122,
+      "evo_group_name": "黑白无安系",
+      "is_special": true,
+      "is_catchable": true,
+      "is_char_kibo": true,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "恶灵摄取"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500750_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500751": {
+      "id": 500751,
+      "iconography_num": 61,
+      "in_codex": true,
+      "name": "莱朵斯",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 90061,
+      "evo_group_name": "森境鹿系",
+      "is_special": true,
+      "is_catchable": true,
+      "is_char_kibo": true,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "森境祝福"
+      ],
+      "recommended_dims": [
+        "overlimit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500751_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500752": {
+      "id": 500752,
+      "iconography_num": 127,
+      "in_codex": true,
+      "name": "盖娅",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 5,
+      "evo_group_id": 90127,
+      "evo_group_name": "浮云系",
+      "is_special": true,
+      "is_catchable": true,
+      "is_char_kibo": true,
+      "explore_notice": "暂未发现该奇波，可通过提高艾妮丝好感度获取",
+      "signature_skills": [
+        "彩虹之雨"
+      ],
+      "recommended_dims": [
+        "def"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500752_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500753": {
+      "id": 500753,
+      "iconography_num": 116,
+      "in_codex": true,
+      "name": "流光烬灭星喵",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 90116,
+      "evo_group_name": "落星猫系",
+      "is_special": true,
+      "is_catchable": true,
+      "is_char_kibo": true,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "流光烬灭"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500753_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500754": {
+      "id": 500754,
+      "iconography_num": 57,
+      "in_codex": true,
+      "name": "木钉",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 1,
+      "rare_tier": 3,
+      "evo_group_id": 90057,
+      "evo_group_name": "加杜系",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": true,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "木钉援护"
+      ],
+      "recommended_dims": [
+        "def"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500133_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500755": {
+      "id": 500755,
+      "iconography_num": 200,
+      "in_codex": true,
+      "name": "丝绒",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 9,
+      "evo_group_id": 90200,
+      "evo_group_name": "绒心布里尼系",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": true,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "绒心光线"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500755_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500764": {
+      "id": 500764,
+      "iconography_num": 193,
+      "in_codex": true,
+      "name": "炽龙仔",
+      "name_shiny": "",
+      "name_starcolor": "星彩炽龙仔",
+      "stage": 1,
+      "rare_tier": 6,
+      "evo_group_id": 193,
+      "evo_group_name": "燎焰炽龙系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "烈焰扫射"
+      ],
+      "recommended_dims": [
+        "atk",
+        "crit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500764_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500765": {
+      "id": 500765,
+      "iconography_num": 194,
+      "in_codex": true,
+      "name": "炽煌龙",
+      "name_shiny": "",
+      "name_starcolor": "星彩炽煌龙",
+      "stage": 2,
+      "rare_tier": 6,
+      "evo_group_id": 193,
+      "evo_group_name": "燎焰炽龙系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "炽焰煌煌"
+      ],
+      "recommended_dims": [
+        "atk",
+        "crit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500765_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500766": {
+      "id": 500766,
+      "iconography_num": 195,
+      "in_codex": true,
+      "name": "燎焰炽龙",
+      "name_shiny": "",
+      "name_starcolor": "星彩燎焰炽龙",
+      "stage": 3,
+      "rare_tier": 6,
+      "evo_group_id": 193,
+      "evo_group_name": "燎焰炽龙系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可通过奇波蛋孵化获得",
+      "signature_skills": [
+        "龙炎降世"
+      ],
+      "recommended_dims": [
+        "atk",
+        "crit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500766_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500812": {
+      "id": 500812,
+      "iconography_num": 148,
+      "in_codex": true,
+      "name": "猪勇力",
+      "name_shiny": "",
+      "name_starcolor": "星彩猪勇力",
+      "stage": 1,
+      "rare_tier": 5,
+      "evo_group_id": 148,
+      "evo_group_name": "炎鬃霸主系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "火焰突击"
+      ],
+      "recommended_dims": [
+        "brk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500812_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500813": {
+      "id": 500813,
+      "iconography_num": 149,
+      "in_codex": true,
+      "name": "灼加野猪",
+      "name_shiny": "",
+      "name_starcolor": "星彩灼加野猪",
+      "stage": 3,
+      "rare_tier": 5,
+      "evo_group_id": 148,
+      "evo_group_name": "炎鬃霸主系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "烈火奔袭"
+      ],
+      "recommended_dims": [
+        "brk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500813_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500814": {
+      "id": 500814,
+      "iconography_num": 150,
+      "in_codex": true,
+      "name": "炎鬃霸主",
+      "name_shiny": "",
+      "name_starcolor": "星彩炎鬃霸主",
+      "stage": 4,
+      "rare_tier": 5,
+      "evo_group_id": 148,
+      "evo_group_name": "炎鬃霸主系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，可前往弗利斯城邦-迷迹森林-东部寻找",
+      "signature_skills": [
+        "烈焰滚滚"
+      ],
+      "recommended_dims": [
+        "brk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500814_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500815": {
+      "id": 500815,
+      "iconography_num": 92,
+      "in_codex": true,
+      "name": "幽幽稻草人",
+      "name_shiny": "",
+      "name_starcolor": "星彩幽幽稻草人",
+      "stage": 1,
+      "rare_tier": 4,
+      "evo_group_id": 92,
+      "evo_group_name": "暗夜守望者系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "暗影刀刃"
+      ],
+      "recommended_dims": [
+        "overlimit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500815_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500816": {
+      "id": 500816,
+      "iconography_num": 93,
+      "in_codex": true,
+      "name": "暗夜守望者",
+      "name_shiny": "",
+      "name_starcolor": "星彩暗夜守望者",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 92,
+      "evo_group_name": "暗夜守望者系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "暗影收割"
+      ],
+      "recommended_dims": [
+        "overlimit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500816_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500817": {
+      "id": 500817,
+      "iconography_num": 14,
+      "in_codex": true,
+      "name": "椒鸡",
+      "name_shiny": "",
+      "name_starcolor": "星彩椒鸡",
+      "stage": 1,
+      "rare_tier": 3,
+      "evo_group_id": 14,
+      "evo_group_name": "辣鸡系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "太燃了"
+      ],
+      "recommended_dims": [
+        "atk",
+        "overlimit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500817_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500818": {
+      "id": 500818,
+      "iconography_num": 15,
+      "in_codex": true,
+      "name": "辣鸡",
+      "name_shiny": "",
+      "name_starcolor": "星彩辣鸡",
+      "stage": 3,
+      "rare_tier": 3,
+      "evo_group_id": 14,
+      "evo_group_name": "辣鸡系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "燃尽了"
+      ],
+      "recommended_dims": [
+        "atk",
+        "overlimit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500818_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500819": {
+      "id": 500819,
+      "iconography_num": 74,
+      "in_codex": true,
+      "name": "噼啪丁",
+      "name_shiny": "",
+      "name_starcolor": "星彩噼啪丁",
+      "stage": 1,
+      "rare_tier": 3,
+      "evo_group_id": 74,
+      "evo_group_name": "雷雷云系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "噼啪种子"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500819_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500820": {
+      "id": 500820,
+      "iconography_num": 75,
+      "in_codex": true,
+      "name": "雷雷云",
+      "name_shiny": "",
+      "name_starcolor": "星彩雷雷云",
+      "stage": 3,
+      "rare_tier": 3,
+      "evo_group_id": 74,
+      "evo_group_name": "雷雷云系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "雷云种子"
+      ],
+      "recommended_dims": [
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500820_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500858": {
+      "id": 500858,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "祸津丸",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 0,
+      "rare_tier": 0,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "阿比-大招"
+      ],
+      "recommended_dims": [],
+      "pixel_icon": "",
+      "pixel_icon_shiny": ""
+    },
+    "500871": {
+      "id": 500871,
+      "iconography_num": 198,
+      "in_codex": true,
+      "name": "玉鳞玄龙",
+      "name_shiny": "",
+      "name_starcolor": "星彩玉鳞玄龙",
+      "stage": 3,
+      "rare_tier": 8,
+      "evo_group_id": 198,
+      "evo_group_name": "玉鳞玄龙系",
+      "is_special": false,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "冰华乱舞"
+      ],
+      "recommended_dims": [
+        "atk",
+        "overlimit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500871_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500896": {
+      "id": 500896,
+      "iconography_num": 16,
+      "in_codex": true,
+      "name": "蒜绒",
+      "name_shiny": "",
+      "name_starcolor": "星彩蒜绒",
+      "stage": 1,
+      "rare_tier": 3,
+      "evo_group_id": 16,
+      "evo_group_name": "蒜鸟系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "蒜香四溢"
+      ],
+      "recommended_dims": [
+        "brk",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500896_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500897": {
+      "id": 500897,
+      "iconography_num": 17,
+      "in_codex": true,
+      "name": "蒜鸟",
+      "name_shiny": "",
+      "name_starcolor": "星彩蒜鸟",
+      "stage": 3,
+      "rare_tier": 3,
+      "evo_group_id": 16,
+      "evo_group_name": "蒜鸟系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "充分入味"
+      ],
+      "recommended_dims": [
+        "brk",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500897_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500932": {
+      "id": 500932,
+      "iconography_num": 135,
+      "in_codex": true,
+      "name": "耶罗达",
+      "name_shiny": "",
+      "name_starcolor": "星彩耶罗达",
+      "stage": 1,
+      "rare_tier": 5,
+      "evo_group_id": 135,
+      "evo_group_name": "黄羽阿尔比系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "耶罗冲刺"
+      ],
+      "recommended_dims": [
+        "atk",
+        "crit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500932_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "500933": {
+      "id": 500933,
+      "iconography_num": 136,
+      "in_codex": true,
+      "name": "黄羽阿尔比",
+      "name_shiny": "",
+      "name_starcolor": "星彩黄羽阿尔比",
+      "stage": 3,
+      "rare_tier": 5,
+      "evo_group_id": 135,
+      "evo_group_name": "黄羽阿尔比系",
+      "is_special": false,
+      "is_catchable": true,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "睿智勾拳"
+      ],
+      "recommended_dims": [
+        "atk",
+        "crit"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500933_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "501017": {
+      "id": 501017,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "乌尔",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 3,
+      "rare_tier": 4,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "极寒冲刺"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500072_1.png",
+      "pixel_icon_shiny": ""
+    },
+    "501018": {
+      "id": 501018,
+      "iconography_num": 0,
+      "in_codex": false,
+      "name": "乌尔·狼神降临",
+      "name_shiny": "",
+      "name_starcolor": "",
+      "stage": 4,
+      "rare_tier": 5,
+      "evo_group_id": 0,
+      "evo_group_name": "",
+      "is_special": true,
+      "is_catchable": false,
+      "is_char_kibo": false,
+      "explore_notice": "暂未发现该奇波，去探索一下吧",
+      "signature_skills": [
+        "冰锥风暴"
+      ],
+      "recommended_dims": [
+        "crit",
+        "atk"
+      ],
+      "pixel_icon": "UI/Icon/PetPixelIcon/tex_icon_pet_500356_1.png",
+      "pixel_icon_shiny": ""
+    }
+  },
+  "name_to_ids": {
+    "迅狼": [
+      500001
+    ],
+    "水灵仔": [
+      500002
+    ],
+    "水灵偶": [
+      500003
+    ],
+    "汐灵偶": [
+      500004
+    ],
+    "火灵仔": [
+      500005
+    ],
+    "火灵偶": [
+      500006
+    ],
+    "焰灵偶": [
+      500007
+    ],
+    "小雪狼": [
+      500020
+    ],
+    "冰速狼": [
+      500021
+    ],
+    "霜刃狼": [
+      500022
+    ],
+    "苗鸡": [
+      500023,
+      500297
+    ],
+    "菜鸡": [
+      500024,
+      500298
+    ],
+    "拉加野猪": [
+      500025
+    ],
+    "碧羽灵龙": [
+      500026
+    ],
+    "叶冠驼": [
+      500035
+    ],
+    "焰羊羊": [
+      500037
+    ],
+    "尾火羊": [
+      500038
+    ],
+    "炎灼角羊": [
+      500039
+    ],
+    "铁球蜥": [
+      500040
+    ],
+    "三角蜥": [
+      500041
+    ],
+    "角斗蜥": [
+      500042
+    ],
+    "小浮蝶": [
+      500043
+    ],
+    "浮蝶": [
+      500044
+    ],
+    "幻蝶": [
+      500045
+    ],
+    "木灵苞": [
+      500046
+    ],
+    "木灵朵": [
+      500047
+    ],
+    "蔓音花": [
+      500048
+    ],
+    "岩甲蜥": [
+      500051
+    ],
+    "穿甲蜥": [
+      500052
+    ],
+    "钻山蜥": [
+      500053
+    ],
+    "鹰嘴兽": [
+      500054
+    ],
+    "小狮鹫": [
+      500055
+    ],
+    "风翼狮鹫": [
+      500056
+    ],
+    "猪古力": [
+      500057
+    ],
+    "焰翎龙": [
+      500058
+    ],
+    "柔风鹰": [
+      500064
+    ],
+    "风剪鹰": [
+      500065
+    ],
+    "兔耳鳐": [
+      500066
+    ],
+    "飞鳐": [
+      500067
+    ],
+    "星鳐": [
+      500068
+    ],
+    "导电螳": [
+      500069
+    ],
+    "电锯螳": [
+      500070
+    ],
+    "乌尔": [
+      500072
+    ],
+    "雪球": [
+      500079
+    ],
+    "绒耳": [
+      500080
+    ],
+    "碎冰兔": [
+      500081
+    ],
+    "雷冠牦": [
+      500082
+    ],
+    "滚地犰": [
+      500083
+    ],
+    "覆甲犰": [
+      500084
+    ],
+    "熔岩犰": [
+      500085
+    ],
+    "拱拱": [
+      500091
+    ],
+    "伶牙狼": [
+      500092
+    ],
+    "目绒兔": [
+      500093
+    ],
+    "雾粘蛙": [
+      500095
+    ],
+    "雾球蛙": [
+      500096
+    ],
+    "水岩灵": [
+      500097
+    ],
+    "水岩卫": [
+      500098
+    ],
+    "宝蓝雏龙": [
+      500110
+    ],
+    "碧空幼龙": [
+      500111
+    ],
+    "冰灵仔": [
+      500114
+    ],
+    "冰灵偶": [
+      500115
+    ],
+    "霜灵偶": [
+      500116
+    ],
+    "小星喵": [
+      500117
+    ],
+    "落星猫": [
+      500118
+    ],
+    "哈加": [
+      500120
+    ],
+    "风灵苞": [
+      500123
+    ],
+    "风灵朵": [
+      500124
+    ],
+    "岚音花": [
+      500125
+    ],
+    "风灵仔": [
+      500126
+    ],
+    "风灵偶": [
+      500127
+    ],
+    "岚灵偶": [
+      500128
+    ],
+    "呼姆猴": [
+      500129
+    ],
+    "环尾猴": [
+      500130
+    ],
+    "环影猴": [
+      500131
+    ],
+    "嘟噜": [
+      500132
+    ],
+    "加多利": [
+      500133
+    ],
+    "加杜": [
+      500134
+    ],
+    "普隆": [
+      500135
+    ],
+    "磐甲兽": [
+      500137
+    ],
+    "红宝虫": [
+      500138
+    ],
+    "赤晶甲": [
+      500139
+    ],
+    "炎晶甲": [
+      500140
+    ],
+    "木灵仔": [
+      500147
+    ],
+    "木灵偶": [
+      500148
+    ],
+    "蔓灵偶": [
+      500149
+    ],
+    "火花雀": [
+      500156
+    ],
+    "焰火雀": [
+      500157
+    ],
+    "火烈鹰": [
+      500158
+    ],
+    "雷灵苞": [
+      500164
+    ],
+    "雷灵朵": [
+      500165
+    ],
+    "电音花": [
+      500166
+    ],
+    "幼雷爪翼": [
+      500167
+    ],
+    "霆羽兽": [
+      500168
+    ],
+    "雷灵仔": [
+      500173
+    ],
+    "雷灵偶": [
+      500174
+    ],
+    "电灵偶": [
+      500175
+    ],
+    "竖耳蝠": [
+      500179
+    ],
+    "嘻哈蝠": [
+      500180
+    ],
+    "笑面蝠": [
+      500181
+    ],
+    "森彩灵蝶": [
+      500185
+    ],
+    "布鲁达": [
+      500186
+    ],
+    "蓝羽西格尼": [
+      500187
+    ],
+    "驮驮龙": [
+      500206
+    ],
+    "棕木鹿": [
+      500207
+    ],
+    "松野鹿": [
+      500208
+    ],
+    "森境鹿": [
+      500209
+    ],
+    "火岩灵": [
+      500211
+    ],
+    "火岩卫": [
+      500212
+    ],
+    "菇噜噜": [
+      500213
+    ],
+    "燃喵": [
+      500214
+    ],
+    "炎豹": [
+      500215
+    ],
+    "烈豹": [
+      500216
+    ],
+    "星云伊欧": [
+      500220
+    ],
+    "铁鬃霸主": [
+      500231
+    ],
+    "焰哞哞": [
+      500244
+    ],
+    "焰牛牛": [
+      500245
+    ],
+    "烈焰角牛": [
+      500246
+    ],
+    "茸茸鼠": [
+      500247
+    ],
+    "球飞鼠": [
+      500248
+    ],
+    "绒翼鼠": [
+      500249
+    ],
+    "稚牙虎": [
+      500254
+    ],
+    "尖牙虎": [
+      500255
+    ],
+    "利牙虎": [
+      500256
+    ],
+    "小芽狐": [
+      500258
+    ],
+    "蓬尾狐": [
+      500259
+    ],
+    "萝冠灵狐": [
+      500260
+    ],
+    "河狸仔": [
+      500261
+    ],
+    "波河狸": [
+      500262
+    ],
+    "河狸大师": [
+      500263
+    ],
+    "爆爆鲨": [
+      500293
+    ],
+    "烈猛鲨": [
+      500294
+    ],
+    "猎燃狂鲨": [
+      500295
+    ],
+    "帕莫拉": [
+      500296
+    ],
+    "库库": [
+      500304
+    ],
+    "库库尔": [
+      500305
+    ],
+    "库库尔克": [
+      500306
+    ],
+    "洛伊莱": [
+      500309
+    ],
+    "绒心布里尼": [
+      500313
+    ],
+    "笑般若": [
+      500319
+    ],
+    "嗔怨坊": [
+      500320
+    ],
+    "狱鬼面": [
+      500321
+    ],
+    "旋风鹰": [
+      500353
+    ],
+    "小暮鸮": [
+      500354
+    ],
+    "夜猫鸮": [
+      500355
+    ],
+    "乌尔·狼神降临": [
+      500356
+    ],
+    "啵啵丁": [
+      500357
+    ],
+    "绒绒云": [
+      500358
+    ],
+    "怯影之翼": [
+      500360
+    ],
+    "阿玛尔蒂亚": [
+      500364
+    ],
+    "萤萤": [
+      500365
+    ],
+    "闪闪萤": [
+      500366
+    ],
+    "晶晶萤": [
+      500367
+    ],
+    "小音浮": [
+      500368
+    ],
+    "乐乐蛙": [
+      500369
+    ],
+    "音霸蛙": [
+      500370
+    ],
+    "摩空球": [
+      500371
+    ],
+    "浮云": [
+      500399
+    ],
+    "粒粒蜥": [
+      500419
+    ],
+    "粒扎德": [
+      500420
+    ],
+    "粒粒大王": [
+      500421
+    ],
+    "小岩蹄": [
+      500467
+    ],
+    "重岩蹄": [
+      500468
+    ],
+    "跳跳稻草人": [
+      500469
+    ],
+    "秋日守望者": [
+      500470
+    ],
+    "阿兹莱霆": [
+      500490
+    ],
+    "木兜兜": [
+      500516
+    ],
+    "林蓬蓬": [
+      500517
+    ],
+    "森浮浮": [
+      500518
+    ],
+    "柯瑞夏": [
+      500537
+    ],
+    "雪绒花": [
+      500544
+    ],
+    "小黑小白": [
+      500557
+    ],
+    "黑白无安": [
+      500558
+    ],
+    "小夜蝠": [
+      500573
+    ],
+    "夜蝠": [
+      500574
+    ],
+    "影蝠": [
+      500575
+    ],
+    "雷咚咚": [
+      500576
+    ],
+    "咩嗷仔": [
+      500599
+    ],
+    "咩呜狼": [
+      500600
+    ],
+    "羊面悍狼": [
+      500601
+    ],
+    "宝箱怪": [
+      500602
+    ],
+    "长尾啾": [
+      500605
+    ],
+    "飞信雀": [
+      500606
+    ],
+    "青华幼狐": [
+      500609
+    ],
+    "绮华灵狐": [
+      500610
+    ],
+    "梦华九尾": [
+      500611
+    ],
+    "蓝宝刺": [
+      500713
+    ],
+    "蓝角刺": [
+      500714
+    ],
+    "蓝晶刺": [
+      500715
+    ],
+    "小火球": [
+      500747
+    ],
+    "糖啾啾": [
+      500748
+    ],
+    "大白大黑": [
+      500750
+    ],
+    "莱朵斯": [
+      500751
+    ],
+    "盖娅": [
+      500752
+    ],
+    "流光烬灭星喵": [
+      500753
+    ],
+    "木钉": [
+      500754
+    ],
+    "丝绒": [
+      500755
+    ],
+    "炽龙仔": [
+      500764
+    ],
+    "炽煌龙": [
+      500765
+    ],
+    "燎焰炽龙": [
+      500766
+    ],
+    "猪勇力": [
+      500812
+    ],
+    "灼加野猪": [
+      500813
+    ],
+    "炎鬃霸主": [
+      500814
+    ],
+    "幽幽稻草人": [
+      500815
+    ],
+    "暗夜守望者": [
+      500816
+    ],
+    "椒鸡": [
+      500817
+    ],
+    "辣鸡": [
+      500818
+    ],
+    "噼啪丁": [
+      500819
+    ],
+    "雷雷云": [
+      500820
+    ],
+    "玉鳞玄龙": [
+      500871
+    ],
+    "蒜绒": [
+      500896
+    ],
+    "蒜鸟": [
+      500897
+    ],
+    "耶罗达": [
+      500932
+    ],
+    "黄羽阿尔比": [
+      500933
+    ]
+  },
+  "skill_to_ids": {
+    "迅风刃": [
+      500001
+    ],
+    "水灵涟漪": [
+      500002
+    ],
+    "灵偶涟漪": [
+      500003
+    ],
+    "潮汐涟漪": [
+      500004
+    ],
+    "火环": [
+      500005
+    ],
+    "灵偶火环": [
+      500006
+    ],
+    "灼焰火环": [
+      500007
+    ],
+    "雪横扫": [
+      500020
+    ],
+    "冰速横扫": [
+      500021
+    ],
+    "霜刃横扫": [
+      500022
+    ],
+    "扑通变菜": [
+      500023,
+      500297
+    ],
+    "鸡飞叶跳": [
+      500024,
+      500298
+    ],
+    "拉加冲锋": [
+      500025
+    ],
+    "碧灵激流": [
+      500026
+    ],
+    "治愈守护": [
+      500035
+    ],
+    "火苗踏击": [
+      500037
+    ],
+    "火焰踏击": [
+      500038
+    ],
+    "爆炎踏击": [
+      500039
+    ],
+    "尾锤击": [
+      500040
+    ],
+    "砸地锤击": [
+      500041
+    ],
+    "角斗重锤": [
+      500042
+    ],
+    "蝶磷粉": [
+      500043
+    ],
+    "浮蝶磷粉": [
+      500044
+    ],
+    "幻蝶磷粉": [
+      500045
+    ],
+    "木苞生长": [
+      500046
+    ],
+    "灵朵绽放": [
+      500047
+    ],
+    "蔓音回响": [
+      500048
+    ],
+    "岩甲突击": [
+      500051
+    ],
+    "穿甲突击": [
+      500052
+    ],
+    "钻山猛击": [
+      500053
+    ],
+    "羽翼冲击": [
+      500054
+    ],
+    "暴风翎羽": [
+      500055
+    ],
+    "疾风圣羽": [
+      500056
+    ],
+    "猪突猛进": [
+      500057,
+      500091
+    ],
+    "焰翎利箭": [
+      500058
+    ],
+    "柔风飞刃": [
+      500064
+    ],
+    "风锐翼展": [
+      500065
+    ],
+    "水流射击": [
+      500066
+    ],
+    "分裂水流": [
+      500067
+    ],
+    "水流激涌": [
+      500068
+    ],
+    "稚气回旋": [
+      500069
+    ],
+    "雷暴旋风": [
+      500070
+    ],
+    "极寒冲刺": [
+      500072
+    ],
+    "雪言": [
+      500079
+    ],
+    "雪咒": [
+      500080
+    ],
+    "雪律": [
+      500081
+    ],
+    "雷冠之力": [
+      500082
+    ],
+    "火热跃击": [
+      500083
+    ],
+    "炎火跃击": [
+      500084
+    ],
+    "炽火陨星": [
+      500085
+    ],
+    "螺旋风刃": [
+      500092
+    ],
+    "紧急治疗": [
+      500093
+    ],
+    "烟雾毒舌": [
+      500095
+    ],
+    "雾球毒舌": [
+      500096
+    ],
+    "水波冲击": [
+      500097
+    ],
+    "水波奔涌": [
+      500098
+    ],
+    "灵龙漩水": [
+      500110
+    ],
+    "碧蓝奔流": [
+      500111
+    ],
+    "寒气": [
+      500114
+    ],
+    "冰灵寒气": [
+      500115
+    ],
+    "霜灵寒域": [
+      500116
+    ],
+    "星光迸发": [
+      500117
+    ],
+    "星光璀璨": [
+      500118
+    ],
+    "哈加冲锋": [
+      500120
+    ],
+    "飞绒风苞": [
+      500123
+    ],
+    "飞绒风域": [
+      500124
+    ],
+    "飞绒漫舞": [
+      500125
+    ],
+    "烈风": [
+      500126
+    ],
+    "灵偶烈风": [
+      500127
+    ],
+    "激岚烈风": [
+      500128
+    ],
+    "稚猴抓": [
+      500129
+    ],
+    "连抓带扫": [
+      500130
+    ],
+    "环影连击": [
+      500131
+    ],
+    "一地嘟噜毛": [
+      500132
+    ],
+    "援护之助": [
+      500133
+    ],
+    "援护之域": [
+      500134
+    ],
+    "护甲冲撞": [
+      500135
+    ],
+    "护甲冲锋": [
+      500137
+    ],
+    "宝石飞射": [
+      500138
+    ],
+    "赤晶飞射": [
+      500139
+    ],
+    "炎晶爆袭": [
+      500140
+    ],
+    "枝蔓": [
+      500147
+    ],
+    "突袭枝蔓": [
+      500148
+    ],
+    "繁生枝蔓": [
+      500149
+    ],
+    "火花旋风": [
+      500156
+    ],
+    "焰火旋风": [
+      500157
+    ],
+    "烈火龙卷": [
+      500158
+    ],
+    "雷灵旋律": [
+      500164
+    ],
+    "雷鸣协奏": [
+      500165
+    ],
+    "雷音乐章": [
+      500166
+    ],
+    "引雷": [
+      500167
+    ],
+    "雷霆闪击": [
+      500168
+    ],
+    "雷环": [
+      500173
+    ],
+    "灵偶雷环": [
+      500174
+    ],
+    "惊骇雷环": [
+      500175
+    ],
+    "音波": [
+      500179
+    ],
+    "喧哗音波": [
+      500180
+    ],
+    "汹涌音波": [
+      500181
+    ],
+    "幻惑之风": [
+      500185
+    ],
+    "激浪旋冲": [
+      500186
+    ],
+    "羽舞旋击": [
+      500187
+    ],
+    "震地回响": [
+      500206
+    ],
+    "林木之力": [
+      500207
+    ],
+    "森野囚笼": [
+      500208
+    ],
+    "森境束缚": [
+      500209
+    ],
+    "火岩护盾": [
+      500211
+    ],
+    "爆岩护盾": [
+      500212
+    ],
+    "菇噜噜噜": [
+      500213
+    ],
+    "燃火爪": [
+      500214
+    ],
+    "爆燃爪": [
+      500215
+    ],
+    "爆破爪": [
+      500216
+    ],
+    "星云连射": [
+      500220
+    ],
+    "霸主奔袭": [
+      500231
+    ],
+    "焰哞冲击": [
+      500244
+    ],
+    "焰牛冲击": [
+      500245
+    ],
+    "烈焰冲击": [
+      500246
+    ],
+    "放电": [
+      500247
+    ],
+    "高压放电": [
+      500248
+    ],
+    "过载放电": [
+      500249
+    ],
+    "冰牙连刺": [
+      500254
+    ],
+    "冰牙爆袭": [
+      500255
+    ],
+    "冰牙横扫": [
+      500256
+    ],
+    "芽之息": [
+      500258
+    ],
+    "蓬尾之息": [
+      500259
+    ],
+    "萝冠之息": [
+      500260
+    ],
+    "狸仔击": [
+      500261
+    ],
+    "波波狸击": [
+      500262
+    ],
+    "大师狸击": [
+      500263
+    ],
+    "潜行爆鲨": [
+      500293
+    ],
+    "潜行烈鲨": [
+      500294
+    ],
+    "潜行狂鲨": [
+      500295
+    ],
+    "雷霆穿梭": [
+      500296
+    ],
+    "风旋": [
+      500304
+    ],
+    "大风旋": [
+      500305
+    ],
+    "与风共舞": [
+      500306
+    ],
+    "光耀连袭": [
+      500309
+    ],
+    "绒心炸弹": [
+      500313
+    ],
+    "鬼火吐息": [
+      500319
+    ],
+    "狱火爆发": [
+      500320
+    ],
+    "狱火一闪": [
+      500321
+    ],
+    "旋风突击": [
+      500353
+    ],
+    "下压": [
+      500354
+    ],
+    "暗影下压": [
+      500355
+    ],
+    "冰锥风暴": [
+      500356
+    ],
+    "迅愈之风": [
+      500357
+    ],
+    "风绒守护": [
+      500358
+    ],
+    "暗影爪袭": [
+      500360
+    ],
+    "辉光甘泉": [
+      500364
+    ],
+    "萤萤之舞": [
+      500365
+    ],
+    "闪萤之舞": [
+      500366
+    ],
+    "晶萤之舞": [
+      500367
+    ],
+    "符之乐声": [
+      500368
+    ],
+    "呱乐演奏": [
+      500369
+    ],
+    "风暴音域": [
+      500370
+    ],
+    "摩空速运": [
+      500371
+    ],
+    "绽源之云": [
+      500399
+    ],
+    "美味麦种": [
+      500419
+    ],
+    "精选麦种": [
+      500420
+    ],
+    "播种季节": [
+      500421
+    ],
+    "震踪踏击": [
+      500467
+    ],
+    "震袭连踏": [
+      500468
+    ],
+    "旋转镰刃": [
+      500469
+    ],
+    "镰舞风暴": [
+      500470
+    ],
+    "雷闪": [
+      500490
+    ],
+    "种子飞射": [
+      500516
+    ],
+    "荆棘生长": [
+      500517
+    ],
+    "荆棘领域": [
+      500518
+    ],
+    "丰收领域": [
+      500537
+    ],
+    "羽翼攻击": [
+      500544
+    ],
+    "恶灵吸取": [
+      500557
+    ],
+    "摄灵领域": [
+      500558
+    ],
+    "影袭": [
+      500573
+    ],
+    "暗夜袭": [
+      500574
+    ],
+    "暗影袭": [
+      500575
+    ],
+    "霹雳咚咚": [
+      500576
+    ],
+    "十字爪击": [
+      500599
+    ],
+    "十字利刃": [
+      500600
+    ],
+    "十字强袭": [
+      500601
+    ],
+    "幽幽雾气": [
+      500602
+    ],
+    "治愈粉尘": [
+      500605
+    ],
+    "医疗快递": [
+      500606
+    ],
+    "桃华灵焰": [
+      500609
+    ],
+    "绮芳缘火": [
+      500610
+    ],
+    "绯霞炽炎": [
+      500611
+    ],
+    "蓝宝旋转": [
+      500713
+    ],
+    "蓝角旋转": [
+      500714
+    ],
+    "蓝晶旋转": [
+      500715
+    ],
+    "啾啾火球": [
+      500747
+    ],
+    "呼朋引伴": [
+      500748
+    ],
+    "恶灵摄取": [
+      500750
+    ],
+    "森境祝福": [
+      500751
+    ],
+    "彩虹之雨": [
+      500752
+    ],
+    "流光烬灭": [
+      500753
+    ],
+    "木钉援护": [
+      500754
+    ],
+    "绒心光线": [
+      500755
+    ],
+    "烈焰扫射": [
+      500764
+    ],
+    "炽焰煌煌": [
+      500765
+    ],
+    "龙炎降世": [
+      500766
+    ],
+    "火焰突击": [
+      500812
+    ],
+    "烈火奔袭": [
+      500813
+    ],
+    "烈焰滚滚": [
+      500814
+    ],
+    "暗影刀刃": [
+      500815
+    ],
+    "暗影收割": [
+      500816
+    ],
+    "太燃了": [
+      500817
+    ],
+    "燃尽了": [
+      500818
+    ],
+    "噼啪种子": [
+      500819
+    ],
+    "雷云种子": [
+      500820
+    ],
+    "冰华乱舞": [
+      500871
+    ],
+    "蒜香四溢": [
+      500896
+    ],
+    "充分入味": [
+      500897
+    ],
+    "耶罗冲刺": [
+      500932
+    ],
+    "睿智勾拳": [
+      500933
+    ]
+  },
+  "default_whitelist_groups": {
+    "mythical": [
+      {
+        "id": 500537,
+        "name": "柯瑞夏",
+        "rare_tier": 8,
+        "stage": 4
+      },
+      {
+        "id": 500364,
+        "name": "阿玛尔蒂亚",
+        "rare_tier": 8,
+        "stage": 4
+      },
+      {
+        "id": 500871,
+        "name": "玉鳞玄龙",
+        "rare_tier": 8,
+        "stage": 3
+      },
+      {
+        "id": 500220,
+        "name": "星云伊欧",
+        "rare_tier": 9,
+        "stage": 3
+      },
+      {
+        "id": 500313,
+        "name": "绒心布里尼",
+        "rare_tier": 9,
+        "stage": 3
+      },
+      {
+        "id": 500755,
+        "name": "丝绒",
+        "rare_tier": 9,
+        "stage": 3
+      }
+    ],
+    "char_and_story_exclusive": [
+      {
+        "id": 500748,
+        "name": "糖啾啾",
+        "rare_tier": 2,
+        "stage": 3
+      },
+      {
+        "id": 500747,
+        "name": "小火球",
+        "rare_tier": 3,
+        "stage": 1
+      },
+      {
+        "id": 500296,
+        "name": "帕莫拉",
+        "rare_tier": 4,
+        "stage": 3
+      },
+      {
+        "id": 500754,
+        "name": "木钉",
+        "rare_tier": 3,
+        "stage": 1
+      },
+      {
+        "id": 500751,
+        "name": "莱朵斯",
+        "rare_tier": 4,
+        "stage": 3
+      },
+      {
+        "id": 500072,
+        "name": "乌尔",
+        "rare_tier": 4,
+        "stage": 3
+      },
+      {
+        "id": 500356,
+        "name": "乌尔·狼神降临",
+        "rare_tier": 5,
+        "stage": 3
+      },
+      {
+        "id": 500753,
+        "name": "流光烬灭星喵",
+        "rare_tier": 4,
+        "stage": 3
+      },
+      {
+        "id": 500750,
+        "name": "大白大黑",
+        "rare_tier": 4,
+        "stage": 1
+      },
+      {
+        "id": 500752,
+        "name": "盖娅",
+        "rare_tier": 5,
+        "stage": 3
+      },
+      {
+        "id": 500091,
+        "name": "拱拱",
+        "rare_tier": 5,
+        "stage": 1
+      },
+      {
+        "id": 500309,
+        "name": "洛伊莱",
+        "rare_tier": 5,
+        "stage": 3
+      },
+      {
+        "id": 500490,
+        "name": "阿兹莱霆",
+        "rare_tier": 5,
+        "stage": 1
+      },
+      {
+        "id": 500544,
+        "name": "雪绒花",
+        "rare_tier": 6,
+        "stage": 1
+      }
+    ],
+    "egg_only_or_uncatchable": [
+      {
+        "id": 500258,
+        "name": "小芽狐",
+        "evo_group": "萝冠灵狐系",
+        "stage": 1
+      },
+      {
+        "id": 500259,
+        "name": "蓬尾狐",
+        "evo_group": "萝冠灵狐系",
+        "stage": 2
+      },
+      {
+        "id": 500260,
+        "name": "萝冠灵狐",
+        "evo_group": "萝冠灵狐系",
+        "stage": 3
+      },
+      {
+        "id": 500244,
+        "name": "焰哞哞",
+        "evo_group": "烈焰角牛系",
+        "stage": 1
+      },
+      {
+        "id": 500245,
+        "name": "焰牛牛",
+        "evo_group": "烈焰角牛系",
+        "stage": 2
+      },
+      {
+        "id": 500246,
+        "name": "烈焰角牛",
+        "evo_group": "烈焰角牛系",
+        "stage": 3
+      },
+      {
+        "id": 500261,
+        "name": "河狸仔",
+        "evo_group": "河狸大师系",
+        "stage": 1
+      },
+      {
+        "id": 500262,
+        "name": "波河狸",
+        "evo_group": "河狸大师系",
+        "stage": 2
+      },
+      {
+        "id": 500263,
+        "name": "河狸大师",
+        "evo_group": "河狸大师系",
+        "stage": 3
+      },
+      {
+        "id": 500167,
+        "name": "幼雷爪翼",
+        "evo_group": "霆羽兽系",
+        "stage": 1
+      },
+      {
+        "id": 500168,
+        "name": "霆羽兽",
+        "evo_group": "霆羽兽系",
+        "stage": 3
+      },
+      {
+        "id": 500069,
+        "name": "导电螳",
+        "evo_group": "电锯螳系",
+        "stage": 1
+      },
+      {
+        "id": 500070,
+        "name": "电锯螳",
+        "evo_group": "电锯螳系",
+        "stage": 3
+      },
+      {
+        "id": 500079,
+        "name": "雪球",
+        "evo_group": "碎冰兔系",
+        "stage": 1
+      },
+      {
+        "id": 500080,
+        "name": "绒耳",
+        "evo_group": "碎冰兔系",
+        "stage": 2
+      },
+      {
+        "id": 500081,
+        "name": "碎冰兔",
+        "evo_group": "碎冰兔系",
+        "stage": 3
+      },
+      {
+        "id": 500609,
+        "name": "青华幼狐",
+        "evo_group": "梦华九尾系",
+        "stage": 1
+      },
+      {
+        "id": 500610,
+        "name": "绮华灵狐",
+        "evo_group": "梦华九尾系",
+        "stage": 2
+      },
+      {
+        "id": 500611,
+        "name": "梦华九尾",
+        "evo_group": "梦华九尾系",
+        "stage": 3
+      },
+      {
+        "id": 500054,
+        "name": "鹰嘴兽",
+        "evo_group": "风翼狮鹫系",
+        "stage": 1
+      },
+      {
+        "id": 500055,
+        "name": "小狮鹫",
+        "evo_group": "风翼狮鹫系",
+        "stage": 2
+      },
+      {
+        "id": 500056,
+        "name": "风翼狮鹫",
+        "evo_group": "风翼狮鹫系",
+        "stage": 3
+      },
+      {
+        "id": 500110,
+        "name": "宝蓝雏龙",
+        "evo_group": "碧羽灵龙系",
+        "stage": 1
+      },
+      {
+        "id": 500111,
+        "name": "碧空幼龙",
+        "evo_group": "碧羽灵龙系",
+        "stage": 2
+      },
+      {
+        "id": 500026,
+        "name": "碧羽灵龙",
+        "evo_group": "碧羽灵龙系",
+        "stage": 3
+      },
+      {
+        "id": 500764,
+        "name": "炽龙仔",
+        "evo_group": "燎焰炽龙系",
+        "stage": 1
+      },
+      {
+        "id": 500765,
+        "name": "炽煌龙",
+        "evo_group": "燎焰炽龙系",
+        "stage": 2
+      },
+      {
+        "id": 500766,
+        "name": "燎焰炽龙",
+        "evo_group": "燎焰炽龙系",
+        "stage": 3
+      }
+    ]
+  }
+}

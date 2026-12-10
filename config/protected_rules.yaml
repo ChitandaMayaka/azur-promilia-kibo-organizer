@@ -1,0 +1,128 @@
+# =============================================================================
+# 奇波自动整理规则与保护白名单（玩家可直接编辑）
+# =============================================================================
+# 说明：
+#   - 命中任意保护条件的奇波都将被自动【强制保留】，绝不会被放生。
+#   - 修改本文件后无需重扫，直接运行 `python main.py plan` 即可按新规则重新决策。
+# =============================================================================
+
+# --- 核心整理策略（默认：方案 2 — 推荐属性 >= A 留 Top-3，非推荐属性 >= S 留 Top-2）---
+# 常用预设参考：
+#   方案 1（全6维均衡）: recommended_min=A(Top-3), non_recommended_min=A(Top-3), only_highest_tier=true
+#   方案 2（实战推荐） : recommended_min=A(Top-3), non_recommended_min=S(Top-2), only_highest_tier=false
+#   方案 3（顶级S+）  : recommended_min=S(Top-3), non_recommended_min=S(Top-3), only_highest_tier=false
+#   方案 4（仅推荐维） : recommended_min=A(Top-3), non_recommended_min=NONE
+strategy:
+  # 推荐属性（游戏雷达图带粉色点赞的 1~2 维；若某奇波无推荐属性则全 6 维套用本规则）
+  recommended_fodder_top_k: 3
+  # 推荐属性陪练最低有效评级（可选: "" 不限 / B / A / S / SS / SSS）
+  recommended_fodder_min_grade: A
+
+  # 非推荐属性（其余维度）
+  non_recommended_fodder_top_k: 2
+  # 非推荐属性陪练最低有效评级（可选: "" 不限 / B / A / S / SS / SSS / NONE 忽略非推荐维）
+  non_recommended_fodder_min_grade: S
+
+  # 是否每维仅保留当前最高评级梯队（true=已有S时不再留A凑满Top-K；false=允许次高档补齐名额）
+  fodder_only_highest_tier: false
+
+  # 是否同步覆盖同形态稀有奇波（闪光/异色/星彩）的潜能训练陪练需求
+  #   true  : 即使普通奇波总评更高，也会为同形态低维闪/异/星奇波保留所需高维普通陪练
+  cover_rare_variant_training: true
+
+  # 特殊奇波（剧情/特殊标签）是否不抢占同种普通奇波的「资质最佳」基准（特殊奇波本身仍强制保留）
+  exclude_special_from_anchor: true
+
+  # 评选同种「资质最佳奇波」的排序模式：
+  #   total_score : 优先比较游戏显示的「总评数值」（如 8297 > 6689），同分再比六维之和与推荐属性
+  #   six_dim_sum : 优先比较六维评级之和，同分再比总评数值与推荐属性
+  best_ranking_mode: total_score
+
+  # 稀有奇波（闪光/异色/星彩）是否参与角逐同种的「最佳资质基准」
+  #   true  : 若稀有奇波本身资质最高，普通奇波只需和它比六维即可
+  #   false : 除保护稀有奇波外，还额外在普通奇波中选一只资质最佳作为基准
+  rare_participates_as_anchor: true
+
+  # 稀有奇波与家园/出战奇波是否占用潜能训练陪练名额（强烈建议 false，避免舍不得喂或不可选）
+  rare_counts_toward_fodder_quota: false
+
+  # 是否自动给「决定保留但尚未上锁」的奇波打上锁（默认关闭，仅勾选待放生奇波）
+  auto_lock_kept_kibos: false
+
+  # 阶别保护阈值：petrare >= 此值的奇波一律强制保留（8=幻兽/区域圣兽, 9=传说幻兽）
+  # 如希望连 6 阶稀有奇波也全部无条件保留，可改为 6
+  protect_min_rare_tier: 8
+
+  # 识别置信度保护阈值：物种或六维识别置信度低于此值时转人工复核，绝不自动放生
+  min_species_confidence: 0.55
+
+  # 跳过的箱号（例如 ["01"]）：这些箱子里的奇波不会被勾选放生（仍参与全局最佳对比）
+  skip_release_boxes: []
+
+# --- 保护白名单（按奇波名称或 pet_id 匹配，支持自由增删）---
+whitelist:
+  # 1. 幻兽与传说级奇波（rare_tier >= 8）
+  mythical_names:
+    - 柯瑞夏
+    - 阿玛尔蒂亚
+    - 玉鳞玄龙
+    - 星云伊欧
+    - 绒心布里尼
+    - 丝绒
+
+  # 2. 角色好感 / 主线剧情专属特殊奇波（无法大世界星结或唯一获得）
+  char_and_story_names:
+    - 糖啾啾
+    - 小火球
+    - 帕莫拉
+    - 木钉
+    - 莱朵斯
+    - 乌尔
+    - 乌尔·狼神降临
+    - 流光烬灭星喵
+    - 大白大黑
+    - 盖娅
+    - 拱拱
+    - 洛伊莱
+    - 阿兹莱霆
+    - 雪绒花
+
+  # 3. 无法从大世界星结的奇波（御三家全进化链 + 仅限奇波蛋孵化全进化链）
+  uncatchable_egg_names:
+    - 小芽狐
+    - 蓬尾狐
+    - 萝冠灵狐
+    - 焰哞哞
+    - 焰牛牛
+    - 烈焰角牛
+    - 河狸仔
+    - 波河狸
+    - 河狸大师
+    - 幼雷爪翼
+    - 霆羽兽
+    - 导电螳
+    - 电锯螳
+    - 雪球
+    - 绒耳
+    - 碎冰兔
+    - 青华幼狐
+    - 绮华灵狐
+    - 梦华九尾
+    - 鹰嘴兽
+    - 小狮鹫
+    - 风翼狮鹫
+    - 宝蓝雏龙
+    - 碧空幼龙
+    - 碧羽灵龙
+    - 炽龙仔
+    - 炽煌龙
+    - 燎焰炽龙
+
+  # 4. 玩家自定义额外保护名单（可填写奇波中文原名，如：- 小雪狼）
+  custom_names: []
+
+  # 5. 按 pet_id 精确保护（可选，如：- 500056）
+  custom_pet_ids: []
+
+  # 6. 手动排除出白名单的奇波名（如果某只奇波后续版本开放大世界星结且你想允许整理，写在这里）
+  exclude_names: []

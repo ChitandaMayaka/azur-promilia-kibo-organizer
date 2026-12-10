@@ -1,0 +1,418 @@
+"""Global Kibo organization decision engine (Rules 1, 2, 3 + configurable training fodder).
+
+Pure offline logic — 100% deterministic and unit-testable.
+"""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from typing import Any
+
+from .models import (
+    DecisionItem,
+    KiboRecord,
+    STAT_DIMS,
+    STAT_DIM_NAMES_ZH,
+    grade_to_int,
+)
+
+
+def _collect_whitelist(rules: dict[str, Any]) -> tuple[set[str], set[int], set[str]]:
+    wl = rules.get("whitelist") or {}
+    exclude = {str(x).strip() for x in (wl.get("exclude_names") or []) if str(x).strip()}
+    names: set[str] = set()
+    for key in ("mythical_names", "char_and_story_names", "uncatchable_egg_names", "custom_names"):
+        for item in wl.get(key) or []:
+            s = str(item).strip()
+            if s and s not in exclude:
+                names.add(s)
+    pet_ids = {int(x) for x in (wl.get("custom_pet_ids") or []) if str(x).strip().isdigit()}
+    return names, pet_ids, exclude
+
+
+def _parse_min_grade(val: Any) -> int | None:
+    """Parse grade threshold config: 'NONE' -> None (disabled), '' -> 0 (no floor), 'A'..'SSS' -> 6..9."""
+    if val is None:
+        return 0
+    s = str(val).strip().upper()
+    if not s:
+        return 0
+    if s in ("NONE", "OFF", "DISABLE", "DISABLED"):
+        return None
+    return grade_to_int(s)
+
+
+def _recommended_dims_for(catalog_kibo: dict[str, Any] | None) -> list[str]:
+    if not catalog_kibo:
+        return []
+    dims = catalog_kibo.get("recommended_dims") or []
+    return [d for d in dims if d in STAT_DIMS]
+
+
+def _recommended_dim_sum(rec: KiboRecord, catalog_kibo: dict[str, Any] | None) -> int:
+    total = 0
+    for dim in _recommended_dims_for(catalog_kibo):
+        if dim in rec.stats:
+            total += rec.stats[dim].grade_num
+    return total
+
+
+def _grade_histogram(rec: KiboRecord) -> tuple[int, ...]:
+    vec = rec.grade_vector()
+    return tuple(sum(1 for g in vec if g == lvl) for lvl in range(9, 0, -1))
+
+
+def _anchor_sort_key(
+    rec: KiboRecord,
+    catalog_kibo: dict[str, Any] | None,
+    mode: str,
+) -> tuple[Any, ...]:
+    rec_sum = _recommended_dim_sum(rec, catalog_kibo)
+    hist = _grade_histogram(rec)
+    if mode == "six_dim_sum":
+        return (
+            rec.six_dim_sum,
+            rec.total_score,
+            rec_sum,
+            hist,
+            int(rec.is_locked),
+            rec.level,
+        )
+    return (
+        rec.total_score,
+        rec.six_dim_sum,
+        rec_sum,
+        hist,
+        int(rec.is_locked),
+        rec.level,
+    )
+
+
+def plan_organization(
+    records: list[KiboRecord],
+    catalog: dict[str, Any],
+    rules: dict[str, Any],
+) -> list[DecisionItem]:
+    """Compute KEEP / RELEASE / REVIEW decisions for all scanned Kibos."""
+    strategy = rules.get("strategy") or {}
+
+    # Backward-compatible legacy train_fodder_top_k fallback
+    legacy_k = int(strategy.get("train_fodder_top_k", 3))
+    rec_top_k = max(0, int(strategy.get("recommended_fodder_top_k", legacy_k)))
+    nonrec_top_k = max(0, int(strategy.get("non_recommended_fodder_top_k", min(legacy_k, 2))))
+
+    rec_min_raw = strategy.get("recommended_fodder_min_grade", "A")
+    nonrec_min_raw = strategy.get("non_recommended_fodder_min_grade", "S")
+    rec_min_g = _parse_min_grade(rec_min_raw)
+    nonrec_min_g = _parse_min_grade(nonrec_min_raw)
+
+    only_highest_tier = bool(strategy.get("fodder_only_highest_tier", False))
+    cover_rare_training = bool(strategy.get("cover_rare_variant_training", True))
+    exclude_special_anchor = bool(strategy.get("exclude_special_from_anchor", True))
+
+    ranking_mode = str(strategy.get("best_ranking_mode", "total_score"))
+    rare_as_anchor = bool(strategy.get("rare_participates_as_anchor", True))
+    rare_counts_fodder = bool(strategy.get("rare_counts_toward_fodder_quota", False))
+    auto_lock = bool(strategy.get("auto_lock_kept_kibos", False))
+    min_rare_tier = int(strategy.get("protect_min_rare_tier", 8))
+    min_sp_conf = float(strategy.get("min_species_confidence", 0.55))
+    skip_boxes = {str(x).strip().zfill(2) for x in (strategy.get("skip_release_boxes") or []) if str(x).strip()}
+
+    wl_names, wl_ids, exclude_names = _collect_whitelist(rules)
+    kibo_meta: dict[str, dict[str, Any]] = catalog.get("kibos") or {}
+
+    # Guard against duplicate UIDs (never allow silent overwrites!)
+    seen_uids: set[str] = set()
+    for r in records:
+        if r.uid in seen_uids:
+            raise ValueError(f"检测到重复的奇波 UID: {r.uid}（可能是箱号冲突导致），请重新扫描！")
+        seen_uids.add(r.uid)
+
+    # Working state per uid
+    decisions: dict[str, DecisionItem] = {}
+    hard_protected: set[str] = set()
+    review_uids: set[str] = set()
+
+    # ---- Pass 1: Fail-Safe & Rule 1 absolute protection ----
+    for r in records:
+        meta = kibo_meta.get(str(r.pet_id)) if r.pet_id is not None else None
+        reasons: list[str] = []
+        category = ""
+        must_lock_on_keep = False
+
+        # 1a. Rare variant checks (闪光 / 异色 / 星彩 / 未知稀有徽章) — even if unlocked or low OCR conf!
+        if r.is_shiny:
+            reasons.append("稀有保护：异色奇波")
+        if r.is_starcolor:
+            reasons.append("稀有保护：星彩奇波")
+        if r.is_flash:
+            reasons.append("稀有保护：闪光奇波")
+        if r.has_unknown_rare_badge:
+            reasons.append("稀有保护：检测到稀有徽章")
+        if reasons:
+            category = "RARE"
+            must_lock_on_keep = True
+
+        # 1b. Mythical / uncatchable / editable whitelist check
+        in_whitelist = False
+        if r.pet_id is not None:
+            if r.pet_id in wl_ids:
+                in_whitelist = True
+                reasons.append("白名单保护：自定义ID白名单")
+            elif r.species_name in wl_names:
+                in_whitelist = True
+                reasons.append("白名单保护：幻兽/不可大世界星结白名单")
+            elif r.rare_tier >= min_rare_tier and r.species_name not in exclude_names:
+                in_whitelist = True
+                reasons.append(f"稀有阶别保护：阶别{r.rare_tier}（幻兽/高阶）")
+            elif meta and (not meta.get("is_catchable", True)) and r.species_name not in exclude_names:
+                in_whitelist = True
+                reasons.append("白名单保护：不可大世界捕捉")
+        if in_whitelist:
+            if not category:
+                category = "WHITELIST"
+            must_lock_on_keep = True
+
+        # 1c. Parse failure / low confidence -> REVIEW (never release!)
+        parse_ok = (
+            r.pet_id is not None
+            and r.species_confidence >= min_sp_conf
+            and r.stats_valid
+            and r.total_score > 0
+        )
+        if not parse_ok and not reasons:
+            review_reasons = list(r.parse_warnings) or ["识别置信度不足，保守不放生"]
+            review_uids.add(r.uid)
+            decisions[r.uid] = DecisionItem(
+                uid=r.uid,
+                action="REVIEW",
+                need_lock=False,
+                category="REVIEW",
+                reasons=review_reasons,
+            )
+            continue
+        elif not parse_ok and reasons:
+            reasons.append("部分属性识别存疑（已按稀有/白名单强制保护）")
+
+        # 1d. Deployed / working / riding / special in-game (cannot be selected for release)
+        if r.is_deployed:
+            st_lbl = r.deploy_status or "家园/出战中"
+            reasons.append(f"{st_lbl}（游戏内不可选放生）")
+            if not category:
+                category = "DEPLOYED"
+
+        # 1e. Already locked by player
+        if r.is_locked:
+            reasons.append("玩家已上锁")
+            if not category:
+                category = "LOCKED"
+
+        # 1f. Excluded box
+        if r.box_num and r.box_num.zfill(2) in skip_boxes:
+            reasons.append(f"位于跳过放生箱({r.box_label or r.box_num})")
+            if not category:
+                category = "SKIP_BOX"
+
+        if reasons:
+            hard_protected.add(r.uid)
+            decisions[r.uid] = DecisionItem(
+                uid=r.uid,
+                action="KEEP",
+                need_lock=bool(auto_lock and must_lock_on_keep and not r.is_locked),
+                category=category,
+                reasons=reasons,
+            )
+
+    # ---- Pass 2: Group by exact pet_id (Rule 2: distinct growth stage = distinct pet_id) ----
+    groups: dict[int, list[KiboRecord]] = defaultdict(list)
+    for r in records:
+        if r.pet_id is not None and r.uid not in review_uids:
+            groups[r.pet_id].append(r)
+
+    for pid, members in groups.items():
+        meta = kibo_meta.get(str(pid))
+        valid_members = [m for m in members if m.stats_valid and m.total_score > 0]
+        if not valid_members:
+            continue
+
+        # 2a. Select Best Aptitude Anchor B* (with optional Special-Kibo & Rare isolation)
+        anchor_pool = list(valid_members)
+        if exclude_special_anchor:
+            non_special = [m for m in anchor_pool if m.deploy_status != "特殊奇波"]
+            if non_special:
+                anchor_pool = non_special
+        if not rare_as_anchor:
+            non_rare = [m for m in anchor_pool if not m.is_rare_variant]
+            if non_rare:
+                anchor_pool = non_rare
+
+        best = max(anchor_pool, key=lambda m: _anchor_sort_key(m, meta, ranking_mode))
+
+        # Mark B* as KEEP (guarantees Rule 2: at least 1 kept per species+stage!)
+        if best.uid in decisions:
+            dec = decisions[best.uid]
+            dec.reasons.append(f"同种资质最佳（总评 {best.total_score}，六维 {best.grade_summary()}）")
+            dec.anchor_uid = best.uid
+            if auto_lock and not best.is_locked:
+                dec.need_lock = True
+        else:
+            decisions[best.uid] = DecisionItem(
+                uid=best.uid,
+                action="KEEP",
+                need_lock=bool(auto_lock and not best.is_locked),
+                category="BEST",
+                reasons=[f"同种资质最佳（总评 {best.total_score}，六维 {best.grade_summary()}）"],
+                anchor_uid=best.uid,
+            )
+
+        # 2b. Build training target set: B* + (optionally) all same-stage Rare variants (闪/异/星)
+        training_targets: list[KiboRecord] = [best]
+        if cover_rare_training:
+            for m in valid_members:
+                if m.is_rare_variant and m.uid != best.uid:
+                    training_targets.append(m)
+
+        rec_dims = set(_recommended_dims_for(meta))
+
+        # Precompute per-dim policy (min_grade, top_k, lowest_target, is_rec)
+        dim_policy: dict[str, tuple[int | None, int, KiboRecord, bool]] = {}
+        for dim in STAT_DIMS:
+            is_rec = (dim in rec_dims) or (len(rec_dims) == 0)
+            d_min = rec_min_g if is_rec else nonrec_min_g
+            d_k = rec_top_k if is_rec else nonrec_top_k
+            # Lowest target on this dim (prefer `best` on ties for cleaner reasons)
+            lowest_t = min(
+                training_targets,
+                key=lambda t: (t.stats[dim].grade_num, 0 if t.uid == best.uid else 1),
+            )
+            dim_policy[dim] = (d_min, d_k, lowest_t, is_rec)
+
+        # Track both raw beaten dims (any dim > target) and eligible dims (also >= min_grade floor)
+        raw_beaten_by_uid: dict[str, list[str]] = defaultdict(list)
+        eligible_dims_by_uid: dict[str, list[str]] = defaultdict(list)
+        for x in valid_members:
+            if x.uid == best.uid:
+                continue
+            for dim in STAT_DIMS:
+                d_min, d_k, lowest_t, _ = dim_policy[dim]
+                xg = x.stats[dim].grade_num
+                if xg > lowest_t.stats[dim].grade_num:
+                    raw_beaten_by_uid[x.uid].append(dim)
+                    if d_min is not None and d_k > 0 and xg >= d_min:
+                        eligible_dims_by_uid[x.uid].append(dim)
+
+        # 2c. Select potential training fodder per dimension
+        # uid -> list[(dim, rank_1, dim_k, is_rec, target_ref)]
+        fodder_hits: dict[str, list[tuple[str, int, int, bool, KiboRecord]]] = defaultdict(list)
+        for dim in STAT_DIMS:
+            d_min, d_k, lowest_t, is_rec = dim_policy[dim]
+            if d_min is None or d_k <= 0:
+                continue
+
+            cands: list[KiboRecord] = []
+            for x in valid_members:
+                if x.uid == best.uid:
+                    continue
+                if (not rare_counts_fodder) and (x.is_rare_variant or x.is_deployed):
+                    continue
+                xg = x.stats[dim].grade_num
+                if xg > lowest_t.stats[dim].grade_num and xg >= d_min:
+                    cands.append(x)
+
+            if not cands:
+                continue
+
+            if only_highest_tier:
+                max_g = max(c.stats[dim].grade_num for c in cands)
+                cands = [c for c in cands if c.stats[dim].grade_num == max_g]
+
+            cands.sort(
+                key=lambda x: (
+                    x.stats[dim].grade_num,
+                    len(eligible_dims_by_uid[x.uid]),
+                    x.total_score,
+                    x.six_dim_sum,
+                    int(x.is_locked),
+                ),
+                reverse=True,
+            )
+            for rank_1, cand in enumerate(cands[:d_k], start=1):
+                # Prefer citing `best` if cand beats `best`; otherwise cite the rare variant it helps
+                ref_t = best if cand.stats[dim].grade_num > best.stats[dim].grade_num else lowest_t
+                fodder_hits[cand.uid].append((dim, rank_1, d_k, is_rec, ref_t))
+
+        # 2d. Apply fodder decisions and RELEASE remaining non-protected members
+        for x in members:
+            if x.uid == best.uid:
+                continue
+
+            hits = fodder_hits.get(x.uid, [])
+            if hits:
+                hit_reasons: list[str] = []
+                hit_dims: list[str] = []
+                for d, rk, dk, is_rec, ref_t in hits:
+                    hit_dims.append(d)
+                    tag = "推荐属性" if (is_rec and rec_dims) else ("非推荐属性" if rec_dims else "六维")
+                    tgt_desc = (
+                        f"最佳 {best.stats[d].grade}"
+                        if ref_t.uid == best.uid
+                        else f"稀有 {ref_t.uid}({ref_t.stats[d].grade})"
+                    )
+                    hit_reasons.append(
+                        f"潜能训练[{tag} Top-{dk}]：{STAT_DIM_NAMES_ZH[d]} {x.stats[d].grade} > {tgt_desc}（第{rk}/{dk}名）"
+                    )
+                if x.uid in decisions:
+                    dec = decisions[x.uid]
+                    dec.reasons.extend(hit_reasons)
+                    dec.anchor_uid = best.uid
+                    dec.beaten_dims = sorted(set(dec.beaten_dims) | set(hit_dims))
+                    if auto_lock and not x.is_locked:
+                        dec.need_lock = True
+                else:
+                    decisions[x.uid] = DecisionItem(
+                        uid=x.uid,
+                        action="KEEP",
+                        need_lock=bool(auto_lock and not x.is_locked),
+                        category="FODDER_TOP3",
+                        reasons=hit_reasons,
+                        anchor_uid=best.uid,
+                        beaten_dims=hit_dims,
+                    )
+            elif x.uid in decisions:
+                decisions[x.uid].anchor_uid = best.uid
+            else:
+                raw_beaten = raw_beaten_by_uid.get(x.uid, [])
+                elig = eligible_dims_by_uid.get(x.uid, [])
+                if elig:
+                    e_txt = "、".join(f"{STAT_DIM_NAMES_ZH[d]}({x.stats[d].grade})" for d in elig)
+                    tier_note = "或低于最高梯队" if only_highest_tier else ""
+                    rel_reason = (
+                        f"虽有达标维度（{e_txt}），但未进入该维陪练名额{tier_note}；"
+                        f"基准：{best.uid}（总评 {best.total_score}，{best.grade_summary()}）"
+                    )
+                elif raw_beaten:
+                    b_txt = "、".join(
+                        f"{STAT_DIM_NAMES_ZH[d]}({x.stats[d].grade})" for d in raw_beaten
+                    )
+                    rec_lbl = "已关闭" if rec_min_g is None else (f"≥{str(rec_min_raw).strip().upper()}" if rec_min_g > 0 else "不限")
+                    nonrec_lbl = "已关闭" if nonrec_min_g is None else (f"≥{str(nonrec_min_raw).strip().upper()}" if nonrec_min_g > 0 else "不限")
+                    rel_reason = (
+                        f"虽有维度高于目标（{b_txt}），但未达潜能训练最低评级门槛"
+                        f"（推荐{rec_lbl} / 非推荐{nonrec_lbl}）；"
+                        f"基准：{best.uid}（总评 {best.total_score}，{best.grade_summary()}）"
+                    )
+                else:
+                    rel_reason = (
+                        f"六维均不高于目标奇波 {best.uid}（总评 {best.total_score}，{best.grade_summary()}）"
+                    )
+                decisions[x.uid] = DecisionItem(
+                    uid=x.uid,
+                    action="RELEASE",
+                    need_lock=False,
+                    category="RELEASE",
+                    reasons=[rel_reason],
+                    anchor_uid=best.uid,
+                    beaten_dims=raw_beaten,
+                )
+
+    return [decisions[r.uid] for r in records]

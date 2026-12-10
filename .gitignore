@@ -1,0 +1,26 @@
+# Runtime scan outputs, thumbnails, debug crops, and HTML audit reports
+runs/
+
+# Optional local screenshot fixtures for vision regression tests
+tests/fixtures/screenshots/
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# IDE & OS metadata
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
