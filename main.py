@@ -41,15 +41,18 @@ from src.catalog_builder import (
     load_catalog,
     load_rules,
     write_default_protected_rules,
+    write_shipped_default_rules,
 )
 from src.executor import SafetyAbortError, execute_plan, scan_all_boxes
 from src.input_driver import EmergencyStopError
 from src.models import DecisionItem, KiboRecord
+from src.paths import get_runs_dir
 from src.planner import plan_organization
 from src.reporter import format_console_summary, write_html_report
+from src.rules_store import load_manual_overrides
 from src.vision.parser import KiboBoxParser
 
-RUNS_DIR = ORGANIZER_ROOT / "runs"
+RUNS_DIR = get_runs_dir()
 
 
 def _latest_run_dir() -> Path:
@@ -108,6 +111,7 @@ def _load_plan(run_dir: Path) -> tuple[list[KiboRecord], list[DecisionItem], dic
 
 def cmd_build_catalog(args: argparse.Namespace) -> None:
     cat = build_catalog()
+    write_shipped_default_rules(cat)
     write_default_protected_rules(cat, overwrite=args.rebuild_whitelist)
     print(f"知识库已生成: {DEFAULT_CATALOG_OUT} ({cat['meta']['codex_kibos']} 只图鉴奇波)")
     if args.rebuild_whitelist:
@@ -161,7 +165,8 @@ def _run_plan_for_dir(run_dir: Path, open_report: bool = True) -> tuple[list[Kib
     cat = load_catalog()
     rules = load_rules()
     records, box_hashes = _load_scan(run_dir)
-    decisions = plan_organization(records, cat, rules)
+    overrides = load_manual_overrides(run_dir)
+    decisions = plan_organization(records, cat, rules, manual_overrides=overrides)
     report_path = _save_plan(run_dir, records, decisions, box_hashes=box_hashes, catalog=cat)
     print(format_console_summary(records, decisions))
     print(f"可视化审计报告已生成: {report_path}")

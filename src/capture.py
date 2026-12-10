@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import ctypes
 import ctypes.wintypes as wt
+import subprocess
+import sys
 import time
 from dataclasses import dataclass
-from typing import Callable
+from typing import Any, Callable
 
 import cv2
 import mss
@@ -37,6 +39,110 @@ def is_running_as_admin() -> bool:
         return bool(shell32.IsUserAnAdmin())
     except Exception:
         return False
+
+
+def is_window_process_elevated(hwnd: int) -> bool | None:
+    """Best-effort check whether the owner process of `hwnd` is running elevated.
+
+    Uses documented Win32 APIs (GetWindowThreadProcessId + OpenProcess
+    PROCESS_QUERY_LIMITED_INFORMATION + GetTokenInformation TokenElevation).
+    Returns True/False if determinable, or None if unavailable.
+    """
+    PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+    TOKEN_QUERY = 0x0008
+    TOKEN_ELEVATION = 20
+    ERROR_ACCESS_DENIED = 5
+
+    try:
+        pid = wt.DWORD(0)
+        user32.GetWindowThreadProcessId(wt.HWND(hwnd), ctypes.byref(pid))
+        if not pid.value:
+            return None
+        hproc = kernel32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, False, pid.value)
+        if not hproc:
+            err = ctypes.get_last_error() or kernel32.GetLastError()
+            if err == ERROR_ACCESS_DENIED and not is_running_as_admin():
+                return True
+            return None
+        try:
+            advapi32 = ctypes.windll.advapi32
+            htoken = wt.HANDLE()
+            if not advapi32.OpenProcessToken(hproc, TOKEN_QUERY, ctypes.byref(htoken)):
+                err = ctypes.get_last_error() or kernel32.GetLastError()
+                if err == ERROR_ACCESS_DENIED and not is_running_as_admin():
+                    return True
+                return None
+            try:
+                elev = wt.DWORD(0)
+                ret_len = wt.DWORD(0)
+                ok = advapi32.GetTokenInformation(
+                    htoken,
+                    TOKEN_ELEVATION,
+                    ctypes.byref(elev),
+                    ctypes.sizeof(elev),
+                    ctypes.byref(ret_len),
+                )
+                return bool(elev.value) if ok else None
+            finally:
+                kernel32.CloseHandle(htoken)
+        finally:
+            kernel32.CloseHandle(hproc)
+    except Exception:
+        return None
+
+
+def get_window_status(
+    title_keywords: tuple[str, ...] | list[str] = DEFAULT_WINDOW_KEYWORDS,
+) -> dict[str, Any]:
+    """Non-throwing game window & permission diagnostic for GUI top bar."""
+    is_admin = is_running_as_admin()
+    try:
+        win = find_game_window(title_keywords)
+    except Exception as exc:
+        return {
+            "found": False,
+            "error": str(exc),
+            "title": "",
+            "width": 0,
+            "height": 0,
+            "aspect_ratio": 0.0,
+            "is_16_9": False,
+            "is_admin": is_admin,
+            "game_elevated": None,
+            "needs_elevation": False,
+        }
+    ar = win.aspect_ratio
+    is_16_9 = abs(ar - (16.0 / 9.0)) <= 0.08
+    game_elev = is_window_process_elevated(win.hwnd)
+    return {
+        "found": True,
+        "error": "",
+        "hwnd": win.hwnd,
+        "title": win.title,
+        "left": win.left,
+        "top": win.top,
+        "width": win.width,
+        "height": win.height,
+        "aspect_ratio": round(ar, 4),
+        "is_16_9": is_16_9,
+        "is_admin": is_admin,
+        "game_elevated": game_elev,
+        "needs_elevation": bool(game_elev is True and not is_admin),
+    }
+
+
+def relaunch_as_admin(extra_args: list[str] | None = None) -> bool:
+    """Trigger UAC elevation to relaunch the current executable/script as Administrator."""
+    if is_running_as_admin():
+        return True
+    exe = sys.executable
+    if getattr(sys, "frozen", False):
+        arg_list = list(extra_args if extra_args is not None else sys.argv[1:])
+    else:
+        arg_list = list(sys.argv if extra_args is None else [sys.argv[0], *extra_args])
+    params = subprocess.list2cmdline(arg_list)
+    ret = shell32.ShellExecuteW(None, "runas", exe, params, None, 1)
+    return int(ret) > 32
 
 
 @dataclass

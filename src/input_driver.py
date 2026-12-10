@@ -5,6 +5,7 @@ from __future__ import annotations
 import ctypes
 import ctypes.wintypes as wt
 import random
+import threading
 import time
 
 from .capture import WindowRect, enable_dpi_awareness
@@ -123,28 +124,39 @@ def _send_mouse(flags: int, x: int = 0, y: int = 0) -> None:
 
 
 class InputDriver:
-    def __init__(self, corner_failsafe: bool = True, jitter_px: int = 1) -> None:
+    def __init__(
+        self,
+        corner_failsafe: bool = True,
+        jitter_px: int = 1,
+        cancel_event: threading.Event | None = None,
+    ) -> None:
         enable_dpi_awareness()
         self.corner_failsafe = corner_failsafe
         self.jitter_px = jitter_px
+        self.cancel_event = cancel_event
+
+    def _guard(self) -> None:
+        if self.cancel_event is not None and self.cancel_event.is_set():
+            raise EmergencyStopError("收到取消信号，已立即中止所有操作！")
+        check_emergency_stop(self.corner_failsafe)
 
     def sleep(self, seconds: float) -> None:
         """Emergency-stop-aware sleep."""
         end = time.perf_counter() + seconds
         while True:
-            check_emergency_stop(self.corner_failsafe)
+            self._guard()
             rem = end - time.perf_counter()
             if rem <= 0:
                 break
             time.sleep(min(0.03, rem))
 
     def move_screen(self, x: int, y: int) -> None:
-        check_emergency_stop(self.corner_failsafe)
+        self._guard()
         ax, ay = _to_virtual_abs(x, y)
         _send_mouse(MOUSEEVENTF_MOVE | MOUSEEVENTF_ABSOLUTE | MOUSEEVENTF_VIRTUALDESK, ax, ay)
 
     def click_screen(self, x: int, y: int, hold_sec: float = 0.045, post_delay: float = 0.06) -> None:
-        check_emergency_stop(self.corner_failsafe)
+        self._guard()
         jx = x + random.randint(-self.jitter_px, self.jitter_px)
         jy = y + random.randint(-self.jitter_px, self.jitter_px)
         ax, ay = _to_virtual_abs(jx, jy)
@@ -173,7 +185,7 @@ class InputDriver:
         self.move_screen(sx, sy)
 
     def press_key(self, key: str, hold_sec: float = 0.05, post_delay: float = 0.12) -> None:
-        check_emergency_stop(self.corner_failsafe)
+        self._guard()
         sc = SCANCODES[key.lower()]
         extra = ctypes.c_ulong(0)
         down = INPUT(type=INPUT_KEYBOARD)

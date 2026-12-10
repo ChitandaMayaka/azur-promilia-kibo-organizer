@@ -25,6 +25,8 @@ def summarize_plan(records: list[KiboRecord], decisions: list[DecisionItem]) -> 
         "fodder": cats.get("FODDER_TOP3", 0),
         "locked_existing": cats.get("LOCKED", 0),
         "deployed": cats.get("DEPLOYED", 0),
+        "skip_box": cats.get("SKIP_BOX", 0),
+        "manual_keep": cats.get("MANUAL_KEEP", 0),
     }
 
 
@@ -43,6 +45,12 @@ def format_console_summary(records: list[KiboRecord], decisions: list[DecisionIt
         f"    - 潜能训练Top-3 : {s['fodder']} 只",
         f"    - 出战/打工中   : {s['deployed']} 只",
         f"    - 玩家已上锁    : {s['locked_existing']} 只",
+    ]
+    if s.get("manual_keep", 0) > 0:
+        lines.append(f"    - 手动指定保留  : {s['manual_keep']} 只")
+    if s.get("skip_box", 0) > 0:
+        lines.append(f"    - 跳过放生箱    : {s['skip_box']} 只")
+    lines += [
         f"  人工复核(REVIEW): {s['review']} 只（保守不放生）",
         f"  待放生 (RELEASE): {s['release']} 只",
         "=" * 68,

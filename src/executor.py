@@ -12,10 +12,11 @@ Safety Guarantees:
 from __future__ import annotations
 
 import json
+import threading
 import time
 from collections import defaultdict
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 import cv2
 import numpy as np
@@ -28,6 +29,35 @@ from .vision.parser import KiboBoxParser, compute_phash, phash_distance
 
 class SafetyAbortError(RuntimeError):
     """Raised when live double-check verification detects any unexpected mismatch."""
+
+
+EventCallback = Callable[[dict[str, Any]], None]
+
+
+def _emit(
+    on_event: EventCallback | None,
+    message: str,
+    *,
+    phase: str = "",
+    level: str = "info",
+    print_stdout: bool = True,
+    **fields: Any,
+) -> None:
+    """Print CLI line and optionally notify GUI listener with structured progress data."""
+    if print_stdout:
+        print(message)
+    if on_event is not None:
+        payload: dict[str, Any] = {
+            "ts": time.strftime("%H:%M:%S"),
+            "phase": phase,
+            "level": level,
+            "message": message.strip(),
+        }
+        payload.update(fields)
+        try:
+            on_event(payload)
+        except Exception:
+            pass
 
 
 def _grid_roi_fn(parser: KiboBoxParser):
@@ -138,6 +168,7 @@ def _prescan_release_statuses(
     drv: InputDriver,
     parser: KiboBoxParser,
     max_boxes: int = 50,
+    on_event: EventCallback | None = None,
 ) -> dict[tuple[str, int, int], str]:
     """Fast read-only pre-scan in Release Mode (~0.4s/box, 0 clicks on Kibos!).
 
@@ -145,12 +176,21 @@ def _prescan_release_statuses(
     visible in Release Mode) and top-right character bubbles across all boxes,
     then exits cleanly back to Normal Mode on the exact starting box.
     """
-    print("\n[预扫-放生模式] 正在进入放生界面快速预扫全部箱子的【家园中/出战中】状态（不点击任何奇波）...")
+    _emit(
+        on_event,
+        "\n[预扫-放生模式] 正在进入放生界面快速预扫全部箱子的【家园中/出战中】状态（不点击任何奇波）...",
+        phase="prescan",
+    )
     rx, ry = parser.layout["points"]["release_mode_btn"]
     drv.click_norm(cap.win, rx, ry, post_delay=0.25)
     frame = cap.wait_stable(timeout=0.6)
     if parser.detect_ui_mode(frame) != "release":
-        print("  [警告] 未能进入放生模式，将跳过家园/出战状态预扫，直接进行普通扫描。")
+        _emit(
+            on_event,
+            "  [警告] 未能进入放生模式，将跳过家园/出战状态预扫，直接进行普通扫描。",
+            phase="prescan",
+            level="warn",
+        )
         return {}
 
     status_map: dict[tuple[str, int, int], str] = {}
@@ -206,9 +246,23 @@ def _prescan_release_statuses(
                         found_here.append(f"R{r+1}C{c+1}:{st}")
 
             if found_here:
-                print(f"  [预扫] 箱 {box_label or box_num}: 发现 {len(found_here)} 只 ({', '.join(found_here)})")
+                _emit(
+                    on_event,
+                    f"  [预扫] 箱 {box_label or box_num}: 发现 {len(found_here)} 只 ({', '.join(found_here)})",
+                    phase="prescan",
+                    box_num=box_num,
+                    box_label=box_label,
+                    box_index=box_idx + 1,
+                )
             else:
-                print(f"  [预扫] 箱 {box_label or box_num}: 0 只")
+                _emit(
+                    on_event,
+                    f"  [预扫] 箱 {box_label or box_num}: 0 只",
+                    phase="prescan",
+                    box_num=box_num,
+                    box_label=box_label,
+                    box_index=box_idx + 1,
+                )
 
             if box_idx + 1 >= max_boxes:
                 break
@@ -231,7 +285,12 @@ def _prescan_release_statuses(
             drv.click_norm(cap.win, ex, ey, post_delay=0.30)
             cap.wait_stable(timeout=0.6)
 
-    print(f"[预扫-放生模式] 完成！共识别 {len(status_map)} 只家园中/出战中奇波，已返回普通模式开始全量扫描。")
+    _emit(
+        on_event,
+        f"[预扫-放生模式] 完成！共识别 {len(status_map)} 只家园中/出战中奇波，已返回普通模式开始全量扫描。",
+        phase="prescan",
+        found_total=len(status_map),
+    )
     return status_map
 
 
@@ -241,6 +300,8 @@ def scan_all_boxes(
     run_dir: Path,
     max_boxes: int = 50,
     prescan_release: bool = True,
+    on_event: EventCallback | None = None,
+    cancel_event: threading.Event | None = None,
 ) -> list[KiboRecord]:
     """Scan all boxes in 奇波小屋 (read-only) and save thumbnails + scan.json."""
     _check_window_ready(win)
@@ -248,7 +309,7 @@ def scan_all_boxes(
     thumbs_dir = run_dir / "thumbs"
     thumbs_dir.mkdir(parents=True, exist_ok=True)
 
-    drv = InputDriver()
+    drv = InputDriver(cancel_event=cancel_event)
     records: list[KiboRecord] = []
 
     with ScreenCapturer(win) as cap:
@@ -262,7 +323,9 @@ def scan_all_boxes(
         # Stage 1: Fast Release-Mode Pre-Scan to capture all '家园中' / '出战中' banners (~0.4s/box)
         release_status_map: dict[tuple[str, int, int], str] = {}
         if prescan_release:
-            release_status_map = _prescan_release_statuses(cap, drv, parser, max_boxes=max_boxes)
+            release_status_map = _prescan_release_statuses(
+                cap, drv, parser, max_boxes=max_boxes, on_event=on_event
+            )
             frame = cap.wait_stable(timeout=0.5)
 
         # Ensure 战斗信息 tab is active so signature skills are readable
@@ -317,7 +380,15 @@ def scan_all_boxes(
 
             seen_box_nums.add(box_num)
             prev_box_num = box_num
-            print(f"\n[扫描] === 箱 {box_label or box_num} (第 {box_idx + 1} 页) ===")
+            _emit(
+                on_event,
+                f"\n[扫描] === 箱 {box_label or box_num} (第 {box_idx + 1} 页) ===",
+                phase="scan",
+                box_num=box_num,
+                box_label=box_label,
+                box_index=box_idx + 1,
+                scanned_count=len(records),
+            )
 
             # Move cursor to neutral top area first so hover doesn't obscure icons
             sx_n, sy_n = parser.layout["points"]["safe_neutral_hover"]
@@ -446,9 +517,18 @@ def scan_all_boxes(
                 lock_txt = " [锁]" if rec.is_locked else ""
                 dep_txt = f" [{rec.deploy_status or '出战/家园'}]" if rec.is_deployed else ""
                 warn_txt = f" [!警告:{len(rec.parse_warnings)}]" if rec.parse_warnings else ""
-                print(
+                _emit(
+                    on_event,
                     f"  {uid}: {rec.species_name or rec.raw_name_ocr:8s} "
-                    f"总评={rec.total_score:<5d} 六维={rec.grade_summary()}{rare_txt}{lock_txt}{dep_txt}{warn_txt}"
+                    f"总评={rec.total_score:<5d} 六维={rec.grade_summary()}{rare_txt}{lock_txt}{dep_txt}{warn_txt}",
+                    phase="scan",
+                    level="warn" if rec.parse_warnings else "info",
+                    uid=uid,
+                    box_num=box_num,
+                    box_label=box_label,
+                    slot_current=slot_i + 1,
+                    slot_total=len(occ_slots),
+                    scanned_count=len(records) + 1,
                 )
                 records.append(rec)
 
@@ -475,7 +555,12 @@ def scan_all_boxes(
             ensure_ascii=False,
             indent=2,
         )
-    print(f"\n[扫描] 完成！共扫描 {len(records)} 只奇波，已保存至: {scan_path}")
+    _emit(
+        on_event,
+        f"\n[扫描] 完成！共扫描 {len(records)} 只奇波，已保存至: {scan_path}",
+        phase="scan_done",
+        scanned_count=len(records),
+    )
     return records
 
 
@@ -488,6 +573,8 @@ def execute_plan(
     do_lock: bool = False,
     do_release_select: bool = True,
     box_hashes: dict[str, str] | None = None,
+    on_event: EventCallback | None = None,
+    cancel_event: threading.Event | None = None,
 ) -> dict[str, int]:
     """Execute locking kept Kibos and semi-auto selecting release Kibos.
 
@@ -518,7 +605,7 @@ def execute_plan(
                 f"内部安全断言拦截：{r.uid} ({r.species_name}) 具有保护标志却出现在放生列表中！已立即中止！"
             )
 
-    drv = InputDriver()
+    drv = InputDriver(cancel_event=cancel_event)
     stats = {
         "lock_attempted": 0,
         "lock_succeeded": 0,
@@ -543,7 +630,13 @@ def execute_plan(
             if mode != "normal":
                 raise SafetyAbortError("执行上锁前未检测到【奇波小屋】普通界面，已中止！")
 
-            print(f"\n[执行-上锁] 准备为 {len(lock_targets)} 只保留奇波上锁（按 F12 随时急停）...")
+            _emit(
+                on_event,
+                f"\n[执行-上锁] 准备为 {len(lock_targets)} 只保留奇波上锁（按 F12 随时急停）...",
+                phase="lock",
+                current=0,
+                total=len(lock_targets),
+            )
             by_box: dict[str, list[tuple[KiboRecord, DecisionItem]]] = defaultdict(list)
             for r, d in lock_targets:
                 by_box[r.box_num].append((r, d))
@@ -602,13 +695,34 @@ def execute_plan(
                             break
                     if locked_ok:
                         stats["lock_succeeded"] += 1
-                        print(f"  [上锁成功] {r.uid} {r.species_name} ({d.category})")
+                        _emit(
+                            on_event,
+                            f"  [上锁成功] {r.uid} {r.species_name} ({d.category})",
+                            phase="lock",
+                            uid=r.uid,
+                            box_num=bn,
+                            current=stats["lock_attempted"],
+                            total=len(lock_targets),
+                        )
                     else:
                         stats["lock_skipped"] += 1
-                        print(f"  [警告] {r.uid} {r.species_name} 点击锁按钮后未检测到金锁状态！")
+                        _emit(
+                            on_event,
+                            f"  [警告] {r.uid} {r.species_name} 点击锁按钮后未检测到金锁状态！",
+                            phase="lock",
+                            level="warn",
+                            uid=r.uid,
+                            box_num=bn,
+                            current=stats["lock_attempted"],
+                            total=len(lock_targets),
+                        )
 
-            print(
-                f"[执行-上锁] 完成：成功 {stats['lock_succeeded']} / 计划 {len(lock_targets)}，跳过 {stats['lock_skipped']}。"
+            _emit(
+                on_event,
+                f"[执行-上锁] 完成：成功 {stats['lock_succeeded']} / 计划 {len(lock_targets)}，跳过 {stats['lock_skipped']}。",
+                phase="lock_done",
+                current=len(lock_targets),
+                total=len(lock_targets),
             )
 
         # ---- Phase B: Semi-Auto Release Selection (STOP before 确认放生!) ----
@@ -623,9 +737,13 @@ def execute_plan(
             if mode != "release":
                 raise SafetyAbortError("点击【放生】按钮后未检测到放生选择界面，已中止！")
 
-            print(
+            _emit(
+                on_event,
                 f"\n[执行-放生勾选] 已进入放生模式，准备勾选 {len(release_targets)} 只待放生奇波"
-                "（脚本不会自动点击【确认放生】，按 F12 随时急停）..."
+                "（脚本不会自动点击【确认放生】，按 F12 随时急停）...",
+                phase="release",
+                current=0,
+                total=len(release_targets),
             )
             init_cnt = parser.parse_release_selected_count(frame)
             newly_selected = 0
@@ -800,36 +918,71 @@ def execute_plan(
                             (init_cnt + newly_selected) if init_cnt is not None else after_cnt
                         )
                         cnt_tag = f" (已选:{disp_cnt})" if disp_cnt is not None else ""
-                        print(
+                        _emit(
+                            on_event,
                             f"  [已勾选] {r.uid} {r.species_name} 总评={r.total_score} "
-                            f"六维={r.grade_summary()}{cnt_tag}"
+                            f"六维={r.grade_summary()}{cnt_tag}",
+                            phase="release",
+                            uid=r.uid,
+                            box_num=bn,
+                            current=stats["release_attempted"],
+                            total=len(release_targets),
+                            selected=stats["release_selected"],
                         )
                     else:
                         # Game refused selection or click had no effect (never falsely count as selected!)
                         stats["release_skipped"] += 1
                         box_skipped += 1
-                        print(
+                        _emit(
+                            on_event,
                             f"  [未选中] {r.uid} {r.species_name} 游戏内未勾选"
-                            f"（已选计数：{before_cnt}->{after_cnt}，可能出战/打工/锁定），已安全跳过。"
+                            f"（已选计数：{before_cnt}->{after_cnt}，可能出战/打工/锁定），已安全跳过。",
+                            phase="release",
+                            level="warn",
+                            uid=r.uid,
+                            box_num=bn,
+                            current=stats["release_attempted"],
+                            total=len(release_targets),
+                            selected=stats["release_selected"],
                         )
 
                 # Per-box reconciliation against in-game counter
                 box_end = cap.wait_stable(timeout=0.30)
                 exp_game_cnt = (init_cnt + newly_selected) if init_cnt is not None else stats["release_selected"]
                 box_end_cnt = parser.parse_release_selected_count(box_end, expected=exp_game_cnt)
-                print(
+                _emit(
+                    on_event,
                     f"  [箱 {bn} 完成] 本箱勾选 {box_selected}/{box_planned} 只，跳过 {box_skipped} 只"
-                    f"（累计脚本:{stats['release_selected']} / 游戏已选:{box_end_cnt}）"
+                    f"（累计脚本:{stats['release_selected']} / 游戏已选:{box_end_cnt}）",
+                    phase="release_box_done",
+                    box_num=bn,
+                    box_selected=box_selected,
+                    box_planned=box_planned,
+                    box_skipped=box_skipped,
+                    in_game_count=box_end_cnt,
+                    current=stats["release_attempted"],
+                    total=len(release_targets),
                 )
                 if box_end_cnt is not None and box_end_cnt != exp_game_cnt:
-                    print(
-                        f"  [警告] 箱 {bn} 结束后游戏已选({box_end_cnt})与预期({exp_game_cnt})不一致，请留意核对该箱！"
+                    _emit(
+                        on_event,
+                        f"  [警告] 箱 {bn} 结束后游戏已选({box_end_cnt})与预期({exp_game_cnt})不一致，请留意核对该箱！",
+                        phase="release_box_done",
+                        level="warn",
+                        box_num=bn,
                     )
 
             final_frame = cap.wait_stable(timeout=0.4)
             final_exp = (init_cnt + newly_selected) if init_cnt is not None else stats["release_selected"]
             in_game_cnt = parser.parse_release_selected_count(final_frame, expected=final_exp)
             stats["in_game_selected_count"] = in_game_cnt if in_game_cnt is not None else -1
+            _emit(
+                on_event,
+                f"[执行-放生勾选] 完成：已勾选 {stats['release_selected']} 只（跳过 {stats['release_skipped']} 只，游戏已选：{in_game_cnt}）",
+                phase="execute_done",
+                print_stdout=False,
+                stats=dict(stats),
+            )
 
             print("\n" + "=" * 68)
             print("  半自动整理执行完成！（已停留在放生确认前，未自动点击【确认放生】）")

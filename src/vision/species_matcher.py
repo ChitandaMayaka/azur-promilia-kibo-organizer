@@ -20,10 +20,9 @@ import cv2
 import numpy as np
 from PIL import Image
 
-ORGANIZER_ROOT = Path(__file__).resolve().parents[2]
-_LOCAL_PIXEL_ICON_DIR = ORGANIZER_ROOT / "assets" / "pixel_icons"
-_PARENT_PIXEL_ICON_DIR = ORGANIZER_ROOT.parent / "web" / "public" / "assets" / "ui" / "icon" / "petpixelicon"
-DEFAULT_PIXEL_ICON_DIR = _LOCAL_PIXEL_ICON_DIR if _LOCAL_PIXEL_ICON_DIR.is_dir() else _PARENT_PIXEL_ICON_DIR
+from ..paths import get_pixel_icons_dir
+
+DEFAULT_PIXEL_ICON_DIR = get_pixel_icons_dir()
 
 
 # Trailing edit-pencil icon [✎] is often misread by OCR as one of these chars
@@ -96,7 +95,7 @@ class SpeciesMatcher:
     def __init__(
         self,
         catalog: dict[str, Any],
-        pixel_icon_dir: Path = DEFAULT_PIXEL_ICON_DIR,
+        pixel_icon_dir: Path | None = None,
     ) -> None:
         self.catalog = catalog
         self.kibos: dict[str, dict[str, Any]] = catalog["kibos"]
@@ -104,7 +103,7 @@ class SpeciesMatcher:
         self.skill_to_ids: dict[str, list[int]] = catalog["skill_to_ids"]
         self._all_names: list[str] = list(self.name_to_ids.keys())
         self._all_skills: list[str] = list(self.skill_to_ids.keys())
-        self.pixel_icon_dir = pixel_icon_dir
+        self.pixel_icon_dir = pixel_icon_dir or get_pixel_icons_dir()
         self._pixel_cache: dict[int, list[tuple[np.ndarray, np.ndarray]]] = {}
 
     def _load_pixel_sprites(self, pet_id: int) -> list[tuple[np.ndarray, np.ndarray]]:

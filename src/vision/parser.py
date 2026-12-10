@@ -26,12 +26,12 @@ from ..models import (
     StatValue,
     grade_to_int,
 )
+from ..paths import get_templates_dir, get_ui_layout_path
 from .ocr_engine import OCREngine
 from .species_matcher import SpeciesMatcher
 
-ORGANIZER_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_LAYOUT_PATH = ORGANIZER_ROOT / "config" / "ui_layout.yaml"
-DEFAULT_TEMPLATES_DIR = ORGANIZER_ROOT / "assets" / "templates"
+DEFAULT_LAYOUT_PATH = get_ui_layout_path()
+DEFAULT_TEMPLATES_DIR = get_templates_dir()
 
 # Regex for radar vertex OCR like "A2,450", "S41.5%", "C 5,404", "SSS 300", "B16.3%"
 _RADAR_FULL_RE = re.compile(r"^\s*(SSS|SS|[SABCDEF])\s*[\.\,:;：]?\s*([\d,\.]+%?)", re.IGNORECASE)
@@ -41,8 +41,9 @@ _DIGITS_RE = re.compile(r"(\d+)")
 _BOX_NUM_RE = re.compile(r"(\d{1,2})")
 
 
-def load_layout(path: Path = DEFAULT_LAYOUT_PATH) -> dict[str, Any]:
-    with open(path, "r", encoding="utf-8") as f:
+def load_layout(path: Path | None = None) -> dict[str, Any]:
+    target = path or get_ui_layout_path()
+    with open(target, "r", encoding="utf-8") as f:
         return yaml.safe_load(f)
 
 
@@ -70,7 +71,7 @@ class KiboBoxParser:
         self,
         catalog: dict[str, Any],
         layout: dict[str, Any] | None = None,
-        templates_dir: Path = DEFAULT_TEMPLATES_DIR,
+        templates_dir: Path | None = None,
         ocr: OCREngine | None = None,
     ) -> None:
         self.layout = layout or load_layout()
@@ -79,7 +80,7 @@ class KiboBoxParser:
         self.ref_w = int(self.layout["reference_resolution"]["width"])
         self.ref_h = int(self.layout["reference_resolution"]["height"])
         self.th = self.layout["thresholds"]
-        self.templates_dir = templates_dir
+        self.templates_dir = templates_dir or get_templates_dir()
         self._badge_templates: dict[str, np.ndarray] = {}
         self._release_minus_tpl: np.ndarray | None = None
         self._grid_lock_tpl: np.ndarray | None = None

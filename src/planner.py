@@ -92,8 +92,15 @@ def plan_organization(
     records: list[KiboRecord],
     catalog: dict[str, Any],
     rules: dict[str, Any],
+    manual_overrides: dict[str, str] | None = None,
 ) -> list[DecisionItem]:
-    """Compute KEEP / RELEASE / REVIEW decisions for all scanned Kibos."""
+    """Compute KEEP / RELEASE / REVIEW decisions for all scanned Kibos.
+
+    Optional `manual_overrides` maps `uid -> 'KEEP' | 'RELEASE'`:
+      - 'KEEP' is always allowed (lets the user protect any Kibo on the fly).
+      - 'RELEASE' is ONLY allowed on non-hard-protected, non-review Kibos
+        (never overrides Rule 1 rare / whitelist / deployed / locked / review).
+    """
     strategy = rules.get("strategy") or {}
 
     # Backward-compatible legacy train_fodder_top_k fallback
@@ -414,5 +421,34 @@ def plan_organization(
                     anchor_uid=best.uid,
                     beaten_dims=raw_beaten,
                 )
+
+    # ---- Pass 3: Apply per-run manual overrides (strictly respecting Rule 1 safety) ----
+    if manual_overrides:
+        rec_map = {r.uid: r for r in records}
+        for uid, raw_act in manual_overrides.items():
+            if uid not in decisions:
+                continue
+            ov_act = str(raw_act).strip().upper()
+            dec = decisions[uid]
+            rec = rec_map[uid]
+            if ov_act == "KEEP" and dec.action != "KEEP":
+                dec.action = "KEEP"
+                dec.category = "MANUAL_KEEP"
+                dec.need_lock = bool(auto_lock and not rec.is_locked)
+                dec.reasons = ["用户手动指定保留（覆盖默认规则）"] + list(dec.reasons)
+            elif ov_act == "RELEASE" and dec.action != "RELEASE":
+                # Hard safety invariant: NEVER force-release Rule 1 protected or REVIEW Kibos!
+                if (
+                    uid in hard_protected
+                    or uid in review_uids
+                    or rec.is_rare_variant
+                    or rec.is_locked
+                    or rec.is_deployed
+                ):
+                    continue
+                dec.action = "RELEASE"
+                dec.category = "MANUAL_RELEASE"
+                dec.need_lock = False
+                dec.reasons = ["用户手动指定放生（覆盖默认规则）"] + list(dec.reasons)
 
     return [decisions[r.uid] for r in records]

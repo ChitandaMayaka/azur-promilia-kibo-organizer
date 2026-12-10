@@ -3,19 +3,46 @@
 from __future__ import annotations
 
 import json
-import os
+import sys
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-import yaml
+if __package__ in (None, ""):
+    _root = str(Path(__file__).resolve().parents[1])
+    if _root not in sys.path:
+        sys.path.insert(0, _root)
+    from src.paths import (
+        get_app_dir,
+        get_catalog_path,
+        get_default_rules_path,
+        get_user_rules_path,
+    )
+    from src.rules_store import (
+        build_default_rules_from_catalog,
+        load_effective_rules,
+        save_user_rules,
+    )
+else:
+    from .paths import (
+        get_app_dir,
+        get_catalog_path,
+        get_default_rules_path,
+        get_user_rules_path,
+    )
+    from .rules_store import (
+        build_default_rules_from_catalog,
+        load_effective_rules,
+        save_user_rules,
+    )
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-ORGANIZER_ROOT = Path(__file__).resolve().parents[1]
+ORGANIZER_ROOT = get_app_dir()
+REPO_ROOT = ORGANIZER_ROOT.parent
 DEFAULT_TABLES_DIR = REPO_ROOT / "kibo_data" / "tables"
 DEFAULT_COMPENDIUM = REPO_ROOT / "kibo_data" / "kibo_compendium.json"
-DEFAULT_CATALOG_OUT = ORGANIZER_ROOT / "data" / "kibo_catalog.json"
-DEFAULT_RULES_OUT = ORGANIZER_ROOT / "config" / "protected_rules.yaml"
+DEFAULT_CATALOG_OUT = get_catalog_path()
+DEFAULT_SHIPPED_RULES_OUT = get_default_rules_path()
+DEFAULT_RULES_OUT = get_user_rules_path()
 
 
 # Map pet.json attrRecommend enum IDs (matching pet_learningenum.json) -> STAT_DIMS keys
@@ -198,144 +225,48 @@ def build_catalog(
 
 def write_default_protected_rules(
     catalog: dict[str, Any],
-    out_path: Path = DEFAULT_RULES_OUT,
+    out_path: Path | None = None,
     overwrite: bool = False,
 ) -> Path:
     """Write human-editable YAML rules & whitelist file."""
-    if out_path.exists() and not overwrite:
-        return out_path
-
-    wl = catalog["default_whitelist_groups"]
-    mythical_names = [x["name"] for x in wl["mythical"]]
-    char_names = [x["name"] for x in wl["char_and_story_exclusive"]]
-    egg_names = [x["name"] for x in wl["egg_only_or_uncatchable"]]
-
-    lines = [
-        "# =============================================================================",
-        "# 奇波自动整理规则与保护白名单（玩家可直接编辑）",
-        "# =============================================================================",
-        "# 说明：",
-        "#   - 命中任意保护条件的奇波都将被自动【强制保留】，绝不会被放生。",
-        "#   - 修改本文件后无需重扫，直接运行 `python main.py plan` 即可按新规则重新决策。",
-        "# =============================================================================",
-        "",
-        "# --- 核心整理策略（默认：方案 2 — 推荐属性 >= A 留 Top-3，非推荐属性 >= S 留 Top-2）---",
-        "# 常用预设参考：",
-        "#   方案 1（全6维均衡）: recommended_min=A(Top-3), non_recommended_min=A(Top-3), only_highest_tier=true",
-        "#   方案 2（实战推荐） : recommended_min=A(Top-3), non_recommended_min=S(Top-2), only_highest_tier=false",
-        "#   方案 3（顶级S+）  : recommended_min=S(Top-3), non_recommended_min=S(Top-3), only_highest_tier=false",
-        "#   方案 4（仅推荐维） : recommended_min=A(Top-3), non_recommended_min=NONE",
-        "strategy:",
-        "  # 推荐属性（游戏雷达图带粉色点赞的 1~2 维；若某奇波无推荐属性则全 6 维套用本规则）",
-        "  recommended_fodder_top_k: 3",
-        "  # 推荐属性陪练最低有效评级（可选: \"\" 不限 / B / A / S / SS / SSS）",
-        "  recommended_fodder_min_grade: A",
-        "",
-        "  # 非推荐属性（其余维度）",
-        "  non_recommended_fodder_top_k: 2",
-        "  # 非推荐属性陪练最低有效评级（可选: \"\" 不限 / B / A / S / SS / SSS / NONE 忽略非推荐维）",
-        "  non_recommended_fodder_min_grade: S",
-        "",
-        "  # 是否每维仅保留当前最高评级梯队（true=已有S时不再留A凑满Top-K；false=允许次高档补齐名额）",
-        "  fodder_only_highest_tier: false",
-        "",
-        "  # 是否同步覆盖同形态稀有奇波（闪光/异色/星彩）的潜能训练陪练需求",
-        "  #   true  : 即使普通奇波总评更高，也会为同形态低维闪/异/星奇波保留所需高维普通陪练",
-        "  cover_rare_variant_training: true",
-        "",
-        "  # 特殊奇波（剧情/特殊标签）是否不抢占同种普通奇波的「资质最佳」基准（特殊奇波本身仍强制保留）",
-        "  exclude_special_from_anchor: true",
-        "",
-        "  # 评选同种「资质最佳奇波」的排序模式：",
-        "  #   total_score : 优先比较游戏显示的「总评数值」（如 8297 > 6689），同分再比六维之和与推荐属性",
-        "  #   six_dim_sum : 优先比较六维评级之和，同分再比总评数值与推荐属性",
-        "  best_ranking_mode: total_score",
-        "",
-        "  # 稀有奇波（闪光/异色/星彩）是否参与角逐同种的「最佳资质基准」",
-        "  #   true  : 若稀有奇波本身资质最高，普通奇波只需和它比六维即可",
-        "  #   false : 除保护稀有奇波外，还额外在普通奇波中选一只资质最佳作为基准",
-        "  rare_participates_as_anchor: true",
-        "",
-        "  # 稀有奇波与家园/出战奇波是否占用潜能训练陪练名额（强烈建议 false，避免舍不得喂或不可选）",
-        "  rare_counts_toward_fodder_quota: false",
-        "",
-        "  # 是否自动给「决定保留但尚未上锁」的奇波打上锁（默认关闭，仅勾选待放生奇波）",
-        "  auto_lock_kept_kibos: false",
-        "",
-        "  # 阶别保护阈值：petrare >= 此值的奇波一律强制保留（8=幻兽/区域圣兽, 9=传说幻兽）",
-        "  # 如希望连 6 阶稀有奇波也全部无条件保留，可改为 6",
-        "  protect_min_rare_tier: 8",
-        "",
-        "  # 识别置信度保护阈值：物种或六维识别置信度低于此值时转人工复核，绝不自动放生",
-        "  min_species_confidence: 0.55",
-        "",
-        "  # 跳过的箱号（例如 [\"01\"]）：这些箱子里的奇波不会被勾选放生（仍参与全局最佳对比）",
-        "  skip_release_boxes: []",
-        "",
-        "# --- 保护白名单（按奇波名称或 pet_id 匹配，支持自由增删）---",
-        "whitelist:",
-        "  # 1. 幻兽与传说级奇波（rare_tier >= 8）",
-        "  mythical_names:",
-    ]
-    for name in mythical_names:
-        lines.append(f"    - {name}")
-
-    lines += [
-        "",
-        "  # 2. 角色好感 / 主线剧情专属特殊奇波（无法大世界星结或唯一获得）",
-        "  char_and_story_names:",
-    ]
-    for name in char_names:
-        lines.append(f"    - {name}")
-
-    lines += [
-        "",
-        "  # 3. 无法从大世界星结的奇波（御三家全进化链 + 仅限奇波蛋孵化全进化链）",
-        "  uncatchable_egg_names:",
-    ]
-    for name in egg_names:
-        lines.append(f"    - {name}")
-
-    lines += [
-        "",
-        "  # 4. 玩家自定义额外保护名单（可填写奇波中文原名，如：- 小雪狼）",
-        "  custom_names: []",
-        "",
-        "  # 5. 按 pet_id 精确保护（可选，如：- 500056）",
-        "  custom_pet_ids: []",
-        "",
-        "  # 6. 手动排除出白名单的奇波名（如果某只奇波后续版本开放大世界星结且你想允许整理，写在这里）",
-        "  exclude_names: []",
-        "",
-    ]
-
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines))
-    return out_path
+    target = out_path or get_user_rules_path()
+    if target.exists() and not overwrite:
+        return target
+    defaults = build_default_rules_from_catalog(catalog)
+    return save_user_rules(defaults, target)
 
 
-def load_catalog(path: Path = DEFAULT_CATALOG_OUT) -> dict[str, Any]:
-    if not path.exists():
-        return build_catalog(out_path=path)
-    return _load_json(path)
+def write_shipped_default_rules(
+    catalog: dict[str, Any],
+    out_path: Path | None = None,
+) -> Path:
+    """Write read-only shipped defaults to data/default_rules.yaml."""
+    target = out_path or (get_app_dir() / "data" / "default_rules.yaml")
+    defaults = build_default_rules_from_catalog(catalog)
+    return save_user_rules(defaults, target)
 
 
-def load_rules(path: Path = DEFAULT_RULES_OUT) -> dict[str, Any]:
-    if not path.exists():
-        cat = load_catalog()
-        write_default_protected_rules(cat, out_path=path)
-    with open(path, "r", encoding="utf-8") as f:
-        return yaml.safe_load(f) or {}
+def load_catalog(path: Path | None = None) -> dict[str, Any]:
+    target = path or get_catalog_path()
+    if not target.exists():
+        return build_catalog(out_path=target)
+    return _load_json(target)
+
+
+def load_rules(path: Path | None = None) -> dict[str, Any]:
+    user_path = path or get_user_rules_path()
+    cat = load_catalog()
+    return load_effective_rules(user_path=user_path, catalog=cat)
 
 
 if __name__ == "__main__":
     cat = build_catalog()
-    write_default_protected_rules(cat, overwrite=True)
+    shipped = write_shipped_default_rules(cat)
+    user_p = write_default_protected_rules(cat, overwrite=True)
     print(f"Built catalog: {cat['meta']['codex_kibos']} codex kibos -> {DEFAULT_CATALOG_OUT}")
     wl = cat["default_whitelist_groups"]
     print(
         f"Default whitelist: mythical={len(wl['mythical'])}, "
         f"char_story={len(wl['char_and_story_exclusive'])}, "
-        f"egg_uncatchable={len(wl['egg_only_or_uncatchable'])} -> {DEFAULT_RULES_OUT}"
+        f"egg_uncatchable={len(wl['egg_only_or_uncatchable'])} -> {shipped} & {user_p}"
     )
