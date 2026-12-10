@@ -8,10 +8,10 @@ import re
 import shutil
 import sys
 import tempfile
+import threading
 import unittest
-import urllib.error
-import urllib.request
 from pathlib import Path
+from unittest import mock
 
 ORGANIZER_ROOT = Path(__file__).resolve().parents[1]
 if str(ORGANIZER_ROOT) not in sys.path:
@@ -182,6 +182,53 @@ class TestLocalUIServer(unittest.TestCase):
         self.assertEqual(code, 200)
         self.assertTrue(prev["ok"])
         self.assertEqual(prev["active_preset"], "plan4")
+
+    def test_relaunch_admin_triggers_auto_exit_only_when_new_instance_launched(self) -> None:
+        exit_called = threading.Event()
+        srv = LocalUIServer(
+            self.svc,
+            port=0,
+            file_picker=lambda: "",
+            on_request_exit=exit_called.set,
+            exit_delay_sec=0.02,
+        )
+
+        def _post() -> tuple[int, dict]:
+            headers = {"Content-Type": "application/json", "X-Kibo-Token": srv.token}
+            st, _, raw, _ = srv.dispatch("POST", "/api/relaunch-admin", headers, b"{}")
+            return st, json.loads(raw.decode("utf-8"))
+
+        # Case 1: UAC cancelled -> must NOT close current instance
+        with mock.patch("src.app_service.is_running_as_admin", return_value=False), mock.patch(
+            "src.app_service.relaunch_as_admin", return_value=False
+        ):
+            st, payload = _post()
+            self.assertEqual(st, 200)
+            self.assertFalse(payload["ok"])
+            self.assertFalse(payload["launched"])
+            self.assertFalse(payload["closing"])
+            self.assertFalse(exit_called.wait(0.08))
+
+        # Case 2: Already admin -> must NOT close current instance
+        with mock.patch("src.app_service.is_running_as_admin", return_value=True):
+            st, payload = _post()
+            self.assertEqual(st, 200)
+            self.assertTrue(payload["ok"])
+            self.assertTrue(payload["already_admin"])
+            self.assertFalse(payload["launched"])
+            self.assertFalse(payload["closing"])
+            self.assertFalse(exit_called.wait(0.08))
+
+        # Case 3: UAC approved & elevated instance launched -> MUST auto-close old instance
+        with mock.patch("src.app_service.is_running_as_admin", return_value=False), mock.patch(
+            "src.app_service.relaunch_as_admin", return_value=True
+        ):
+            st, payload = _post()
+            self.assertEqual(st, 200)
+            self.assertTrue(payload["ok"])
+            self.assertTrue(payload["launched"])
+            self.assertTrue(payload["closing"])
+            self.assertTrue(exit_called.wait(0.5))
 
 
 if __name__ == "__main__":

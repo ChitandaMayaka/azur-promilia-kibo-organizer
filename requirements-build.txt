@@ -1,0 +1,10 @@
+# Build & CI dependencies for portable Windows release (headless OpenCV saves ~30MB)
+numpy>=1.26
+opencv-python-headless>=4.9
+Pillow>=10.0
+mss>=9.0
+rapidocr-onnxruntime>=1.2.3
+onnxruntime>=1.18
+PyYAML>=6.0
+pywebview>=5.0
+pyinstaller>=6.10

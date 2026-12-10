@@ -27,6 +27,7 @@ from .capture import (
     DEFAULT_WINDOW_KEYWORDS,
     find_game_window,
     get_window_status,
+    is_running_as_admin,
     relaunch_as_admin,
 )
 from .catalog_builder import load_catalog
@@ -178,8 +179,23 @@ class KiboOrganizerService:
         }
 
     def relaunch_as_admin(self) -> dict[str, Any]:
+        with self._lock:
+            if self._job["status"] == "running":
+                return {
+                    "ok": False,
+                    "already_admin": is_running_as_admin(),
+                    "launched": False,
+                    "error": "当前有任务正在运行，请先等待完成或停止后再重启。",
+                }
+        if is_running_as_admin():
+            return {"ok": True, "already_admin": True, "launched": False}
         ok = relaunch_as_admin()
-        return {"ok": ok}
+        return {
+            "ok": ok,
+            "already_admin": False,
+            "launched": ok,
+            "error": "" if ok else "管理员提权请求已取消或失败。",
+        }
 
     # ---- Catalog & Rules ----
 

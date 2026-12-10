@@ -75,11 +75,15 @@ class LocalUIServer:
         host: str = "127.0.0.1",
         port: int = 0,
         file_picker: Callable[[], str] | None = None,
+        on_request_exit: Callable[[], None] | None = None,
+        exit_delay_sec: float = 0.2,
     ) -> None:
         self.service = service
         self.host = host
         self.token = secrets.token_urlsafe(24)
         self._file_picker = file_picker or _pick_image_file_dialog
+        self._on_request_exit = on_request_exit
+        self._exit_delay_sec = max(0.0, float(exit_delay_sec))
         self._httpd: ThreadingHTTPServer | None = None
         self._thread: threading.Thread | None = None
         self._requested_port = port
@@ -194,7 +198,15 @@ class LocalUIServer:
                     body = {}
 
                 if path == "/api/relaunch-admin":
-                    return _json(svc.relaunch_as_admin())
+                    res = svc.relaunch_as_admin()
+                    closing = bool(res.get("ok") and res.get("launched") and self._on_request_exit is not None)
+                    res["closing"] = closing
+                    if closing:
+                        cb = self._on_request_exit
+                        t = threading.Timer(self._exit_delay_sec, cb)
+                        t.daemon = True
+                        t.start()
+                    return _json(res)
                 if path == "/api/rules":
                     patch = body.get("patch") if "patch" in body else body
                     save = bool(body.get("save", True))

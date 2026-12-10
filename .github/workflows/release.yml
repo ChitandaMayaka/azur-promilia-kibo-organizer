@@ -1,0 +1,77 @@
+name: Build & Publish Portable Windows Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version label (e.g. v0.2.0)"
+        required: true
+        default: "v0.2.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows-portable:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: requirements-build.txt
+
+      - name: Install build & runtime dependencies (headless OpenCV)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-build.txt
+
+      - name: Resolve version tag
+        id: ver
+        shell: pwsh
+        run: |
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+            $tag = "${{ inputs.version }}"
+          } else {
+            $tag = "${{ github.ref_name }}"
+          }
+          if (-not $tag.StartsWith("v")) { $tag = "v$tag" }
+          echo "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
+      - name: Build, smoke-test, and zip portable release
+        shell: pwsh
+        run: |
+          python scripts/build_portable.py --version "${{ steps.ver.outputs.tag }}"
+
+      - name: Upload portable zip artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KiboOrganizer-${{ steps.ver.outputs.tag }}-win64-portable
+          path: |
+            dist/AzurPromilia-KiboOrganizer-*-win64-portable.zip
+            dist/AzurPromilia-KiboOrganizer-*-win64-portable.zip.sha256
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: "奇波自动整理助手 ${{ steps.ver.outputs.tag }}（Windows 免安装绿色版）"
+          generate_release_notes: true
+          body: |
+            ### 使用说明（免安装绿色版）
+            1. 下载下方 `AzurPromilia-KiboOrganizer-*-win64-portable.zip` 并解压到任意英文或中文文件夹；
+            2. 启动《蓝色星原：旅谣》进入 **「奇波小屋」**（建议使用 16:9 窗口模式或 16:9 无边框全屏）；
+            3. 双击运行 **`KiboOrganizer.exe`** 即可使用（程序默认以普通权限启动以便离线配置；实际扫描/勾选时若游戏为管理员权限运行，请点击软件顶部 **「以管理员重启」**，授权后将自动关闭旧窗口并切换为管理员窗口，也可右键 EXE 选择「以管理员身份运行」）；
+            4. 脚本**绝不自动点击最终【确认放生】**，运行中随时按 **`F12`** 或将鼠标甩至屏幕左上角即可急停；
+            5. 个人白名单配置位于同目录 `config/protected_rules.yaml`，历史记录与审计报告位于 `runs/`，删除文件夹即彻底卸载。
+          files: |
+            dist/AzurPromilia-KiboOrganizer-*-win64-portable.zip
+            dist/AzurPromilia-KiboOrganizer-*-win64-portable.zip.sha256

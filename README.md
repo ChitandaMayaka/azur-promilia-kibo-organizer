@@ -56,8 +56,15 @@
 
 ---
 
-## 环境要求与安装
+## 获取与安装
 
+### 方式一：免安装绿色版（推荐普通玩家）
+1. 前往本仓库右侧 **[Releases](https://github.com/ChitandaMayaka/azur-promilia-kibo-organizer/releases)** 页面下载最新版 `AzurPromilia-KiboOrganizer-v*-win64-portable.zip`；
+2. 解压到任意文件夹，双击 **`KiboOrganizer.exe`** 即可使用（无需安装 Python，不写系统注册表，删文件夹即彻底卸载）；
+3. 程序默认以**普通权限**启动，离线查看报告、配置策略和编辑白名单无需 UAC 提权；实际连接游戏扫描/勾选放生时，若游戏为管理员权限运行，请点击软件顶部 **「以管理员重启」**（授权后会自动关闭原窗口并切换为管理员窗口），或直接右键 `KiboOrganizer.exe` 选择「以管理员身份运行」；
+4. 所有个人配置均保存在同目录 `config/protected_rules.yaml`，历史记录与审计报告保存在 `runs/`；更新版本时保留你自己的 `config/protected_rules.yaml` 即可无缝升级。
+
+### 方式二：从源码运行（开发者）
 - 操作系统：Windows 10 / 11
 - Python：3.10+
 
@@ -74,7 +81,12 @@ pip install -r requirements.txt
 ### 1. 前置准备
 - 启动《蓝色星原：旅谣》，**建议使用 16:9 窗口模式或 16:9 无边框全屏**（如 `1920×1080` / `2560×1440` / `3840×2160`）。
 - 进入 **「奇波小屋」** 主界面（普通模式，非放生模式）。
-- **管理员权限提示**：若游戏以管理员权限运行，请点击桌面版顶部的 **「以管理员重启」** 按钮（或右键以管理员身份运行终端），否则 Windows 会拦截模拟点击。
+- **关于权限设计（重要）**：
+  - 本工具默认以**普通用户权限**启动，方便离线查看审计报告、调整策略与白名单，避免每次打开都弹出 UAC。
+  - 进行**全箱扫描**或**半自动勾选放生**时，因为《蓝色星原：旅谣》客户端通常以管理员权限运行，Windows 安全机制（UIPI）会拦截普通权限程序发送的键鼠操作。软件顶部状态栏会自动检测游戏是否提权：
+    - 点击顶部 **「以管理员重启」** 按钮：通过 UAC 授权后会启动管理员窗口并**自动关闭原窗口**；
+    - 如果希望每次双击 `KiboOrganizer.exe` 直接以管理员启动，也可右键 EXE → **属性 → 兼容性 → 勾选「以管理员身份运行此程序」**；
+    - 源码/CLI 运行请右键以管理员身份打开终端后再执行命令。
 
 ### 2. 启动桌面图形界面（推荐）
 ```powershell
@@ -167,7 +179,7 @@ azur-promilia-kibo-organizer/
 
 ---
 
-## 运行单元测试
+## 运行单元测试与构建绿色版
 
 ```powershell
 # 运行全部离线单元测试（不依赖本地游戏截图）
@@ -176,7 +188,13 @@ python -m unittest discover -s tests -v
 # 如本地备有实机测试截图，可通过环境变量启用视觉回归测试
 $env:KIBO_TEST_SCREENSHOT_DIR="path\to\screenshots"
 python -m unittest discover -s tests -v
+
+# 本地构建 Windows 免安装绿色版（含全量单测 + 冻结态 EXE 冒烟自检 + ZIP & SHA256）
+pip install -r requirements-build.txt
+python scripts/build_portable.py --version 0.2.0
 ```
+
+推送版本标签（例如 `git tag v0.2.0 && git push origin v0.2.0`）后，[release.yml](.github/workflows/release.yml) 会自动在 GitHub Actions `windows-latest` 环境完成单测、PyInstaller 打包、冻结态自检并自动发布 Release 压缩包与 SHA256 校验文件。
 
 ---
 

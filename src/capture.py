@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import ctypes
 import ctypes.wintypes as wt
+import os
 import subprocess
 import sys
 import time
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, Callable
 
 import cv2
@@ -138,10 +140,14 @@ def relaunch_as_admin(extra_args: list[str] | None = None) -> bool:
     exe = sys.executable
     if getattr(sys, "frozen", False):
         arg_list = list(extra_args if extra_args is not None else sys.argv[1:])
+        work_dir = str(Path(exe).resolve().parent)
     else:
-        arg_list = list(sys.argv if extra_args is None else [sys.argv[0], *extra_args])
+        script_path = str(Path(sys.argv[0]).resolve()) if sys.argv and sys.argv[0] else ""
+        rest = list(extra_args) if extra_args is not None else list(sys.argv[1:])
+        arg_list = ([script_path] if script_path else []) + rest
+        work_dir = os.getcwd()
     params = subprocess.list2cmdline(arg_list)
-    ret = shell32.ShellExecuteW(None, "runas", exe, params, None, 1)
+    ret = shell32.ShellExecuteW(None, "runas", exe, params, work_dir, 1)
     return int(ret) > 32
 
 

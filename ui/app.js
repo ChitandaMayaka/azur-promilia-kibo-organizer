@@ -865,11 +865,28 @@
 
     $("btn-refresh-env").addEventListener("click", refreshEnv);
     $("btn-relaunch-admin").addEventListener("click", async () => {
-      const res = await apiPost("/api/relaunch-admin");
-      if (res.ok) {
-        toast("已发起管理员重启请求，新窗口打开后可关闭当前窗口。", "ok");
-      } else {
-        toast("管理员提权请求已取消或失败。", "warn");
+      const btn = $("btn-relaunch-admin");
+      btn.disabled = true;
+      try {
+        const res = await apiPost("/api/relaunch-admin");
+        if (res.ok && res.closing) {
+          toast("已启动管理员窗口，正在自动关闭当前窗口...", "ok");
+          return;
+        }
+        if (res.ok && res.already_admin) {
+          toast("当前已处于管理员权限。", "ok");
+          await refreshEnv();
+          return;
+        }
+        if (res.ok) {
+          toast("已发起管理员重启请求，新窗口打开后可关闭当前窗口。", "ok");
+          return;
+        }
+        toast(res.error || "管理员提权请求已取消或失败。", "warn");
+        btn.disabled = false;
+      } catch (err) {
+        toast(`管理员重启失败: ${err.message}`, "err");
+        btn.disabled = false;
       }
     });
 
