@@ -14,10 +14,12 @@ Supports:
 from __future__ import annotations
 
 import argparse
+import io
 import os
 import sys
 import threading
 import time
+import traceback
 import webbrowser
 from pathlib import Path
 
@@ -132,13 +134,44 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.smoke_test:
+        # In console=False frozen builds, sys.stdout/stderr are None; bind in-memory
+        # buffers so third-party warnings/logging never raise AttributeError or create runs/.
+        if sys.stdout is None:
+            sys.stdout = io.StringIO()
+        if sys.stderr is None:
+            sys.stderr = io.StringIO()
         for stream in (sys.stdout, sys.stderr):
             if stream is not None and hasattr(stream, "reconfigure"):
                 try:
                     stream.reconfigure(encoding="utf-8", errors="replace")
                 except Exception:
                     pass
-        sys.exit(_run_smoke_test(clean_after=args.smoke_test_clean, out_file=args.smoke_test_out))
+        try:
+            rc = _run_smoke_test(clean_after=args.smoke_test_clean, out_file=args.smoke_test_out)
+        except BaseException as exc:
+            import json
+
+            err_payload = {
+                "ok": False,
+                "error": str(exc),
+                "traceback": traceback.format_exc(),
+                "frozen": is_frozen(),
+            }
+            if args.smoke_test_out:
+                try:
+                    Path(args.smoke_test_out).write_text(
+                        json.dumps(err_payload, ensure_ascii=False, indent=2),
+                        encoding="utf-8",
+                    )
+                except Exception:
+                    pass
+            try:
+                sys.stderr.write(err_payload["traceback"] + "\n")
+                sys.stderr.flush()
+            except Exception:
+                pass
+            rc = 1
+        sys.exit(rc)
 
     _ensure_stdio_for_windowed_exe()
     enable_dpi_awareness()

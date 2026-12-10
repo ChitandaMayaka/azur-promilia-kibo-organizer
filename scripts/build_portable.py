@@ -40,12 +40,12 @@ if str(ROOT) not in sys.path:
 from src.paths import APP_VERSION
 
 
-def _run(cmd: list[str], cwd: Path = ROOT) -> None:
+def _run(cmd: list[str], cwd: Path = ROOT, timeout: int | None = None) -> None:
     print(f"\n>>> {' '.join(cmd)}", flush=True)
     env = os.environ.copy()
     env.setdefault("PYTHONUTF8", "1")
     env.setdefault("PYTHONIOENCODING", "utf-8")
-    res = subprocess.run(cmd, cwd=str(cwd), env=env)
+    res = subprocess.run(cmd, cwd=str(cwd), env=env, timeout=timeout)
     if res.returncode != 0:
         raise RuntimeError(f"命令执行失败 (exit={res.returncode}): {' '.join(cmd)}")
 
@@ -91,16 +91,23 @@ def _smoke_test_frozen_exe(dist_app_dir: Path) -> dict:
     if tmp_out.exists():
         tmp_out.unlink()
 
-    _run([str(exe), "--smoke-test", "--smoke-test-clean", "--smoke-test-out", str(tmp_out)], cwd=dist_app_dir)
-    if not tmp_out.exists():
-        raise RuntimeError("冻结版自检未输出状态文件，可能启动异常！")
-    summary = json.loads(tmp_out.read_text(encoding="utf-8"))
-    tmp_out.unlink(missing_ok=True)
-    if not summary.get("ok") or not summary.get("frozen"):
-        raise RuntimeError(f"冻结版自检结果异常: {summary}")
+    cmd = [str(exe), "--smoke-test", "--smoke-test-clean", "--smoke-test-out", str(tmp_out)]
+    print(f"\n>>> {' '.join(cmd)}", flush=True)
+    env = os.environ.copy()
+    env.setdefault("PYTHONUTF8", "1")
+    env.setdefault("PYTHONIOENCODING", "utf-8")
+    res = subprocess.run(cmd, cwd=str(dist_app_dir), env=env, timeout=120)
+    summary = None
+    if tmp_out.exists():
+        summary = json.loads(tmp_out.read_text(encoding="utf-8"))
+        tmp_out.unlink(missing_ok=True)
+    if res.returncode != 0 or not summary or not summary.get("ok") or not summary.get("frozen"):
+        if summary and summary.get("traceback"):
+            print("\n--- 冻结版自检异常堆栈 ---\n" + str(summary["traceback"]), flush=True)
+        raise RuntimeError(f"冻结版自检失败 (exit={res.returncode}): {summary}")
     if Path(summary["app_dir"]).resolve() != dist_app_dir.resolve():
         raise RuntimeError(f"app_dir 解析不匹配: {summary['app_dir']} != {dist_app_dir}")
-    print(f"[冒烟自检通过] {json.dumps(summary, ensure_ascii=False)}")
+    print(f"[冒烟自检通过] {json.dumps(summary, ensure_ascii=False)}", flush=True)
     return summary
 
 
