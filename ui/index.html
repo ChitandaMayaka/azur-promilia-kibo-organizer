@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="kibo-token" content="__KIBO_TOKEN__" />
+  <title>奇波自动整理助手 · 《蓝色星原：旅谣》</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent Top Status Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-logo">✦</span>
+        <div>
+          <div class="brand-title">奇波自动整理助手 <span id="app-version" class="ver-pill">v0.2.0</span></div>
+          <div class="brand-sub">《蓝色星原：旅谣》离线视觉整理工具 · 绝不自动点击最终确认放生</div>
+        </div>
+      </div>
+
+      <div class="topbar-status">
+        <div id="win-status-pill" class="status-pill st-neutral" title="游戏窗口检测状态">
+          <span class="dot"></span>
+          <span id="win-status-text">正在检测游戏窗口...</span>
+        </div>
+        <button id="btn-refresh-env" class="btn btn-ghost btn-sm" title="重新检测游戏窗口">↻ 刷新</button>
+
+        <div id="admin-status-pill" class="status-pill st-neutral">
+          <span id="admin-status-text">权限检测中</span>
+        </div>
+        <button id="btn-relaunch-admin" class="btn btn-warn btn-sm hidden">以管理员重启</button>
+
+        <div class="status-pill st-info" title="运行扫描或勾选期间随时可用">
+          急停：<strong>F12</strong> / 鼠标左上角
+        </div>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <!-- Left Sidebar -->
+      <aside class="sidebar">
+        <nav class="nav-list">
+          <button class="nav-item active" data-tab="workbench">
+            <span class="nav-ico">🏠</span>
+            <span class="nav-lbl">整理工作台</span>
+          </button>
+          <button class="nav-item" data-tab="strategy">
+            <span class="nav-ico">⚙️</span>
+            <span class="nav-lbl">整理策略</span>
+            <span id="nav-preset-badge" class="nav-badge">方案2</span>
+          </button>
+          <button class="nav-item" data-tab="whitelist">
+            <span class="nav-ico">🛡️</span>
+            <span class="nav-lbl">保护白名单</span>
+            <span id="nav-wl-badge" class="nav-badge">48</span>
+          </button>
+          <button class="nav-item" data-tab="history">
+            <span class="nav-ico">🗂️</span>
+            <span class="nav-lbl">历史与诊断</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="side-meta-label">当前加载记录</div>
+          <select id="active-run-select" class="select-sm">
+            <option value="">暂无扫描记录</option>
+          </select>
+          <div class="side-quick-links">
+            <button id="btn-open-config-dir" class="btn btn-ghost btn-xs">打开配置目录</button>
+            <button id="btn-open-runs-dir" class="btn btn-ghost btn-xs">打开扫描目录</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="main-content">
+        <!-- Live Job Progress Banner (Visible whenever scanning/executing or just finished) -->
+        <section id="job-banner" class="card job-banner hidden">
+          <div class="job-head">
+            <div class="job-title-row">
+              <span id="job-status-dot" class="dot"></span>
+              <strong id="job-title">任务进行中...</strong>
+              <span id="job-progress-text" class="muted"></span>
+            </div>
+            <div class="job-actions">
+              <button id="btn-toggle-log" class="btn btn-ghost btn-xs">展开日志</button>
+              <button id="btn-cancel-job" class="btn btn-danger btn-xs">停止任务</button>
+              <button id="btn-dismiss-job" class="btn btn-ghost btn-xs hidden">收起</button>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div id="job-progress-bar" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div id="job-log-box" class="log-box hidden"></div>
+        </section>
+
+        <!-- ==================== TAB 1: WORKBENCH ==================== -->
+        <section id="tab-workbench" class="tab-panel active">
+          <!-- Step 1 & Step 3 Compact Control Row -->
+          <div class="wb-top-grid">
+            <!-- Step 1: Scan -->
+            <div class="card wb-step-card">
+              <div class="step-head">
+                <span class="step-num">1</span>
+                <div>
+                  <div class="card-title">只读扫描仓库</div>
+                  <div class="card-sub">请先进入游戏「奇波小屋」普通模式（16:9 窗口或无边框）</div>
+                </div>
+              </div>
+              <div class="form-inline">
+                <label class="field-inline">
+                  <span>扫描范围</span>
+                  <select id="scan-max-boxes" class="select-sm">
+                    <option value="50" selected>全部箱子（自动回环停）</option>
+                    <option value="2">试扫前 2 箱</option>
+                    <option value="5">试扫前 5 箱</option>
+                    <option value="10">试扫前 10 箱</option>
+                    <option value="20">最多 20 箱</option>
+                  </select>
+                </label>
+                <label class="checkbox-inline" title="扫描前只读进入放生界面快速识别全部家园中/出战中/骑乘中/特殊奇波">
+                  <input type="checkbox" id="scan-prescan" checked />
+                  <span>预扫家园/出战状态（推荐）</span>
+                </label>
+              </div>
+              <div class="step-actions">
+                <button id="btn-start-scan" class="btn btn-primary">▶ 开始扫描仓库</button>
+                <span class="hint-xs">扫描时窗口将自动最小化，完成后自动弹出</span>
+              </div>
+            </div>
+
+            <!-- Step 3: Semi-Auto Execute -->
+            <div class="card wb-step-card">
+              <div class="step-head">
+                <span class="step-num step-num-accent">3</span>
+                <div>
+                  <div class="card-title">半自动勾选放生</div>
+                  <div class="card-sub">自动跨箱勾选待放生奇波，<strong>绝不自动点击【确认放生】</strong></div>
+                </div>
+              </div>
+              <div id="exec-safety-summary" class="safety-strip">
+                请先扫描或载入历史记录，审核下方清单后再执行勾选。
+              </div>
+              <div class="step-actions">
+                <button id="btn-start-execute" class="btn btn-danger-soft" disabled>✓ 开始半自动勾选放生</button>
+                <label class="checkbox-inline" title="默认关闭，尊重玩家手动上锁习惯">
+                  <input type="checkbox" id="exec-with-lock" />
+                  <span>同时给保留奇波上锁</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Interactive Audit Panel -->
+          <div class="card audit-card">
+            <div class="audit-header">
+              <div class="step-head">
+                <span class="step-num step-num-green">2</span>
+                <div>
+                  <div class="card-title">
+                    可视化审核与单只微调
+                    <span id="audit-run-meta" class="muted-sm"></span>
+                  </div>
+                  <div class="card-sub">点击任意奇波右侧按钮可临时改为保留或加入白名单；★ 表示官方推荐属性</div>
+                </div>
+              </div>
+              <div class="audit-header-btns">
+                <button id="btn-replan-now" class="btn btn-secondary btn-sm">↻ 按最新规则重算</button>
+                <button id="btn-open-html-report" class="btn btn-ghost btn-sm">↗ 浏览器打开报告</button>
+              </div>
+            </div>
+
+            <!-- KPI Summary Cards (clickable filters) -->
+            <div class="kpi-grid" id="kpi-grid">
+              <button class="kpi-card active" data-filter="ALL">
+                <div class="kpi-val" id="kpi-total">0</div>
+                <div class="kpi-lbl">扫描总数</div>
+              </button>
+              <button class="kpi-card kpi-keep" data-filter="KEEP">
+                <div class="kpi-val" id="kpi-keep">0</div>
+                <div class="kpi-lbl">保留 (KEEP)</div>
+              </button>
+              <button class="kpi-card kpi-fodder" data-filter="FODDER_TOP3">
+                <div class="kpi-val" id="kpi-fodder">0</div>
+                <div class="kpi-lbl">潜能陪练</div>
+              </button>
+              <button class="kpi-card kpi-rare" data-filter="RARE_WL">
+                <div class="kpi-val" id="kpi-rare-wl">0</div>
+                <div class="kpi-lbl">稀有 / 白名单</div>
+              </button>
+              <button class="kpi-card kpi-release" data-filter="RELEASE">
+                <div class="kpi-val" id="kpi-release">0</div>
+                <div class="kpi-lbl">待放生 (RELEASE)</div>
+              </button>
+              <button class="kpi-card kpi-review" data-filter="REVIEW">
+                <div class="kpi-val" id="kpi-review">0</div>
+                <div class="kpi-lbl">人工复核 (REVIEW)</div>
+              </button>
+            </div>
+
+            <!-- Filter Toolbar -->
+            <div class="filter-bar">
+              <div class="chip-group" id="audit-chips">
+                <button class="chip active" data-filter="ALL">全部</button>
+                <button class="chip" data-filter="RELEASE">待放生</button>
+                <button class="chip" data-filter="REVIEW">人工复核</button>
+                <button class="chip" data-filter="BEST">同种最佳</button>
+                <button class="chip" data-filter="FODDER_TOP3">潜能陪练</button>
+                <button class="chip" data-filter="RARE">稀有(闪/异/星)</button>
+                <button class="chip" data-filter="WHITELIST">白名单</button>
+                <button class="chip" data-filter="DEPLOYED">家园/出战/特殊</button>
+                <button class="chip" data-filter="MANUAL_KEEP">手动保留</button>
+              </div>
+              <div class="filter-right">
+                <select id="audit-box-filter" class="select-sm">
+                  <option value="">全部箱子</option>
+                </select>
+                <input id="audit-search" type="search" class="input-sm" placeholder="搜索物种 / 位置 / 原因..." />
+              </div>
+            </div>
+
+            <!-- Empty state / Table -->
+            <div id="audit-empty" class="empty-state">
+              <div class="empty-ico">📦</div>
+              <div class="empty-title">暂无扫描数据</div>
+              <div class="empty-sub">点击上方「开始扫描仓库」即可读取当前奇波小屋，或在左侧选择历史扫描记录。</div>
+            </div>
+
+            <div id="audit-table-wrap" class="table-wrap hidden">
+              <table class="audit-table">
+                <thead>
+                  <tr>
+                    <th style="width: 62px;">缩略图</th>
+                    <th style="width: 108px;">位置</th>
+                    <th style="width: 155px;">物种与状态</th>
+                    <th style="width: 66px;">总评</th>
+                    <th style="width: 245px;">六维资质（★推荐）</th>
+                    <th style="width: 96px;">决策</th>
+                    <th>详细原因</th>
+                    <th style="width: 138px;">快捷微调</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-tbody"></tbody>
+              </table>
+              <div class="pagination-bar">
+                <span id="audit-page-info" class="muted-sm"></span>
+                <div class="page-btns">
+                  <button id="btn-page-prev" class="btn btn-ghost btn-xs">上一页</button>
+                  <button id="btn-page-next" class="btn btn-ghost btn-xs">下一页</button>
+                  <button id="btn-page-all" class="btn btn-ghost btn-xs">显示全部</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: STRATEGY ==================== -->
+        <section id="tab-strategy" class="tab-panel">
+          <div class="page-head">
+            <div>
+              <h2>整理策略配置</h2>
+              <p class="muted">调整任意参数都会基于最近一次扫描实时预览放生数量变化，确认后点「保存并重算」即生效。</p>
+            </div>
+            <div class="page-head-actions">
+              <button id="btn-reset-rules" class="btn btn-ghost btn-sm">恢复默认配置</button>
+              <button id="btn-revert-strategy" class="btn btn-secondary btn-sm">放弃未保存修改</button>
+              <button id="btn-save-strategy" class="btn btn-primary btn-sm">💾 保存并重算方案</button>
+            </div>
+          </div>
+
+          <!-- Live Rule Preview Banner -->
+          <div id="strategy-preview-bar" class="card preview-bar hidden">
+            <div class="preview-left">
+              <span class="preview-tag">实时预览</span>
+              <span id="preview-text">正在计算变化...</span>
+            </div>
+            <span id="preview-dirty-tag" class="dirty-pill hidden">有未保存修改</span>
+          </div>
+
+          <!-- 4 Preset Cards -->
+          <div id="preset-grid" class="preset-grid"></div>
+
+          <!-- Detailed Form Controls -->
+          <div class="strategy-grid">
+            <div class="card form-card">
+              <div class="card-title">潜能训练陪练门槛</div>
+              <div class="card-sub">官方推荐属性（雷达图带粉点赞的 1~2 维）与非推荐属性分开控制</div>
+
+              <div class="form-row-2">
+                <label class="field">
+                  <span>推荐属性最低评级</span>
+                  <select id="st-rec-min" class="select">
+                    <option value="">不限（高于目标即留）</option>
+                    <option value="B">≥ B</option>
+                    <option value="A">≥ A（推荐）</option>
+                    <option value="S">≥ S</option>
+                    <option value="SS">≥ SS</option>
+                    <option value="SSS">≥ SSS</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>推荐属性每维名额 (Top-K)</span>
+                  <input id="st-rec-k" type="number" min="0" max="10" class="input" />
+                </label>
+              </div>
+
+              <div class="form-row-2">
+                <label class="field">
+                  <span>非推荐属性最低评级</span>
+                  <select id="st-nonrec-min" class="select">
+                    <option value="">不限（高于目标即留）</option>
+                    <option value="B">≥ B</option>
+                    <option value="A">≥ A</option>
+                    <option value="S">≥ S（推荐）</option>
+                    <option value="SS">≥ SS</option>
+                    <option value="SSS">≥ SSS</option>
+                    <option value="NONE">NONE（忽略非推荐维）</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>非推荐属性每维名额 (Top-K)</span>
+                  <input id="st-nonrec-k" type="number" min="0" max="10" class="input" />
+                </label>
+              </div>
+
+              <label class="switch-row">
+                <div>
+                  <div class="sw-title">每维仅保留当前最高评级梯队</div>
+                  <div class="sw-sub">开启后，已有 S 级陪练时不再保留 A 级来凑满 Top-K 名额</div>
+                </div>
+                <input type="checkbox" id="st-only-highest" class="switch" />
+              </label>
+
+              <label class="switch-row">
+                <div>
+                  <div class="sw-title">同步覆盖同形态稀有奇波的陪练需求</div>
+                  <div class="sw-sub">即使普通奇波总评更高，也为同形态闪光/异色/星彩奇波留足高维陪练</div>
+                </div>
+                <input type="checkbox" id="st-cover-rare" class="switch" />
+              </label>
+            </div>
+
+            <div class="card form-card">
+              <div class="card-title">基准评选与安全选项</div>
+              <div class="card-sub">控制「同种资质最佳」的排序规则与稀有/特殊奇波行为</div>
+
+              <div class="form-row-2">
+                <label class="field">
+                  <span>最佳资质排序模式</span>
+                  <select id="st-ranking-mode" class="select">
+                    <option value="total_score">总评数值优先（推荐）</option>
+                    <option value="six_dim_sum">六维评级之和优先</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>高阶强制保护阈值 (rare_tier)</span>
+                  <select id="st-min-rare-tier" class="select">
+                    <option value="9">≥ 9（仅传说幻兽）</option>
+                    <option value="8">≥ 8（全部幻兽，默认）</option>
+                    <option value="6">≥ 6（包含 6 阶稀有奇波）</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="switch-row">
+                <div>
+                  <div class="sw-title">特殊奇波不抢占同种普通奇波基准</div>
+                  <div class="sw-sub">剧情/特殊标签奇波本身强制保留，且额外为同种普通奇波保留一只最佳</div>
+                </div>
+                <input type="checkbox" id="st-exclude-special" class="switch" />
+              </label>
+
+              <label class="switch-row">
+                <div>
+                  <div class="sw-title">稀有奇波参与评选「最佳资质基准」</div>
+                  <div class="sw-sub">关闭后除保护稀有奇波外，额外在普通奇波中选一只最佳保留</div>
+                </div>
+                <input type="checkbox" id="st-rare-anchor" class="switch" />
+              </label>
+
+              <label class="switch-row">
+                <div>
+                  <div class="sw-title">稀有与家园/出战奇波占用陪练名额</div>
+                  <div class="sw-sub">强烈建议关闭，避免把舍不得喂的闪光/出战奇波算作陪练名额</div>
+                </div>
+                <input type="checkbox" id="st-rare-fodder" class="switch" />
+              </label>
+
+              <label class="switch-row">
+                <div>
+                  <div class="sw-title">默认自动为保留奇波上锁</div>
+                  <div class="sw-sub">默认关闭；开启后勾选放生前会先给保留的未锁奇波打锁</div>
+                </div>
+                <input type="checkbox" id="st-auto-lock" class="switch" />
+              </label>
+            </div>
+          </div>
+
+          <!-- 20-Box Skip Matrix -->
+          <div class="card form-card">
+            <div class="card-title">跳过放生的箱号（点击切换）</div>
+            <div class="card-sub">被选中的箱子里的所有奇波均不会被勾选放生（仍参与全局最佳资质对比）</div>
+            <div id="skip-boxes-matrix" class="box-matrix"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 3: WHITELIST ==================== -->
+        <section id="tab-whitelist" class="tab-panel">
+          <div class="page-head">
+            <div>
+              <h2>保护白名单图鉴</h2>
+              <p class="muted">命中白名单的奇波即使未上锁也绝对不会被放生。点击图鉴卡片即可一键加入自定义保护或排除。</p>
+            </div>
+            <div class="page-head-actions">
+              <div class="quick-add-box">
+                <input id="wl-manual-input" type="text" class="input-sm" placeholder="手动输入奇波名加入保护..." />
+                <button id="btn-wl-manual-add" class="btn btn-primary btn-sm">+ 添加</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="filter-bar">
+              <div class="chip-group" id="wl-chips">
+                <button class="chip active" data-wl-filter="ALL">全部图鉴 (215)</button>
+                <button class="chip" data-wl-filter="PROTECTED">当前受保护</button>
+                <button class="chip" data-wl-filter="CUSTOM">我的自定义</button>
+                <button class="chip" data-wl-filter="MYTHICAL">内置·幻兽</button>
+                <button class="chip" data-wl-filter="EGG">内置·蛋池限定</button>
+                <button class="chip" data-wl-filter="CHAR">内置·角色剧情</button>
+                <button class="chip" data-wl-filter="EXCLUDED">已手动排除</button>
+              </div>
+              <div class="filter-right">
+                <input id="wl-search" type="search" class="input-sm" placeholder="搜索奇波中文名 / 进化系 / ID..." />
+              </div>
+            </div>
+
+            <div id="wl-grid" class="wl-grid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 4: HISTORY & DIAGNOSTICS ==================== -->
+        <section id="tab-history" class="tab-panel">
+          <div class="page-head">
+            <div>
+              <h2>历史扫描记录与视觉诊断</h2>
+              <p class="muted">管理本地扫描记录，或导入单张奇波小屋截图离线验证当前分辨率的识别效果。</p>
+            </div>
+            <div class="page-head-actions">
+              <button id="btn-refresh-runs" class="btn btn-secondary btn-sm">↻ 刷新记录</button>
+            </div>
+          </div>
+
+          <div class="card form-card">
+            <div class="card-title">历史扫描记录 (runs/)</div>
+            <div id="history-empty" class="empty-state hidden">
+              <div class="empty-sub">暂无历史扫描记录。</div>
+            </div>
+            <div id="history-table-wrap" class="table-wrap">
+              <table class="audit-table">
+                <thead>
+                  <tr>
+                    <th>记录编号</th>
+                    <th>扫描时间</th>
+                    <th>总数</th>
+                    <th>保留 / 陪练 / 待放生 / 复核</th>
+                    <th>手动微调</th>
+                    <th style="width: 240px;">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="history-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card form-card">
+            <div class="card-title">离线单张截图视觉诊断</div>
+            <div class="card-sub">选择一张「奇波小屋」游戏截图（普通模式或放生模式），快速检验分辨率、箱号、六维雷达与稀有/状态识别。</div>
+            <div class="diag-controls">
+              <input id="diag-img-path" type="text" class="input" placeholder="点击右侧按钮选择截图文件，或粘贴路径..." />
+              <button id="btn-pick-image" class="btn btn-secondary btn-sm">📂 选择截图</button>
+              <label class="field-inline">
+                <span>行(0-4)</span>
+                <input id="diag-row" type="number" min="0" max="4" value="0" class="input-xs" />
+              </label>
+              <label class="field-inline">
+                <span>列(0-5)</span>
+                <input id="diag-col" type="number" min="0" max="5" value="0" class="input-xs" />
+              </label>
+              <button id="btn-run-diag" class="btn btn-primary btn-sm">🔍 运行识别</button>
+            </div>
+            <pre id="diag-output" class="diag-output hidden"></pre>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal for Semi-Auto Execute -->
+  <div id="exec-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-title">确认开始半自动勾选放生？</div>
+      <div id="exec-modal-body" class="modal-body"></div>
+      <div class="modal-notice">
+        ⚠️ 脚本执行期间请勿触碰键鼠，窗口将自动最小化；脚本<strong>绝不会自动点击【确认放生】</strong>，随时可按 <strong>F12</strong> 或将鼠标甩至屏幕左上角急停。
+      </div>
+      <div class="modal-actions">
+        <button id="btn-modal-cancel" class="btn btn-secondary">取消</button>
+        <button id="btn-modal-confirm" class="btn btn-danger">确认并开始勾选</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

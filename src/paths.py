@@ -84,6 +84,10 @@ def get_templates_dir() -> Path:
     return resolve_asset("assets", "templates")
 
 
+def get_ui_dir() -> Path:
+    return resolve_asset("ui")
+
+
 def get_pixel_icons_dir() -> Path:
     local = resolve_asset("assets", "pixel_icons")
     if local.is_dir():
