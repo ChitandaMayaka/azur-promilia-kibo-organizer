@@ -58,7 +58,7 @@ from .rules_store import (
     save_manual_overrides,
     save_user_rules,
 )
-from .vision.parser import KiboBoxParser
+from .vision.parser import KiboBoxParser, imread_unicode
 
 
 def _safe_run_dir(run_id: str) -> Path:
@@ -507,7 +507,7 @@ class KiboOrganizerService:
         fp = Path(image_path)
         if not fp.exists():
             return {"ok": False, "error": f"图片文件不存在: {image_path}"}
-        frame = cv2.imread(str(fp))
+        frame = imread_unicode(fp)
         if frame is None:
             return {"ok": False, "error": f"无法解码图片文件: {image_path}"}
         parser = self._get_parser()

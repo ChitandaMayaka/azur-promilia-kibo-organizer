@@ -50,7 +50,7 @@ from src.paths import get_runs_dir
 from src.planner import plan_organization
 from src.reporter import format_console_summary, write_html_report
 from src.rules_store import load_manual_overrides
-from src.vision.parser import KiboBoxParser
+from src.vision.parser import KiboBoxParser, imread_unicode
 
 RUNS_DIR = get_runs_dir()
 
@@ -122,7 +122,7 @@ def cmd_build_catalog(args: argparse.Namespace) -> None:
 
 def cmd_test_image(args: argparse.Namespace) -> None:
     img_path = Path(args.image)
-    frame = cv2.imread(str(img_path))
+    frame = imread_unicode(img_path)
     if frame is None:
         raise FileNotFoundError(f"无法读取图片: {img_path}")
     cat = load_catalog()

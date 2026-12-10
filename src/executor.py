@@ -24,7 +24,7 @@ import numpy as np
 from .capture import ScreenCapturer, WindowRect, focus_window, is_running_as_admin
 from .input_driver import EmergencyStopError, InputDriver
 from .models import DecisionItem, KiboRecord
-from .vision.parser import KiboBoxParser, compute_phash, phash_distance
+from .vision.parser import KiboBoxParser, compute_phash, imwrite_unicode, phash_distance
 
 
 class SafetyAbortError(RuntimeError):
@@ -492,7 +492,7 @@ def scan_all_boxes(
 
                 # Save clean slot thumbnail from page_clean (without selection glow obscuring sprite)
                 thumb_rel = f"thumbs/{uid}.png"
-                cv2.imwrite(str(run_dir / thumb_rel), thumb)
+                imwrite_unicode(run_dir / thumb_rel, thumb)
                 rec.slot_thumb_path = thumb_rel
                 rec.slot_phash = compute_phash(thumb)
                 # Combine Release-Mode pre-scan status ('家园中'/'出战中') + clean-page character bubble
@@ -508,7 +508,7 @@ def scan_all_boxes(
                     dbg_dir.mkdir(parents=True, exist_ok=True)
                     dbg_rel = f"debug/{uid}_detail.png"
                     dbg_crop = parser.crop_norm(cur_frame, [0.57, 0.06, 0.98, 0.84])
-                    cv2.imwrite(str(run_dir / dbg_rel), dbg_crop)
+                    imwrite_unicode(run_dir / dbg_rel, dbg_crop)
                     rec.detail_thumb_path = dbg_rel
 
                 rare_txt = ""

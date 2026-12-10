@@ -36,7 +36,14 @@ def _ensure_stdio_for_windowed_exe() -> None:
 
     Redirect them to `runs/gui.log` so print() calls and third-party libraries
     never fail with AttributeError and startup issues remain diagnosable.
+    Also ensure UTF-8 encoding on non-UTF8 consoles (e.g. English Windows cp1252).
     """
+    for stream in (sys.stdout, sys.stderr):
+        if stream is not None and hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
     if sys.stdout is not None and sys.stderr is not None:
         return
     try:
@@ -125,6 +132,12 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.smoke_test:
+        for stream in (sys.stdout, sys.stderr):
+            if stream is not None and hasattr(stream, "reconfigure"):
+                try:
+                    stream.reconfigure(encoding="utf-8", errors="replace")
+                except Exception:
+                    pass
         sys.exit(_run_smoke_test(clean_after=args.smoke_test_clean, out_file=args.smoke_test_out))
 
     _ensure_stdio_for_windowed_exe()

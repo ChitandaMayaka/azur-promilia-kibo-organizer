@@ -18,12 +18,20 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
 import tempfile
 import zipfile
 from pathlib import Path
+
+for _stream in (sys.stdout, sys.stderr):
+    if _stream is not None and hasattr(_stream, "reconfigure"):
+        try:
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -33,8 +41,11 @@ from src.paths import APP_VERSION
 
 
 def _run(cmd: list[str], cwd: Path = ROOT) -> None:
-    print(f"\n>>> {' '.join(cmd)}")
-    res = subprocess.run(cmd, cwd=str(cwd))
+    print(f"\n>>> {' '.join(cmd)}", flush=True)
+    env = os.environ.copy()
+    env.setdefault("PYTHONUTF8", "1")
+    env.setdefault("PYTHONIOENCODING", "utf-8")
+    res = subprocess.run(cmd, cwd=str(cwd), env=env)
     if res.returncode != 0:
         raise RuntimeError(f"命令执行失败 (exit={res.returncode}): {' '.join(cmd)}")
 

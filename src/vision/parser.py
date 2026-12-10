@@ -33,6 +33,30 @@ from .species_matcher import SpeciesMatcher
 DEFAULT_LAYOUT_PATH = get_ui_layout_path()
 DEFAULT_TEMPLATES_DIR = get_templates_dir()
 
+
+def imread_unicode(path: Path | str, flags: int = cv2.IMREAD_COLOR) -> np.ndarray | None:
+    """Read an image safely from Windows paths containing non-ASCII characters."""
+    try:
+        raw = Path(path).read_bytes()
+    except OSError:
+        return None
+    if not raw:
+        return None
+    arr = np.frombuffer(raw, dtype=np.uint8)
+    return cv2.imdecode(arr, flags)
+
+
+def imwrite_unicode(path: Path | str, img: np.ndarray) -> bool:
+    """Write an image safely to Windows paths containing non-ASCII characters."""
+    fp = Path(path)
+    ext = fp.suffix or ".png"
+    ok, buf = cv2.imencode(ext, img)
+    if not ok:
+        return False
+    fp.parent.mkdir(parents=True, exist_ok=True)
+    fp.write_bytes(buf.tobytes())
+    return True
+
 # Regex for radar vertex OCR like "A2,450", "S41.5%", "C 5,404", "SSS 300", "B16.3%"
 _RADAR_FULL_RE = re.compile(r"^\s*(SSS|SS|[SABCDEF])\s*[\.\,:;：]?\s*([\d,\.]+%?)", re.IGNORECASE)
 # Fallback when bright radar line / flame occludes the white number, leaving e.g. "D", "A", "C%("
@@ -95,7 +119,7 @@ class KiboBoxParser:
         ):
             fp = self.templates_dir / fn
             if fp.exists():
-                im = cv2.imread(str(fp))
+                im = imread_unicode(fp)
                 if im is not None:
                     self._badge_templates[key] = im
         for attr, fn in (
@@ -105,7 +129,7 @@ class KiboBoxParser:
         ):
             fp = self.templates_dir / fn
             if fp.exists():
-                im = cv2.imread(str(fp))
+                im = imread_unicode(fp)
                 if im is not None:
                     setattr(self, attr, im)
 
