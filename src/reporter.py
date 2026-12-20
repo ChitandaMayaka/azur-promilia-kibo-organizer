@@ -22,6 +22,7 @@ def summarize_plan(records: list[KiboRecord], decisions: list[DecisionItem]) -> 
         "rare": cats.get("RARE", 0),
         "whitelist": cats.get("WHITELIST", 0),
         "best": cats.get("BEST", 0),
+        "stage_keep": cats.get("STAGE_KEEP", 0),
         "fodder": cats.get("FODDER_TOP3", 0),
         "locked_existing": cats.get("LOCKED", 0),
         "deployed": cats.get("DEPLOYED", 0),
@@ -41,7 +42,8 @@ def format_console_summary(records: list[KiboRecord], decisions: list[DecisionIt
         f"  保留总数 (KEEP) : {s['keep']} 只{lock_suffix}",
         f"    - 稀有(闪/异/星): {s['rare']} 只",
         f"    - 白名单/幻兽   : {s['whitelist']} 只",
-        f"    - 同种资质最佳  : {s['best']} 只",
+        f"    - 同系/同种最佳 : {s['best']} 只",
+        f"    - 阶段保底保留  : {s['stage_keep']} 只",
         f"    - 潜能训练Top-3 : {s['fodder']} 只",
         f"    - 出战/打工中   : {s['deployed']} 只",
         f"    - 玩家已上锁    : {s['locked_existing']} 只",
@@ -221,7 +223,8 @@ def write_html_report(
 {lock_btn_html}  <button onclick="flt('REVIEW', this)">人工复核 ({s['review']})</button>
   <button onclick="flt('RARE', this)">稀有 ({s['rare']})</button>
   <button onclick="flt('WHITELIST', this)">白名单/幻兽 ({s['whitelist']})</button>
-  <button onclick="flt('BEST', this)">同种最佳 ({s['best']})</button>
+  <button onclick="flt('BEST', this)">同系最佳 ({s['best']})</button>
+  <button onclick="flt('STAGE_KEEP', this)">阶段保底 ({s['stage_keep']})</button>
   <button onclick="flt('FODDER_TOP3', this)">潜能训练陪练 ({s['fodder']})</button>
   <button onclick="flt('DEPLOYED', this)">家园/出战/特殊 ({s['deployed']})</button>
 </div>

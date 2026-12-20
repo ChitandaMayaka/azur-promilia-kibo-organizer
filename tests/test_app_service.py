@@ -31,7 +31,9 @@ from src.rules_store import (
     apply_preset_to_rules,
     detect_active_preset,
     load_effective_rules,
+    load_yaml_file,
     merge_rules,
+    sanitize_rules,
     save_user_rules,
 )
 
@@ -122,7 +124,7 @@ class TestPathsAndRulesStore(unittest.TestCase):
         self.assertEqual(merged["whitelist"]["exclude_names"], ["乌尔"])
 
     def test_presets_roundtrip_and_detect(self) -> None:
-        base = load_effective_rules()
+        base = sanitize_rules(load_yaml_file(get_default_rules_path()))
         self.assertEqual(detect_active_preset(base["strategy"]), "plan2")
         for pid in ("plan1", "plan2", "plan3", "plan4"):
             updated = apply_preset_to_rules(base, pid)

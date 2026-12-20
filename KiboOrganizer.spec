@@ -94,6 +94,7 @@ exe = EXE(
     upx=False,  # Keep UPX disabled to minimize false positives from antivirus engines
     console=False,  # Clean GUI executable (no black console window)
     disable_windowed_traceback=True,  # Never block headless runners with modal Win32 MessageBox
+    uac_admin=True,  # Always launch elevated so Win32 SendInput works with admin game client
     argv_emulation=False,
     target_arch=None,
     codesign_identity=None,

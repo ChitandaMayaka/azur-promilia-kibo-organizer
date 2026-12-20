@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release version label (e.g. v0.2.0)"
+        description: "Release version label (e.g. v0.2.1)"
         required: true
-        default: "v0.2.0"
+        default: "v0.2.1"
 
 permissions:
   contents: write
@@ -74,7 +74,7 @@ jobs:
             ### 使用说明（Windows 免安装版）
             1. 下载下方 `AzurPromilia-KiboOrganizer-*-win64-portable.zip` 并解压到任意目录；
             2. 启动《蓝色星原：旅谣》进入 **「奇波小屋」**（建议使用 16:9 窗口模式或 16:9 无边框全屏）；
-            3. 双击运行 **`KiboOrganizer.exe`** 启动（默认以普通权限运行以便离线配置；实际扫描或勾选时若游戏为管理员权限，请点击软件顶部 **「以管理员重启」**，授权后会自动关闭原窗口并切换为管理员窗口，也可右键 EXE 选择「以管理员身份运行」）；
+            3. 双击运行 **`KiboOrganizer.exe`** 并在 UAC 提示中允许管理员权限即可启动（游戏客户端通常以管理员运行，固定以管理员身份启动可避免模拟键鼠被 Windows 拦截）；
             4. 脚本不会自动点击最终【确认放生】，运行期间随时按 **`F12`** 或将鼠标移至屏幕左上角即可中止；
             5. 个人配置位于同目录 `config/protected_rules.yaml`，历史扫描记录与 HTML 报告位于 `runs/`，删除文件夹即可清理。
           files: |

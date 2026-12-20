@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 APP_NAME = "KiboOrganizer"
-APP_VERSION = "0.2.0"
+APP_VERSION = "0.2.1"
 
 
 def is_frozen() -> bool:

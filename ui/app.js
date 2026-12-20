@@ -7,7 +7,8 @@
   const CAT_ZH = {
     RARE: "稀有保护",
     WHITELIST: "白名单",
-    BEST: "同种最佳",
+    BEST: "同系最佳",
+    STAGE_KEEP: "阶段保底",
     FODDER_TOP3: "潜能陪练",
     DEPLOYED: "家园/出战/特殊",
     LOCKED: "玩家已锁",
@@ -189,8 +190,9 @@
     $("st-nonrec-k").value = st.non_recommended_fodder_top_k ?? 2;
     $("st-only-highest").checked = !!st.fodder_only_highest_tier;
     $("st-cover-rare").checked = !!st.cover_rare_variant_training;
+    $("st-merge-stages").checked = st.merge_growth_stages !== false;
     $("st-exclude-special").checked = !!st.exclude_special_from_anchor;
-    $("st-ranking-mode").value = st.best_ranking_mode || "total_score";
+    $("st-ranking-mode").value = st.best_ranking_mode || "recommended_first";
     $("st-min-rare-tier").value = String(st.protect_min_rare_tier ?? 8);
     $("st-rare-anchor").checked = !!st.rare_participates_as_anchor;
     $("st-rare-fodder").checked = !!st.rare_counts_toward_fodder_quota;
@@ -229,6 +231,7 @@
     st.non_recommended_fodder_top_k = Math.max(0, parseInt($("st-nonrec-k").value || "0", 10));
     st.fodder_only_highest_tier = $("st-only-highest").checked;
     st.cover_rare_variant_training = $("st-cover-rare").checked;
+    st.merge_growth_stages = $("st-merge-stages").checked;
     st.exclude_special_from_anchor = $("st-exclude-special").checked;
     st.best_ranking_mode = $("st-ranking-mode").value;
     st.protect_min_rare_tier = parseInt($("st-min-rare-tier").value || "8", 10);
@@ -411,7 +414,7 @@
       if (f === "RELEASE" && d.action !== "RELEASE") return false;
       if (f === "REVIEW" && d.action !== "REVIEW") return false;
       if (f === "RARE_WL" && d.category !== "RARE" && d.category !== "WHITELIST") return false;
-      if (["BEST", "FODDER_TOP3", "RARE", "WHITELIST", "DEPLOYED", "MANUAL_KEEP"].includes(f) && d.category !== f)
+      if (["BEST", "STAGE_KEEP", "FODDER_TOP3", "RARE", "WHITELIST", "DEPLOYED", "MANUAL_KEEP"].includes(f) && d.category !== f)
         return false;
       if (state.auditBox && r.box_num !== state.auditBox) return false;
       if (q) {
@@ -1030,6 +1033,7 @@
       "st-nonrec-k",
       "st-only-highest",
       "st-cover-rare",
+      "st-merge-stages",
       "st-exclude-special",
       "st-ranking-mode",
       "st-min-rare-tier",

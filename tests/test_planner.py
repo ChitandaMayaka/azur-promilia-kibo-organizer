@@ -11,9 +11,11 @@ ORGANIZER_ROOT = Path(__file__).resolve().parents[1]
 if str(ORGANIZER_ROOT) not in sys.path:
     sys.path.insert(0, str(ORGANIZER_ROOT))
 
-from src.catalog_builder import load_catalog, load_rules
+from src.catalog_builder import load_catalog
 from src.models import KiboRecord, STAT_DIMS, StatValue, grade_to_int
+from src.paths import get_default_rules_path
 from src.planner import plan_organization
+from src.rules_store import load_yaml_file, sanitize_rules
 
 
 def make_kibo(
@@ -69,7 +71,8 @@ class TestPlanner(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.catalog = load_catalog()
-        cls.rules = load_rules()
+        # Always test against shipped default_rules.yaml, independent of user's local edits in config/
+        cls.rules = sanitize_rules(load_yaml_file(get_default_rules_path()))
 
     def test_rule1_never_release_unlocked_rare_or_whitelist_and_auto_lock(self) -> None:
         recs = [
@@ -124,21 +127,22 @@ class TestPlanner(unittest.TestCase):
         self.assertEqual(decs["ST3_ONLY"].action, "KEEP")
 
     def test_rule3_top3_potential_training_fodder_per_dimension(self) -> None:
-        # Best 火灵仔: score=8000, 6-dim = (A, B, A, A, A, A) -> ATK is B, all others A
+        # 500005 火灵仔 recommended_dims = ['overlimit', 'atk'].
+        # Best 火灵仔: overlimit=SSS (rec_sum=14), ATK=B, all others A
         recs = [
-            make_kibo("BEST", 500005, "火灵仔", 8000, ("A", "B", "A", "A", "A", "A")),
+            make_kibo("BEST", 500005, "火灵仔", 8000, ("A", "B", "A", "A", "A", "SSS")),
             # 5 candidates with ATK > B:
             make_kibo("ATK_1_SSS", 500005, "火灵仔", 5000, ("D", "SSS", "D", "D", "D", "D")),
             make_kibo("ATK_2_SS",  500005, "火灵仔", 5200, ("D", "SS",  "D", "D", "D", "D")),
             make_kibo("ATK_3_S_H", 500005, "火灵仔", 5500, ("D", "S",   "D", "D", "D", "D")),
             make_kibo("ATK_4_S_L", 500005, "火灵仔", 4800, ("D", "S",   "D", "D", "D", "D")),  # 4th -> RELEASE!
             make_kibo("ATK_5_A",   500005, "火灵仔", 5900, ("D", "A",   "D", "D", "D", "D")),  # 5th -> RELEASE!
-            # A rare shiny with ATK SSS should NOT steal a Top-3 slot from normal training fodder!
-            make_kibo("RARE_ATK",  500005, "火灵仔", 6000, ("A", "SSS", "A", "A", "A", "A"), is_shiny=True),
+            # A rare shiny with ATK SSS (rec_sum=13 < 14) should NOT steal a Top-3 slot from normal training fodder!
+            make_kibo("RARE_ATK",  500005, "火灵仔", 6000, ("A", "SSS", "A", "A", "A", "C"), is_shiny=True),
             # One candidate beating HP (SS > A) -> KEEP as HP Top-1!
             make_kibo("HP_1_SS",   500005, "火灵仔", 4200, ("SS", "D",  "D", "D", "D", "D")),
-            # Dominated on all 6 dims -> RELEASE!
-            make_kibo("DOMINATED", 500005, "火灵仔", 7900, ("A", "B", "A", "A", "A", "A")),
+            # Dominated on all 6 dims by both BEST and RARE_ATK -> RELEASE!
+            make_kibo("DOMINATED", 500005, "火灵仔", 7900, ("A", "B", "A", "A", "A", "C")),
         ]
         decs = {d.uid: d for d in plan_organization(recs, self.catalog, self.rules)}
 
@@ -201,7 +205,7 @@ class TestPlanner(unittest.TestCase):
         # 500005 火灵仔 recommended_dims = ['overlimit', 'atk']; HP/DEF/BRK/CRIT are non-recommended
         # Plan 2 default: recommended >= A Top-3; non-recommended >= S Top-2
         recs = [
-            make_kibo("BEST", 500005, "火灵仔", 7000, ("D", "D", "D", "D", "D", "D")),
+            make_kibo("BEST", 500005, "火灵仔", 7000, ("D", "D", "D", "D", "D", "SSS")),
             # Recommended dim (atk): B (< A) should RELEASE; 3x A/S should KEEP; 4th A should RELEASE
             make_kibo("ATK_LOW_B", 500005, "火灵仔", 4000, ("F", "B", "F", "F", "F", "F")),
             make_kibo("ATK_1_S",   500005, "火灵仔", 4500, ("F", "S", "F", "F", "F", "F")),
@@ -265,7 +269,7 @@ class TestPlanner(unittest.TestCase):
 
     def test_fodder_only_highest_tier_toggle(self) -> None:
         recs = [
-            make_kibo("BEST",  500005, "火灵仔", 7000, ("D", "C", "D", "D", "D", "D")),
+            make_kibo("BEST",  500005, "火灵仔", 7000, ("D", "C", "D", "D", "D", "SSS")),
             make_kibo("ATK_S", 500005, "火灵仔", 5000, ("F", "S", "F", "F", "F", "F")),
             make_kibo("ATK_A", 500005, "火灵仔", 5200, ("F", "A", "F", "F", "F", "F")),
         ]
@@ -308,6 +312,118 @@ class TestPlanner(unittest.TestCase):
         for uid in ("XQ_1", "XQ_2", "SB_2", "YZ_1", "YZ_2", "SJ_2"):
             self.assertEqual(decs[uid].action, "KEEP", f"{uid} must be KEEP (egg-pool whitelist)")
             self.assertEqual(decs[uid].category, "WHITELIST")
+
+    def test_recommended_first_anchor_and_fodder_ranking(self) -> None:
+        # 1) Dual recommended dims: 500001 迅狼 recommended_dims = ['crit', 'atk'] (indices 4, 1)
+        # Low-score S+B (sum=12) MUST beat high-score C+B (sum=9)!
+        # And on equal sum=12, peak S+B beats balanced A+A, while A+A is still kept as ATK fodder!
+        recs_dual = [
+            make_kibo("HIGH_SCORE_WEAK_REC", 500001, "迅狼", 8500, ("S", "B", "S", "S", "C", "S")),
+            make_kibo("REC_S_B",             500001, "迅狼", 4800, ("D", "B", "D", "D", "S", "D")),
+            make_kibo("REC_A_A",             500001, "迅狼", 5200, ("D", "A", "D", "D", "A", "D")),
+            make_kibo("REC_C_C",             500001, "迅狼", 6000, ("C", "C", "C", "C", "C", "C")),
+        ]
+        decs = {d.uid: d for d in plan_organization(recs_dual, self.catalog, self.rules)}
+        self.assertEqual(decs["REC_S_B"].category, "BEST")
+        self.assertEqual(decs["REC_S_B"].action, "KEEP")
+        self.assertIn("推荐", decs["REC_S_B"].reasons[0])
+        self.assertEqual(decs["REC_A_A"].action, "KEEP")
+        self.assertEqual(decs["REC_A_A"].category, "FODDER_TOP3")
+        self.assertEqual(decs["REC_C_C"].action, "RELEASE")
+
+        # 2) Equal recommended stats -> tie-break by total_score (captures gold/purple traits)
+        # 500002 水灵仔 recommended_dims = ['hp'] (index 0)
+        recs_tie = [
+            make_kibo("HP_S_LOW_SCORE",  500002, "水灵仔", 5200, ("S", "C", "C", "C", "C", "B")),
+            make_kibo("HP_S_HIGH_SCORE", 500002, "水灵仔", 7800, ("S", "C", "C", "C", "C", "C")),
+            make_kibo("HP_B_HIGH_SCORE", 500002, "水灵仔", 9000, ("B", "A", "A", "A", "A", "A")),
+        ]
+        decs_tie = {d.uid: d for d in plan_organization(recs_tie, self.catalog, self.rules)}
+        self.assertEqual(decs_tie["HP_S_HIGH_SCORE"].category, "BEST")
+        self.assertEqual(decs_tie["HP_S_LOW_SCORE"].action, "RELEASE")
+        self.assertEqual(decs_tie["HP_B_HIGH_SCORE"].action, "RELEASE")
+
+        # 3) Fodder tie-breaking under recommended_first prefers higher other recommended stat
+        # 500005 火灵仔 recommended_dims = ['overlimit', 'atk'] (indices 5, 1)
+        recs_fod = [
+            make_kibo("ANCHOR", 500005, "火灵仔", 8000, ("B", "C", "B", "B", "B", "SSS")),
+            make_kibo("F1_REC_HIGH", 500005, "火灵仔", 4000, ("F", "A", "F", "F", "F", "S")),
+            make_kibo("F2_REC_HIGH", 500005, "火灵仔", 4100, ("F", "A", "F", "F", "F", "A")),
+            make_kibo("F3_REC_MID",  500005, "火灵仔", 4200, ("F", "A", "F", "F", "F", "B")),
+            make_kibo("F4_REC_LOW",  500005, "火灵仔", 7500, ("A", "A", "A", "A", "A", "F")),  # higher score, worst rec
+        ]
+        decs_fod = {d.uid: d for d in plan_organization(recs_fod, self.catalog, self.rules)}
+        for uid in ("ANCHOR", "F1_REC_HIGH", "F2_REC_HIGH", "F3_REC_MID"):
+            self.assertEqual(decs_fod[uid].action, "KEEP", f"{uid} should KEEP")
+        self.assertEqual(decs_fod["F4_REC_LOW"].action, "RELEASE")
+
+        # 4) Explicit legacy best_ranking_mode='total_score' still selects highest total_score
+        rules_tot = copy.deepcopy(self.rules)
+        rules_tot["strategy"]["best_ranking_mode"] = "total_score"
+        decs_tot = {d.uid: d for d in plan_organization(recs_dual, self.catalog, rules_tot)}
+        self.assertEqual(decs_tot["HIGH_SCORE_WEAK_REC"].category, "BEST")
+
+    def test_merge_growth_stages_cross_stage_ranking_and_per_stage_min_one(self) -> None:
+        # 500005 火灵仔 (stage 1), 500006 火灵偶 (stage 2), 500007 焰灵偶 (stage 3) — all evo_group_id=20
+        # Recommended dims = ['overlimit', 'atk'] (indices 5, 1)
+        recs = [
+            # Stage 3 wins family BEST with (overlimit=S, atk=S)
+            make_kibo("S3_BEST",   500007, "焰灵偶", 8200, ("B", "S", "B", "B", "B", "S"), stage=3),
+            make_kibo("S3_WEAK",   500007, "焰灵偶", 6000, ("C", "B", "C", "C", "C", "C"), stage=3),
+            # Stage 1 has NO permanent keeper -> best Stage 1 (B/C) kept as STAGE_KEEP, weak released;
+            # plus 2x atk=SS fodders competing in the SHARED family pool
+            make_kibo("S1_STAGE1", 500005, "火灵仔", 4800, ("D", "B", "D", "D", "D", "B"), stage=1),
+            make_kibo("S1_WEAK",   500005, "火灵仔", 3500, ("D", "D", "D", "D", "D", "D"), stage=1),
+            make_kibo("S1_FOD_1",  500005, "火灵仔", 5000, ("F", "SSS", "F", "F", "F", "F"), stage=1),
+            make_kibo("S1_FOD_2",  500005, "火灵仔", 4900, ("F", "SS",  "F", "F", "F", "F"), stage=1),
+            # Stage 2 has a shiny RARE (already satisfies >=1 for Stage 2!) + 2x atk=SS fodders
+            # (total 4 atk fodders across Stage 1+2 -> only Top-3 kept across the whole family!)
+            make_kibo("S2_SHINY",  500006, "火灵偶", 5100, ("D", "S",  "D", "D", "D", "S"), stage=2, is_shiny=True),
+            make_kibo("S2_FOD_3",  500006, "火灵偶", 5200, ("F", "SS", "F", "F", "F", "F"), stage=2),
+            make_kibo("S2_FOD_4",  500006, "火灵偶", 4100, ("F", "SS", "F", "F", "F", "F"), stage=2),  # 4th -> RELEASE!
+            make_kibo("S2_WEAK",   500006, "火灵偶", 4200, ("D", "C",  "D", "D", "D", "C"), stage=2),
+        ]
+        decs = {d.uid: d for d in plan_organization(recs, self.catalog, self.rules)}
+
+        self.assertEqual(decs["S3_BEST"].category, "BEST")
+        self.assertEqual(decs["S3_WEAK"].action, "RELEASE")
+
+        # Stage 1 keeps S1_FOD_1 (SSS, highest rec in stage 1 -> upgraded to STAGE_KEEP + fodder!) or S1_STAGE1
+        # Check exact rec_sum: S1_FOD_1 has overlimit=F(1)+atk=SSS(9)=10, S1_STAGE1 has B(5)+B(5)=10,
+        # peak (9,1) > (5,5) so S1_FOD_1 is Stage 1's stage_best!
+        self.assertEqual(decs["S1_FOD_1"].action, "KEEP")
+        self.assertEqual(decs["S1_FOD_1"].category, "STAGE_KEEP")
+        self.assertEqual(decs["S1_WEAK"].action, "RELEASE")
+        # Shared Top-3 ATK fodder across whole family: S1_FOD_1 (SSS), S2_FOD_3 (SS, 5200), S1_FOD_2 (SS, 4900)
+        # 4th ATK fodder S2_FOD_4 (SS, 4100) MUST be released!
+        self.assertEqual(decs["S2_FOD_3"].action, "KEEP")
+        self.assertEqual(decs["S1_FOD_2"].action, "KEEP")
+        self.assertEqual(decs["S2_FOD_4"].action, "RELEASE")
+        # Stage 2 already has S2_SHINY (RARE) -> S2_WEAK released!
+        self.assertEqual(decs["S2_SHINY"].action, "KEEP")
+        self.assertEqual(decs["S2_WEAK"].action, "RELEASE")
+        # Verify EVERY owned stage (500005, 500006, 500007) has >= 1 KEEP!
+        for spid in (500005, 500006, 500007):
+            kept_in_stage = [r for r in recs if r.pet_id == spid and decs[r.uid].action == "KEEP"]
+            self.assertGreaterEqual(len(kept_in_stage), 1, f"Stage {spid} must keep at least 1")
+
+        # When lower stage wins family BEST, higher stage still keeps its own best via STAGE_KEEP
+        recs_low_wins = [
+            make_kibo("S1_GOD",   500005, "火灵仔", 5500, ("B", "SSS", "B", "B", "B", "SSS"), stage=1),
+            make_kibo("S3_MID",   500007, "焰灵偶", 7800, ("B", "B",   "B", "B", "B", "B"),   stage=3),
+            make_kibo("S3_TRASH", 500007, "焰灵偶", 6500, ("D", "D",   "D", "D", "D", "D"),   stage=3),
+        ]
+        decs_lw = {d.uid: d for d in plan_organization(recs_low_wins, self.catalog, self.rules)}
+        self.assertEqual(decs_lw["S1_GOD"].category, "BEST")
+        self.assertEqual(decs_lw["S3_MID"].action, "KEEP")
+        self.assertEqual(decs_lw["S3_MID"].category, "STAGE_KEEP")
+        self.assertEqual(decs_lw["S3_TRASH"].action, "RELEASE")
+
+        # When merge_growth_stages=False, Stage 2's S2_FOD_4 gets its own per-stage Top-3 quota -> KEEP
+        rules_sep = copy.deepcopy(self.rules)
+        rules_sep["strategy"]["merge_growth_stages"] = False
+        decs_sep = {d.uid: d for d in plan_organization(recs, self.catalog, rules_sep)}
+        self.assertEqual(decs_sep["S2_FOD_4"].action, "KEEP")
 
 
 if __name__ == "__main__":

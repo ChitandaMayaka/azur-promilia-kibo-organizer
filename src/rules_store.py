@@ -19,7 +19,7 @@ import yaml
 from .paths import get_default_rules_path, get_user_rules_path
 
 VALID_MIN_GRADES = {"", "F", "E", "D", "C", "B", "A", "S", "SS", "SSS", "NONE"}
-VALID_RANKING_MODES = {"total_score", "six_dim_sum"}
+VALID_RANKING_MODES = {"recommended_first", "total_score", "six_dim_sum"}
 
 DEFAULT_STRATEGY: dict[str, Any] = {
     "recommended_fodder_top_k": 3,
@@ -29,7 +29,8 @@ DEFAULT_STRATEGY: dict[str, Any] = {
     "fodder_only_highest_tier": False,
     "cover_rare_variant_training": True,
     "exclude_special_from_anchor": True,
-    "best_ranking_mode": "total_score",
+    "merge_growth_stages": True,
+    "best_ranking_mode": "recommended_first",
     "rare_participates_as_anchor": True,
     "rare_counts_toward_fodder_quota": False,
     "auto_lock_kept_kibos": False,
@@ -155,6 +156,7 @@ def sanitize_rules(raw: dict[str, Any]) -> dict[str, Any]:
         "fodder_only_highest_tier",
         "cover_rare_variant_training",
         "exclude_special_from_anchor",
+        "merge_growth_stages",
         "rare_participates_as_anchor",
         "rare_counts_toward_fodder_quota",
         "auto_lock_kept_kibos",
@@ -308,7 +310,10 @@ def format_rules_yaml(rules: dict[str, Any]) -> str:
         "  # 特殊奇波（剧情/特殊标签）是否不抢占同种普通奇波的「资质最佳」基准（特殊奇波本身仍强制保留）",
         f"  exclude_special_from_anchor: {_yval(st['exclude_special_from_anchor'])}",
         "",
-        "  # 评选同种「资质最佳奇波」的排序模式：total_score（总评优先） / six_dim_sum（六维和优先）",
+        "  # 除强制保护的特殊/幻兽/蛋池奇波外，是否将同一进化系的不同成长阶段合并挑选资质（且每个阶段最少保留 1 只）",
+        f"  merge_growth_stages: {_yval(st['merge_growth_stages'])}",
+        "",
+        "  # 评选同种「资质最佳奇波」的排序模式：recommended_first（推荐资质优先，默认） / total_score（总评优先） / six_dim_sum（六维和优先）",
         f"  best_ranking_mode: {_yval(st['best_ranking_mode'])}",
         "",
         "  # 稀有奇波（闪光/异色/星彩）是否参与角逐同种的「最佳资质基准」",

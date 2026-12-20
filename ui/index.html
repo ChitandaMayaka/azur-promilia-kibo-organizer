@@ -205,7 +205,8 @@
                 <button class="chip active" data-filter="ALL">全部</button>
                 <button class="chip" data-filter="RELEASE">待放生</button>
                 <button class="chip" data-filter="REVIEW">人工复核</button>
-                <button class="chip" data-filter="BEST">同种最佳</button>
+                <button class="chip" data-filter="BEST">同系最佳</button>
+                <button class="chip" data-filter="STAGE_KEEP">阶段保底</button>
                 <button class="chip" data-filter="FODDER_TOP3">潜能陪练</button>
                 <button class="chip" data-filter="RARE">稀有(闪/异/星)</button>
                 <button class="chip" data-filter="WHITELIST">白名单</button>
@@ -349,7 +350,8 @@
                 <label class="field">
                   <span>最佳资质排序模式</span>
                   <select id="st-ranking-mode" class="select">
-                    <option value="total_score">总评数值优先（推荐）</option>
+                    <option value="recommended_first">推荐资质优先（默认）</option>
+                    <option value="total_score">总评数值优先</option>
                     <option value="six_dim_sum">六维评级之和优先</option>
                   </select>
                 </label>
@@ -362,6 +364,14 @@
                   </select>
                 </label>
               </div>
+
+              <label class="switch-row">
+                <div>
+                  <div class="sw-title">跨成长阶段合并挑选资质（每阶段最少留 1 只）</div>
+                  <div class="sw-sub">除特殊/幻兽/蛋池奇波外，同一进化系各阶段合并评选最佳与陪练，并保证每个阶段至少保留 1 只</div>
+                </div>
+                <input type="checkbox" id="st-merge-stages" class="switch" />
+              </label>
 
               <label class="switch-row">
                 <div>

@@ -96,7 +96,17 @@ def _smoke_test_frozen_exe(dist_app_dir: Path) -> dict:
     env = os.environ.copy()
     env.setdefault("PYTHONUTF8", "1")
     env.setdefault("PYTHONIOENCODING", "utf-8")
-    res = subprocess.run(cmd, cwd=str(dist_app_dir), env=env, timeout=120)
+    try:
+        res = subprocess.run(cmd, cwd=str(dist_app_dir), env=env, timeout=120)
+    except OSError as exc:
+        if getattr(exc, "winerror", None) == 740 and not os.environ.get("CI"):
+            print(
+                "[跳过] 当前本地终端非管理员权限，无法直接启动 requireAdministrator 冻结版 EXE（WinError 740）；"
+                "如需在本地执行冻结态自检请使用管理员终端运行本脚本。",
+                flush=True,
+            )
+            return {"ok": True, "skipped_non_admin": True}
+        raise
     summary = None
     if tmp_out.exists():
         summary = json.loads(tmp_out.read_text(encoding="utf-8"))
@@ -132,7 +142,7 @@ def _zip_portable_dir(dist_app_dir: Path, zip_path: Path) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build Windows portable zip for KiboOrganizer")
-    parser.add_argument("--version", default=APP_VERSION, help="Version tag (e.g. 0.2.0 or v0.2.0)")
+    parser.add_argument("--version", default=APP_VERSION, help="Version tag (e.g. 0.2.1 or v0.2.1)")
     parser.add_argument("--skip-tests", action="store_true", help="Skip unit tests before build")
     parser.add_argument("--skip-zip", action="store_true", help="Only build dist/KiboOrganizer without zipping")
     args = parser.parse_args()

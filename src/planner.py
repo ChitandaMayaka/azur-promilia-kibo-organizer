@@ -49,12 +49,12 @@ def _recommended_dims_for(catalog_kibo: dict[str, Any] | None) -> list[str]:
     return [d for d in dims if d in STAT_DIMS]
 
 
+def _recommended_dim_grades(rec: KiboRecord, catalog_kibo: dict[str, Any] | None) -> list[int]:
+    return [rec.stats[dim].grade_num for dim in _recommended_dims_for(catalog_kibo) if dim in rec.stats]
+
+
 def _recommended_dim_sum(rec: KiboRecord, catalog_kibo: dict[str, Any] | None) -> int:
-    total = 0
-    for dim in _recommended_dims_for(catalog_kibo):
-        if dim in rec.stats:
-            total += rec.stats[dim].grade_num
-    return total
+    return sum(_recommended_dim_grades(rec, catalog_kibo))
 
 
 def _grade_histogram(rec: KiboRecord) -> tuple[int, ...]:
@@ -67,24 +67,44 @@ def _anchor_sort_key(
     catalog_kibo: dict[str, Any] | None,
     mode: str,
 ) -> tuple[Any, ...]:
-    rec_sum = _recommended_dim_sum(rec, catalog_kibo)
+    rec_grades = _recommended_dim_grades(rec, catalog_kibo)
+    rec_sum = sum(rec_grades)
+    rec_sorted_desc = tuple(sorted(rec_grades, reverse=True))
+    rec_tuple = tuple(rec_grades)
     hist = _grade_histogram(rec)
     if mode == "six_dim_sum":
         return (
             rec.six_dim_sum,
             rec.total_score,
             rec_sum,
+            rec_sorted_desc,
             hist,
             int(rec.is_locked),
             rec.level,
+            rec_tuple,
         )
+    if mode == "total_score":
+        return (
+            rec.total_score,
+            rec.six_dim_sum,
+            rec_sum,
+            rec_sorted_desc,
+            hist,
+            int(rec.is_locked),
+            rec.level,
+            rec_tuple,
+        )
+    # Default: recommended_first — compare recommended stats first, then peak tier,
+    # then total_score (captures gold/purple innate traits when recommended stats tie).
     return (
+        rec_sum,
+        rec_sorted_desc,
         rec.total_score,
         rec.six_dim_sum,
-        rec_sum,
         hist,
         int(rec.is_locked),
         rec.level,
+        rec_tuple,
     )
 
 
@@ -116,8 +136,9 @@ def plan_organization(
     only_highest_tier = bool(strategy.get("fodder_only_highest_tier", False))
     cover_rare_training = bool(strategy.get("cover_rare_variant_training", True))
     exclude_special_anchor = bool(strategy.get("exclude_special_from_anchor", True))
+    merge_growth_stages = bool(strategy.get("merge_growth_stages", True))
 
-    ranking_mode = str(strategy.get("best_ranking_mode", "total_score"))
+    ranking_mode = str(strategy.get("best_ranking_mode", "recommended_first"))
     rare_as_anchor = bool(strategy.get("rare_participates_as_anchor", True))
     rare_counts_fodder = bool(strategy.get("rare_counts_toward_fodder_quota", False))
     auto_lock = bool(strategy.get("auto_lock_kept_kibos", False))
@@ -138,6 +159,7 @@ def plan_organization(
     # Working state per uid
     decisions: dict[str, DecisionItem] = {}
     hard_protected: set[str] = set()
+    whitelist_uids: set[str] = set()
     review_uids: set[str] = set()
 
     # ---- Pass 1: Fail-Safe & Rule 1 absolute protection ----
@@ -176,6 +198,7 @@ def plan_organization(
                 in_whitelist = True
                 reasons.append("白名单保护：不可大世界捕捉")
         if in_whitelist:
+            whitelist_uids.add(r.uid)
             if not category:
                 category = "WHITELIST"
             must_lock_on_keep = True
@@ -230,17 +253,33 @@ def plan_organization(
                 reasons=reasons,
             )
 
-    # ---- Pass 2: Group by exact pet_id (Rule 2: distinct growth stage = distinct pet_id) ----
-    groups: dict[int, list[KiboRecord]] = defaultdict(list)
+    # ---- Pass 2: Group by evolution family (normal catchable Kibos) or pet_id ----
+    # Whitelist (mythical / egg-only / char & story / custom) and special Kibos remain isolated
+    # per pet_id; regular Kibos merge growth stages by evo_group_id while guaranteeing >=1 per stage.
+    groups: dict[tuple[str, int], list[KiboRecord]] = defaultdict(list)
     for r in records:
-        if r.pet_id is not None and r.uid not in review_uids:
-            groups[r.pet_id].append(r)
+        if r.pet_id is None or r.uid in review_uids:
+            continue
+        rmeta = kibo_meta.get(str(r.pet_id)) or {}
+        is_special_kibo = (
+            r.deploy_status == "特殊奇波"
+            or bool(rmeta.get("is_special"))
+            or bool(rmeta.get("is_char_kibo"))
+        )
+        is_excluded_from_evo = (r.uid in whitelist_uids) or (exclude_special_anchor and is_special_kibo)
+        eg_id = int(rmeta.get("evo_group_id") or 0)
+        if merge_growth_stages and (not is_excluded_from_evo) and eg_id > 0:
+            gkey = ("evo", eg_id)
+        else:
+            gkey = ("pet", int(r.pet_id))
+        groups[gkey].append(r)
 
-    for pid, members in groups.items():
-        meta = kibo_meta.get(str(pid))
+    for gkey, members in groups.items():
         valid_members = [m for m in members if m.stats_valid and m.total_score > 0]
         if not valid_members:
             continue
+
+        is_merged_evo = (gkey[0] == "evo") and (len({m.pet_id for m in members}) > 1)
 
         # 2a. Select Best Aptitude Anchor B* (with optional Special-Kibo & Rare isolation)
         anchor_pool = list(valid_members)
@@ -253,12 +292,34 @@ def plan_organization(
             if non_rare:
                 anchor_pool = non_rare
 
-        best = max(anchor_pool, key=lambda m: _anchor_sort_key(m, meta, ranking_mode))
+        best = max(
+            anchor_pool,
+            key=lambda m: _anchor_sort_key(m, kibo_meta.get(str(m.pet_id)), ranking_mode),
+        )
+        best_meta = kibo_meta.get(str(best.pet_id))
+        rdims_ordered = _recommended_dims_for(best_meta)
+        rec_dims = set(rdims_ordered)
+        best_rec_txt = "/".join(
+            f"{STAT_DIM_NAMES_ZH[d]}{best.stats[d].grade}" for d in rdims_ordered if d in best.stats
+        )
+        evo_name = str((best_meta or {}).get("evo_group_name") or best.species_name)
+        scope_lbl = f"同系({evo_name})" if is_merged_evo else "同种"
+        best_id_lbl = f"{best.species_name} {best.uid}" if is_merged_evo else best.uid
 
-        # Mark B* as KEEP (guarantees Rule 2: at least 1 kept per species+stage!)
+        if ranking_mode == "recommended_first" and best_rec_txt:
+            best_reason = f"{scope_lbl}推荐资质最佳（推荐 {best_rec_txt}，总评 {best.total_score}，六维 {best.grade_summary()}）"
+            best_ref_brief = f"{best_id_lbl}（推荐 {best_rec_txt}，总评 {best.total_score}，{best.grade_summary()}）"
+        elif ranking_mode == "six_dim_sum":
+            best_reason = f"{scope_lbl}六维最佳（六维和 {best.six_dim_sum}，总评 {best.total_score}，六维 {best.grade_summary()}）"
+            best_ref_brief = f"{best_id_lbl}（六维和 {best.six_dim_sum}，总评 {best.total_score}，{best.grade_summary()}）"
+        else:
+            best_reason = f"{scope_lbl}资质最佳（总评 {best.total_score}，六维 {best.grade_summary()}）"
+            best_ref_brief = f"{best_id_lbl}（总评 {best.total_score}，{best.grade_summary()}）"
+
+        # Mark B* as KEEP
         if best.uid in decisions:
             dec = decisions[best.uid]
-            dec.reasons.append(f"同种资质最佳（总评 {best.total_score}，六维 {best.grade_summary()}）")
+            dec.reasons.append(best_reason)
             dec.anchor_uid = best.uid
             if auto_lock and not best.is_locked:
                 dec.need_lock = True
@@ -268,18 +329,16 @@ def plan_organization(
                 action="KEEP",
                 need_lock=bool(auto_lock and not best.is_locked),
                 category="BEST",
-                reasons=[f"同种资质最佳（总评 {best.total_score}，六维 {best.grade_summary()}）"],
+                reasons=[best_reason],
                 anchor_uid=best.uid,
             )
 
-        # 2b. Build training target set: B* + (optionally) all same-stage Rare variants (闪/异/星)
+        # 2b. Build training target set: B* + (optionally) all Rare variants in this group
         training_targets: list[KiboRecord] = [best]
         if cover_rare_training:
             for m in valid_members:
                 if m.is_rare_variant and m.uid != best.uid:
                     training_targets.append(m)
-
-        rec_dims = set(_recommended_dims_for(meta))
 
         # Precompute per-dim policy (min_grade, top_k, lowest_target, is_rec)
         dim_policy: dict[str, tuple[int | None, int, KiboRecord, bool]] = {}
@@ -308,7 +367,7 @@ def plan_organization(
                     if d_min is not None and d_k > 0 and xg >= d_min:
                         eligible_dims_by_uid[x.uid].append(dim)
 
-        # 2c. Select potential training fodder per dimension
+        # 2c. Select potential training fodder per dimension (shared across merged growth stages)
         # uid -> list[(dim, rank_1, dim_k, is_rec, target_ref)]
         fodder_hits: dict[str, list[tuple[str, int, int, bool, KiboRecord]]] = defaultdict(list)
         for dim in STAT_DIMS:
@@ -333,41 +392,110 @@ def plan_organization(
                 max_g = max(c.stats[dim].grade_num for c in cands)
                 cands = [c for c in cands if c.stats[dim].grade_num == max_g]
 
-            cands.sort(
-                key=lambda x: (
+            def _fodder_sort_key(x: KiboRecord) -> tuple[Any, ...]:
+                elig_dims = eligible_dims_by_uid[x.uid]
+                if ranking_mode == "recommended_first":
+                    rec_elig_cnt = sum(1 for d in elig_dims if d in rec_dims)
+                    rg = _recommended_dim_grades(x, kibo_meta.get(str(x.pet_id)))
+                    return (
+                        x.stats[dim].grade_num,
+                        rec_elig_cnt,
+                        len(elig_dims),
+                        sum(rg),
+                        tuple(sorted(rg, reverse=True)),
+                        x.total_score,
+                        x.six_dim_sum,
+                        int(x.is_locked),
+                    )
+                return (
                     x.stats[dim].grade_num,
-                    len(eligible_dims_by_uid[x.uid]),
+                    len(elig_dims),
                     x.total_score,
                     x.six_dim_sum,
                     int(x.is_locked),
-                ),
-                reverse=True,
-            )
+                )
+
+            cands.sort(key=_fodder_sort_key, reverse=True)
             for rank_1, cand in enumerate(cands[:d_k], start=1):
                 # Prefer citing `best` if cand beats `best`; otherwise cite the rare variant it helps
                 ref_t = best if cand.stats[dim].grade_num > best.stats[dim].grade_num else lowest_t
                 fodder_hits[cand.uid].append((dim, rank_1, d_k, is_rec, ref_t))
 
-        # 2d. Apply fodder decisions and RELEASE remaining non-protected members
+        # 2d. Per-stage minimum-1 guarantee when growth stages are merged:
+        # Every distinct growth stage (pet_id) owned must retain at least 1 permanent keeper.
+        stage_keepers: dict[str, KiboRecord] = {}
+        if gkey[0] == "evo":
+            by_stage: dict[int, list[KiboRecord]] = defaultdict(list)
+            for m in members:
+                if m.pet_id is not None:
+                    by_stage[int(m.pet_id)].append(m)
+            for spid, stage_members in by_stage.items():
+                has_perm_keeper = any(
+                    (m.uid == best.uid) or (m.uid in hard_protected) for m in stage_members
+                )
+                if has_perm_keeper:
+                    continue
+                stage_valid = [m for m in stage_members if m.stats_valid and m.total_score > 0]
+                if not stage_valid:
+                    continue
+                sb = max(
+                    stage_valid,
+                    key=lambda m: _anchor_sort_key(m, kibo_meta.get(str(m.pet_id)), ranking_mode),
+                )
+                stage_keepers[sb.uid] = sb
+
+        # 2e. Apply stage-keeper / fodder decisions and RELEASE remaining non-protected members
         for x in members:
             if x.uid == best.uid:
                 continue
 
+            is_stage_keeper = x.uid in stage_keepers
             hits = fodder_hits.get(x.uid, [])
-            if hits:
-                hit_reasons: list[str] = []
-                hit_dims: list[str] = []
-                for d, rk, dk, is_rec, ref_t in hits:
-                    hit_dims.append(d)
-                    tag = "推荐属性" if (is_rec and rec_dims) else ("非推荐属性" if rec_dims else "六维")
-                    tgt_desc = (
-                        f"最佳 {best.stats[d].grade}"
-                        if ref_t.uid == best.uid
-                        else f"稀有 {ref_t.uid}({ref_t.stats[d].grade})"
+            hit_reasons: list[str] = []
+            hit_dims: list[str] = []
+            for d, rk, dk, is_rec, ref_t in hits:
+                hit_dims.append(d)
+                tag = "推荐属性" if (is_rec and rec_dims) else ("非推荐属性" if rec_dims else "六维")
+                if ref_t.uid == best.uid:
+                    b_lbl = f"{best.species_name} " if (is_merged_evo and best.pet_id != x.pet_id) else ""
+                    tgt_desc = f"最佳 {b_lbl}{best.stats[d].grade}"
+                else:
+                    r_lbl = f"{ref_t.species_name} " if (is_merged_evo and ref_t.pet_id != x.pet_id) else ""
+                    tgt_desc = f"稀有 {r_lbl}{ref_t.uid}({ref_t.stats[d].grade})"
+                hit_reasons.append(
+                    f"潜能训练[{tag} Top-{dk}]：{STAT_DIM_NAMES_ZH[d]} {x.stats[d].grade} > {tgt_desc}（第{rk}/{dk}名）"
+                )
+
+            if is_stage_keeper:
+                x_meta = kibo_meta.get(str(x.pet_id))
+                x_rdims = _recommended_dims_for(x_meta)
+                x_rec_txt = "/".join(
+                    f"{STAT_DIM_NAMES_ZH[d]}{x.stats[d].grade}" for d in x_rdims if d in x.stats
+                )
+                rec_part = f"推荐 {x_rec_txt}，" if (ranking_mode == "recommended_first" and x_rec_txt) else ""
+                stage_reason = (
+                    f"阶段保底保留：{x.species_name}阶段最佳（{rec_part}总评 {x.total_score}，"
+                    f"六维 {x.grade_summary()}；全系最佳：{best.species_name} {best.uid}）"
+                )
+                all_reasons = [stage_reason, *hit_reasons]
+                if x.uid in decisions:
+                    dec = decisions[x.uid]
+                    dec.reasons.extend(all_reasons)
+                    dec.anchor_uid = best.uid
+                    dec.beaten_dims = sorted(set(dec.beaten_dims) | set(hit_dims))
+                    if auto_lock and not x.is_locked:
+                        dec.need_lock = True
+                else:
+                    decisions[x.uid] = DecisionItem(
+                        uid=x.uid,
+                        action="KEEP",
+                        need_lock=bool(auto_lock and not x.is_locked),
+                        category="STAGE_KEEP",
+                        reasons=all_reasons,
+                        anchor_uid=best.uid,
+                        beaten_dims=hit_dims,
                     )
-                    hit_reasons.append(
-                        f"潜能训练[{tag} Top-{dk}]：{STAT_DIM_NAMES_ZH[d]} {x.stats[d].grade} > {tgt_desc}（第{rk}/{dk}名）"
-                    )
+            elif hits:
                 if x.uid in decisions:
                     dec = decisions[x.uid]
                     dec.reasons.extend(hit_reasons)
@@ -395,7 +523,7 @@ def plan_organization(
                     tier_note = "或低于最高梯队" if only_highest_tier else ""
                     rel_reason = (
                         f"虽有达标维度（{e_txt}），但未进入该维陪练名额{tier_note}；"
-                        f"基准：{best.uid}（总评 {best.total_score}，{best.grade_summary()}）"
+                        f"基准：{best_ref_brief}"
                     )
                 elif raw_beaten:
                     b_txt = "、".join(
@@ -406,12 +534,10 @@ def plan_organization(
                     rel_reason = (
                         f"虽有维度高于目标（{b_txt}），但未达潜能训练最低评级门槛"
                         f"（推荐{rec_lbl} / 非推荐{nonrec_lbl}）；"
-                        f"基准：{best.uid}（总评 {best.total_score}，{best.grade_summary()}）"
+                        f"基准：{best_ref_brief}"
                     )
                 else:
-                    rel_reason = (
-                        f"六维均不高于目标奇波 {best.uid}（总评 {best.total_score}，{best.grade_summary()}）"
-                    )
+                    rel_reason = f"六维均不高于目标奇波 {best_ref_brief}"
                 decisions[x.uid] = DecisionItem(
                     uid=x.uid,
                     action="RELEASE",

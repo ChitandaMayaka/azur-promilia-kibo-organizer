@@ -28,7 +28,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.app_service import KiboOrganizerService
-from src.capture import enable_dpi_awareness
+from src.capture import enable_dpi_awareness, is_running_as_admin, relaunch_as_admin
 from src.paths import APP_VERSION, get_app_dir, get_runs_dir, get_user_rules_path, is_frozen
 from src.ui_server import LocalUIServer
 
@@ -128,6 +128,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="《蓝色星原：旅谣》奇波自动整理助手（桌面版）")
     parser.add_argument("--browser", action="store_true", help="使用默认浏览器打开界面而非桌面窗口")
     parser.add_argument("--port", type=int, default=0, help="指定本地服务端口（默认随机空闲端口）")
+    parser.add_argument("--no-admin", action="store_true", help="跳过自动管理员提权（仅用于离线查看或开发调试）")
     parser.add_argument("--smoke-test", action="store_true", help="运行无界面启动自检并退出（用于打包验证）")
     parser.add_argument("--smoke-test-clean", action="store_true", help="自检后清理临时生成的首次配置文件")
     parser.add_argument("--smoke-test-out", default="", help="将自检结果 JSON 写入指定文件")
@@ -174,6 +175,15 @@ def main() -> None:
         sys.exit(rc)
 
     _ensure_stdio_for_windowed_exe()
+
+    # Always launch elevated on Windows unless explicitly bypassed via --no-admin
+    # (frozen EXE already embeds requireAdministrator in its UAC manifest).
+    if sys.platform == "win32" and not args.no_admin and not is_running_as_admin():
+        if relaunch_as_admin():
+            sys.exit(0)
+        print("[提示] 未授予管理员权限，程序已退出（如需无提权离线调试可加 --no-admin 参数）。")
+        sys.exit(1)
+
     enable_dpi_awareness()
 
     window_holder: list = []
